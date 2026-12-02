@@ -1,0 +1,174 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'siwapon.4748@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidScorePair(raw, total, pct) {
+      return (raw is int || raw is float) && raw >= 0 && raw <= 100
+        && (total is int || total is float) && (total == 20 || total == 100)
+        && raw <= total
+        && (pct is int || pct is float) && pct >= 0 && pct <= 100;
+    }
+
+    function isValidLearnerResult(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'schoolName', 'groupName', 'exploredCount', 'sharedForAnalytics', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'schoolName', 'groupName',
+          'avatarIdentity', 'avatarColor',
+          'preRaw', 'preTotal', 'preScore',
+          'postRaw', 'postTotal', 'postScore',
+          'exploredCount', 'sharedForAnalytics', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && (data.uid == request.auth.uid || isAdmin())
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60
+        && data.schoolName is string && data.schoolName.size() >= 1 && data.schoolName.size() <= 80
+        && data.groupName is string && data.groupName.size() <= 40
+        && (!('avatarIdentity' in data) || (data.avatarIdentity is string && data.avatarIdentity.size() <= 16 && data.avatarIdentity in ['male', 'female', 'lgbtq']))
+        && (!('avatarColor' in data) || (data.avatarColor is string && data.avatarColor.size() <= 24 && data.avatarColor in ['navy_gold', 'ruby_gold', 'emerald_jade', 'violet_silver', 'lotus_pink', 'rainbow_pride']))
+        && (data.exploredCount is int || data.exploredCount is float) && data.exploredCount >= 0 && data.exploredCount <= 500
+        && data.sharedForAnalytics is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (
+          (!('preRaw' in data) && !('preTotal' in data) && !('preScore' in data)) ||
+          ('preRaw' in data && 'preTotal' in data && 'preScore' in data && isValidScorePair(data.preRaw, data.preTotal, data.preScore))
+        )
+        && (
+          (!('postRaw' in data) && !('postTotal' in data) && !('postScore' in data)) ||
+          ('postRaw' in data && 'postTotal' in data && 'postScore' in data && isValidScorePair(data.postRaw, data.postTotal, data.postScore))
+        );
+    }
+
+    function isValidTestAttempt(data) {
+      return data.keys().hasAll(['uid', 'learnerId', 'displayName', 'schoolName', 'phase', 'modeSize', 'score', 'total', 'percentage', 'exploredAtAttempt', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'learnerId', 'displayName', 'schoolName', 'phase', 'modeSize', 'score', 'total', 'percentage', 'exploredAtAttempt', 'createdAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && isValidId(data.learnerId)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60
+        && data.schoolName is string && data.schoolName.size() >= 1 && data.schoolName.size() <= 80
+        && data.phase in ['pre', 'post']
+        && (data.modeSize == 20 || data.modeSize == 100)
+        && isValidScorePair(data.score, data.total, data.percentage)
+        && data.total == data.modeSize
+        && (data.exploredAtAttempt is int || data.exploredAtAttempt is float) && data.exploredAtAttempt >= 0 && data.exploredAtAttempt <= 500
+        && data.createdAt is timestamp;
+    }
+
+    function isValidWordOverride(data) {
+      return data.keys().hasAll(['action', 'catId', 'targetWord', 'word', 'reading', 'meaning', 'example', 'updatedByUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['action', 'catId', 'targetWord', 'word', 'reading', 'meaning', 'example', 'updatedByUid', 'createdAt', 'updatedAt'])
+        && data.action is string && data.action in ['add', 'edit', 'delete']
+        && data.catId is string && data.catId.size() >= 1 && data.catId.size() <= 64 && data.catId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.targetWord is string && data.targetWord.size() <= 80
+        && data.word is string && data.word.size() <= 80
+        && data.reading is string && data.reading.size() <= 120
+        && data.meaning is string && data.meaning.size() <= 240
+        && data.example is string && data.example.size() <= 320
+        && isValidId(data.updatedByUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (
+          (data.action == 'add' && data.targetWord.size() == 0 && data.word.size() >= 1 && data.meaning.size() >= 1) ||
+          (data.action == 'edit' && data.targetWord.size() >= 1 && data.word.size() >= 1 && data.meaning.size() >= 1) ||
+          (data.action == 'delete' && data.targetWord.size() >= 1 && data.word.size() == 0)
+        );
+    }
+
+    match /learnerResults/{learnerId} {
+      allow get: if isVerifiedUser() && isValidId(learnerId) && (
+        existing().uid == request.auth.uid || existing().sharedForAnalytics == true || isAdmin()
+      );
+      allow list: if isVerifiedUser() && (
+        resource.data.uid == request.auth.uid || resource.data.sharedForAnalytics == true || isAdmin()
+      );
+      allow create: if isVerifiedUser()
+        && isValidId(learnerId)
+        && isValidLearnerResult(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(learnerId)
+        && (existing().uid == request.auth.uid || isAdmin())
+        && isValidLearnerResult(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'schoolName', 'groupName',
+          'avatarIdentity', 'avatarColor',
+          'preRaw', 'preTotal', 'preScore',
+          'postRaw', 'postTotal', 'postScore',
+          'exploredCount', 'sharedForAnalytics', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(learnerId);
+    }
+
+    match /testAttempts/{attemptId} {
+      allow get: if isVerifiedUser() && isValidId(attemptId) && (
+        existing().uid == request.auth.uid || isAdmin()
+      );
+      allow list: if isVerifiedUser() && (
+        resource.data.uid == request.auth.uid || isAdmin()
+      );
+      allow create: if isVerifiedUser()
+        && isValidId(attemptId)
+        && isValidTestAttempt(incoming())
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/learnerResults/$(incoming().learnerId))
+        && get(/databases/$(database)/documents/learnerResults/$(incoming().learnerId)).data.uid == request.auth.uid;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(attemptId);
+    }
+
+    match /wordOverrides/{overrideId} {
+      allow get: if isVerifiedUser() && isValidId(overrideId);
+      allow list: if isVerifiedUser();
+      allow create: if isAdmin()
+        && isValidId(overrideId)
+        && isValidWordOverride(incoming())
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(overrideId)
+        && isValidWordOverride(incoming())
+        && incoming().updatedByUid == existing().updatedByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'action', 'catId', 'targetWord', 'word', 'reading', 'meaning', 'example', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(overrideId);
+    }
+  }
+}

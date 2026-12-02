@@ -1,0 +1,268 @@
+{
+  "entities": {
+    "LearnerResult": {
+      "title": "LearnerResult",
+      "description": "Stores a learner's display name, optional group, and paired Pre-Test / Post-Test scores for statistical significance evaluation.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account managing this learner record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name entered by the learner before entering the garden.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "schoolName": {
+          "type": "string",
+          "description": "School or educational institution name entered by the learner.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "groupName": {
+          "type": "string",
+          "description": "Optional classroom or cohort label.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "preRaw": {
+          "type": "number",
+          "description": "Raw score achieved on the Pre-Test."
+        },
+        "preTotal": {
+          "type": "number",
+          "description": "Total questions in the Pre-Test."
+        },
+        "preScore": {
+          "type": "number",
+          "description": "Percentage score (0-100) on the Pre-Test."
+        },
+        "postRaw": {
+          "type": "number",
+          "description": "Raw score achieved on the Post-Test."
+        },
+        "postTotal": {
+          "type": "number",
+          "description": "Total questions in the Post-Test."
+        },
+        "postScore": {
+          "type": "number",
+          "description": "Percentage score (0-100) on the Post-Test."
+        },
+        "exploredCount": {
+          "type": "number",
+          "description": "Count of world items discovered by the learner."
+        },
+        "sharedForAnalytics": {
+          "type": "boolean",
+          "description": "Whether this anonymized score pair is included in classroom statistical analysis."
+        },
+        "avatarIdentity": {
+          "type": "string",
+          "description": "Selected learner avatar identity (male, female, or lgbtq).",
+          "enum": ["male", "female", "lgbtq"]
+        },
+        "avatarColor": {
+          "type": "string",
+          "description": "Selected Thai robe and sbai color palette.",
+          "enum": ["navy_gold", "ruby_gold", "emerald_jade", "violet_silver", "lotus_pink", "rainbow_pride"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the learner record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the learner record was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "schoolName",
+        "groupName",
+        "exploredCount",
+        "sharedForAnalytics",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Individual Pre-Test or Post-Test submission with category breakdown.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the learner owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "learnerId": {
+          "type": "string",
+          "description": "Reference ID of the parent LearnerResult document.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Learner display name at the time of submission.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "schoolName": {
+          "type": "string",
+          "description": "School name at the time of submission.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "phase": {
+          "type": "string",
+          "description": "Whether this attempt is pre-exploration or post-exploration.",
+          "enum": ["pre", "post"]
+        },
+        "modeSize": {
+          "type": "number",
+          "description": "Selected test length (20 or 100 questions).",
+          "enum": [20, 100]
+        },
+        "score": {
+          "type": "number",
+          "description": "Number of correct answers."
+        },
+        "total": {
+          "type": "number",
+          "description": "Total number of questions answered."
+        },
+        "percentage": {
+          "type": "number",
+          "description": "Percentage score (0-100)."
+        },
+        "exploredAtAttempt": {
+          "type": "number",
+          "description": "Discovery count when this attempt was submitted."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the attempt was submitted."
+        }
+      },
+      "required": [
+        "uid",
+        "learnerId",
+        "displayName",
+        "schoolName",
+        "phase",
+        "modeSize",
+        "score",
+        "total",
+        "percentage",
+        "exploredAtAttempt",
+        "createdAt"
+      ]
+    },
+    "WordOverride": {
+      "title": "WordOverride",
+      "description": "Admin-managed live vocabulary additions, edits, and deletions synchronized across the codex, world entities, quizzes, and study mini-games.",
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "Operation applied to the base vocabulary catalog.",
+          "enum": ["add", "edit", "delete"]
+        },
+        "catId": {
+          "type": "string",
+          "description": "Target synonym category identifier.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetWord": {
+          "type": "string",
+          "description": "Original Thai headword targeted for edit or delete (empty when adding).",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "word": {
+          "type": "string",
+          "description": "Replacement or newly added Thai synonym word (empty when deleting).",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "reading": {
+          "type": "string",
+          "description": "Thai pronunciation reading guide.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "meaning": {
+          "type": "string",
+          "description": "Thai definition / nuance meaning.",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "example": {
+          "type": "string",
+          "description": "Sample Thai sentence or poetic usage.",
+          "minLength": 0,
+          "maxLength": 320
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator who created this override.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the override was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the override was last updated."
+        }
+      },
+      "required": [
+        "action",
+        "catId",
+        "targetWord",
+        "word",
+        "reading",
+        "meaning",
+        "example",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/learnerResults/{learnerId}": {
+      "schema": { "$ref": "#/entities/LearnerResult" },
+      "description": "Learner display profiles and paired Pre/Post-Test summary scores."
+    },
+    "/testAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Immutable individual Pre-Test and Post-Test submission records."
+    },
+    "/wordOverrides/{overrideId}": {
+      "schema": { "$ref": "#/entities/WordOverride" },
+      "description": "Live cloud vocabulary overrides curated by the teacher administrator."
+    }
+  }
+}
+

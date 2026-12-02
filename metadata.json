@@ -1,0 +1,6 @@
+{
+  "name": "อุทยานคำไวพจน์ (Thai Synonym Garden)",
+  "description": "เว็บแอปพลิเคชันเกมการเรียนรู้ภาษาไทย 2.5D สำรวจ 6 ดินแดน แดนนรกภูมิ ช้างเอราวัณ 3 เศียร ตำราคำไวพจน์ 161 หมวด กว่า 2,260 คำ บัตรคำ เกมจับคู่ และแบบทดสอบ Pre/Post-Test",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
