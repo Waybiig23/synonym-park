@@ -114,8 +114,35 @@ export async function testConnection(): Promise<boolean> {
 export async function signInWithGoogle(): Promise<User> {
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
-  const cred = await signInWithPopup(auth, provider);
-  return cred.user;
+  try {
+    const cred = await signInWithPopup(auth, provider);
+    return cred.user;
+  } catch (err: unknown) {
+    const code = typeof err === 'object' && err !== null && 'code' in err ? String((err as { code?: unknown }).code) : '';
+    if (code === 'auth/unauthorized-domain') {
+      const host = typeof window !== 'undefined' ? window.location.hostname : 'โดเมนนี้';
+      throw new Error(
+        `โดเมน "${host}" ยังไม่ได้รับอนุญาตให้ล็อกอินใน Firebase (auth/unauthorized-domain) กรุณาเพิ่มโดเมนนี้ใน Firebase Console > Authentication > Settings > Authorized domains`
+      );
+    }
+    if (code === 'auth/popup-blocked') {
+      throw new Error('เบราว์เซอร์บล็อกหน้าต่างป๊อปอัป Google Login กรุณากดอนุญาต Pop-ups แล้วลองใหม่อีกครั้ง');
+    }
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+      throw new Error('ปิดหน้าต่างล็อกอินก่อนเสร็จสิ้น กรุณากดเข้าสู่ระบบใหม่อีกครั้ง');
+    }
+    const msg = err instanceof Error ? err.message : String(err || '');
+    if (
+      msg.includes('missing initial state') ||
+      msg.includes('sessionStorage') ||
+      code === 'auth/missing-initial-state'
+    ) {
+      throw new Error(
+        'เบราว์เซอร์บล็อกหรือล้างข้อมูล sessionStorage ระหว่างล็อกอิน (มักเกิดเมื่อใช้โหมดไม่ระบุตัวตน, Safari ที่ปิดคุกกี้ข้ามเว็บ, เบราว์เซอร์ในแอป LINE/Facebook หรืออีเมล SSO) กรุณาเปิดผ่าน Chrome / Safari โหมดปกติและอนุญาตคุกกี้ชั่วคราวแล้วลองใหม่'
+      );
+    }
+    throw err;
+  }
 }
 
 export async function signOutAccount(): Promise<void> {
