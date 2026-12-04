@@ -98,6 +98,19 @@ export interface CatalogWordItem {
   isEdited?: boolean;
 }
 
+export type FeedbackCategory = 'praise' | 'suggestion' | 'vocabulary';
+
+export interface VisitorFeedback {
+  id: string;
+  uid: string;
+  displayName: string;
+  schoolName: string;
+  category: FeedbackCategory;
+  rating: number;
+  message: string;
+  createdAtMs: number;
+}
+
 export interface CatalogCategory {
   id: string;
   groupTitle: string;

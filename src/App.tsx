@@ -15,6 +15,9 @@ import {
   fetchSharedAnalyticsOnce,
   subscribeMyLearners,
   subscribeWordOverrides,
+  submitVisitorFeedback,
+  subscribeVisitorFeedback,
+  deleteVisitorFeedback,
   makeLearnerDocId,
   sanitizeDisplayName,
   sanitizeSchoolName,
@@ -29,7 +32,9 @@ import {
   type AvatarIdentity,
   type AvatarColor,
   type CatalogCategory,
+  type FeedbackCategory,
   type PairedRecord,
+  type VisitorFeedback,
   type WordOverride,
 } from './stats';
 import AdminPortalModal from './AdminPortalModal';
@@ -57,9 +62,16 @@ export interface CloudBridge {
   };
   isAdmin: () => boolean;
   getWordOverrides: () => WordOverride[];
+  getProgressStatus: () => {
+    hasCompletedPre: boolean;
+    hasCompletedPost: boolean;
+    exploredCount: number;
+  };
   openEntryModal: () => void;
   openAnalyticsModal: (initialTab?: 'roster' | 'analytics') => void;
   openCertificateModal: () => void;
+  openWelcomeModal: () => void;
+  openFeedbackModal: () => void;
   openAdminModal: () => void;
   saveQuizResult: (payload: CloudSavePayload) => Promise<{ savedToCloud: boolean; message: string }>;
   syncExplored: (count: number) => void;
@@ -70,6 +82,12 @@ declare global {
     SynonymGardenCloud?: CloudBridge;
     SynonymGardenWorld?: {
       openQuiz: (phase?: 'pre' | 'post', mandatory?: boolean) => void;
+      getPostTestGateState?: () => {
+        unlocked: boolean;
+        hasPre: boolean;
+        exploredCount: number;
+        minRequired: number;
+      };
     };
     __SYNONYM_EXPLORED_COUNT__?: () => number;
     __SYNONYM_TOTAL_DISCOVERABLES__?: () => number;
@@ -79,6 +97,7 @@ declare global {
 }
 
 const LEARNER_LOCAL_KEY = 'thai_synonym_learner_v2';
+const WELCOME_OPT_OUT_KEY = 'thai_synonym_welcome_optout_v1';
 
 interface LocalLearnerState {
   displayName: string;
@@ -259,6 +278,30 @@ export default function App() {
   const [draftShared, setDraftShared] = useState(initial.sharedForAnalytics);
 
   const [showEntryModal, setShowEntryModal] = useState(true);
+  const [showWelcomeModal, setShowWelcomeModal] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(WELCOME_OPT_OUT_KEY) !== '1';
+    } catch {
+      return true;
+    }
+  });
+  const [welcomeOptOut, setWelcomeOptOut] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(WELCOME_OPT_OUT_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+  const [feedbackItems, setFeedbackItems] = useState<VisitorFeedback[]>([]);
+  const [feedbackLoading, setFeedbackLoading] = useState(false);
+  const [feedbackError, setFeedbackError] = useState('');
+  const [fbCategory, setFbCategory] = useState<FeedbackCategory>('praise');
+  const [fbRating, setFbRating] = useState<number>(5);
+  const [fbMessage, setFbMessage] = useState('');
+  const [fbSubmitting, setFbSubmitting] = useState(false);
+  const [fbSubmitNotice, setFbSubmitNotice] = useState('');
+
   const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
   const [analyticsTab, setAnalyticsTab] = useState<'roster' | 'analytics'>('roster');
   const [showCertificateModal, setShowCertificateModal] = useState(false);
@@ -269,6 +312,9 @@ export default function App() {
   const [entryError, setEntryError] = useState('');
   const [savingProfile, setSavingProfile] = useState(false);
 
+  const [liveExploredCount, setLiveExploredCount] = useState<number>(() =>
+    window.__SYNONYM_EXPLORED_COUNT__ ? window.__SYNONYM_EXPLORED_COUNT__() : 0
+  );
   const [sharedRecords, setSharedRecords] = useState<PairedRecord[]>([]);
   const [myRecords, setMyRecords] = useState<PairedRecord[]>([]);
   const [wordOverrides, setWordOverrides] = useState<WordOverride[]>([]);
@@ -277,9 +323,9 @@ export default function App() {
   const catalogStats = useMemo(() => {
     void catalogVersion;
     const fn = window.__SYNONYM_GET_CATALOG__;
-    if (typeof fn !== 'function') return { cats: 161, words: 1903 };
+    if (typeof fn !== 'function') return { cats: 161, words: 1925 };
     const cats = fn();
-    if (!cats || !cats.length) return { cats: 161, words: 1903 };
+    if (!cats || !cats.length) return { cats: 161, words: 1925 };
     return {
       cats: cats.length,
       words: cats.reduce((sum, c) => sum + (c.wordsObj?.length || 0), 0),
@@ -387,6 +433,44 @@ export default function App() {
     return () => unsub();
   }, []);
 
+  async function flushExploredSync(
+    explicitCount?: number,
+    options?: { createIfMissing?: boolean }
+  ): Promise<void> {
+    if (syncExploredTimerRef.current) {
+      clearTimeout(syncExploredTimerRef.current);
+      syncExploredTimerRef.current = null;
+    }
+    const target =
+      typeof explicitCount === 'number' ? explicitCount : pendingExploredCountRef.current;
+    if (target === null || target === undefined) return;
+    pendingExploredCountRef.current = null;
+
+    const cur = stateRef.current;
+    if (!cur.user || !cur.user.emailVerified || !cur.learnerId) return;
+    if (lastSyncedCountRef.current === -1 && target === 0 && !options?.createIfMissing) {
+      lastSyncedCountRef.current = 0;
+      return;
+    }
+    if (lastSyncedCountRef.current === target) return;
+    try {
+      const synced = await syncExploredCountToCloud(cur.learnerId, target, {
+        displayName: cur.displayName,
+        schoolName: cur.schoolName,
+        groupName: cur.groupName,
+        avatarIdentity: cur.avatarIdentity,
+        avatarColor: cur.avatarColor,
+        sharedForAnalytics: cur.sharedForAnalytics,
+        createIfMissing: Boolean(options?.createIfMissing),
+      });
+      if (synced) {
+        lastSyncedCountRef.current = target;
+      }
+    } catch {
+      // non-blocking background sync
+    }
+  }
+
   async function refreshSharedAnalytics(options?: { force?: boolean; manual?: boolean }) {
     const activeUser = stateRef.current.user;
     if (!activeUser || !activeUser.emailVerified) return;
@@ -406,6 +490,8 @@ export default function App() {
     setAnalyticsLoading(true);
     setAnalyticsError('');
     try {
+      const liveCount = window.__SYNONYM_EXPLORED_COUNT__ ? window.__SYNONYM_EXPLORED_COUNT__() : undefined;
+      await flushExploredSync(liveCount);
       const rows = await fetchSharedAnalyticsOnce();
       const fetchedAt = Date.now();
       lastRosterFetchedAtRef.current = fetchedAt;
@@ -422,25 +508,6 @@ export default function App() {
     }
   }
 
-  function flushExploredSync(explicitCount?: number) {
-    if (syncExploredTimerRef.current) {
-      clearTimeout(syncExploredTimerRef.current);
-      syncExploredTimerRef.current = null;
-    }
-    const target =
-      typeof explicitCount === 'number' ? explicitCount : pendingExploredCountRef.current;
-    if (target === null || target === undefined) return;
-    pendingExploredCountRef.current = null;
-
-    const cur = stateRef.current;
-    if (!cur.user || !cur.user.emailVerified || !cur.learnerId) return;
-    if (lastSyncedCountRef.current === target) return;
-    lastSyncedCountRef.current = target;
-    void syncExploredCountToCloud(cur.learnerId, target).catch(() => {
-      // non-blocking background sync
-    });
-  }
-
   useEffect(() => {
     if (rosterCooldownSec <= 0) return;
     const t = setTimeout(() => {
@@ -450,13 +517,28 @@ export default function App() {
   }, [rosterCooldownSec]);
 
   useEffect(() => {
+    const onExploredChanged = (ev: Event) => {
+      const ce = ev as CustomEvent<{ count?: number }>;
+      const nextCount =
+        typeof ce.detail?.count === 'number'
+          ? ce.detail.count
+          : window.__SYNONYM_EXPLORED_COUNT__
+            ? window.__SYNONYM_EXPLORED_COUNT__()
+            : 0;
+      setLiveExploredCount(nextCount);
+    };
+    window.addEventListener('synonym-explored-changed', onExploredChanged);
+    return () => window.removeEventListener('synonym-explored-changed', onExploredChanged);
+  }, []);
+
+  useEffect(() => {
     const onHide = () => {
       if (document.visibilityState === 'hidden') {
-        flushExploredSync();
+        void flushExploredSync();
       }
     };
     const onPageHide = () => {
-      flushExploredSync();
+      void flushExploredSync();
     };
     document.addEventListener('visibilitychange', onHide);
     window.addEventListener('pagehide', onPageHide);
@@ -518,6 +600,28 @@ export default function App() {
   }, [authReady, user]);
 
   useEffect(() => {
+    if (!authReady || !user || !user.emailVerified) {
+      setFeedbackItems([]);
+      setFeedbackError('');
+      setFeedbackLoading(false);
+      return;
+    }
+    setFeedbackLoading(true);
+    const unsubFb = subscribeVisitorFeedback(
+      (items) => {
+        setFeedbackItems(items);
+        setFeedbackError('');
+        setFeedbackLoading(false);
+      },
+      (err) => {
+        setFeedbackError(err instanceof Error ? err.message : 'ไม่สามารถโหลดข้อความคำแนะนำได้');
+        setFeedbackLoading(false);
+      }
+    );
+    return () => unsubFb();
+  }, [authReady, user]);
+
+  useEffect(() => {
     const onWorldCatalogChanged = () => setCatalogVersion((v) => v + 1);
     window.addEventListener('synonym-catalog-ready', onWorldCatalogChanged);
     return () => window.removeEventListener('synonym-catalog-ready', onWorldCatalogChanged);
@@ -525,13 +629,14 @@ export default function App() {
 
   // Automatically enforce mandatory Pre-Test on returning-session auto-login if user has no Pre-Test yet
   useEffect(() => {
-    if (isGateLocked || showEntryModal || !user) return;
+    if (isGateLocked || showEntryModal || showWelcomeModal || !user) return;
     const effectiveId =
       learnerId ||
       (displayName.trim() && schoolName.trim()
         ? makeLearnerDocId(user.uid, `${displayName}::${schoolName}`)
         : '');
     if (!effectiveId) return;
+    if (!learnerId) setLearnerId(effectiveId);
     if (autoPromptedPreKeyRef.current === effectiveId) return;
     autoPromptedPreKeyRef.current = effectiveId;
 
@@ -539,6 +644,23 @@ export default function App() {
     void (async () => {
       const cloudRec = await fetchLearnerRecordOnce(effectiveId).catch(() => null);
       if (cancelled) return;
+      const localExplored = window.__SYNONYM_EXPLORED_COUNT__ ? window.__SYNONYM_EXPLORED_COUNT__() : 0;
+      const cloudExplored = cloudRec?.exploredCount ?? 0;
+      const bestExplored = Math.max(localExplored, cloudExplored);
+      setLiveExploredCount(bestExplored);
+      lastSyncedCountRef.current = bestExplored;
+      if (cloudRec && localExplored > cloudExplored) {
+        const cur = stateRef.current;
+        await syncExploredCountToCloud(effectiveId, localExplored, {
+          displayName: cur.displayName,
+          schoolName: cur.schoolName,
+          groupName: cur.groupName,
+          avatarIdentity: cur.avatarIdentity,
+          avatarColor: cur.avatarColor,
+          sharedForAnalytics: cur.sharedForAnalytics,
+        }).catch(() => {});
+      }
+
       if (cloudRec && typeof cloudRec.preScore === 'number') {
         setLocalPre({
           score: cloudRec.preRaw ?? Math.round((cloudRec.preScore / 100) * (cloudRec.preTotal || 20)),
@@ -566,7 +688,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [isGateLocked, showEntryModal, user, learnerId, displayName, schoolName]);
+  }, [isGateLocked, showEntryModal, showWelcomeModal, user, learnerId, displayName, schoolName]);
 
   useEffect(() => {
     window.SynonymGardenCloud = {
@@ -592,6 +714,24 @@ export default function App() {
             isAdminEmail(stateRef.current.user.email)
         ),
       getWordOverrides: () => wordOverridesRef.current,
+      getProgressStatus: () => {
+        const cur = stateRef.current;
+        const exploredCount = window.__SYNONYM_EXPLORED_COUNT__
+          ? window.__SYNONYM_EXPLORED_COUNT__()
+          : 0;
+        const myCur = myRecords.find((r) => r.id === cur.learnerId);
+        const hasCompletedPre = Boolean(
+          cur.localPre !== null || (myCur && typeof myCur.preScore === 'number')
+        );
+        const hasCompletedPost = Boolean(
+          cur.localPost !== null || (myCur && typeof myCur.postScore === 'number')
+        );
+        return {
+          hasCompletedPre,
+          hasCompletedPost,
+          exploredCount: Math.max(exploredCount, myCur?.exploredCount ?? 0),
+        };
+      },
       openEntryModal: () => {
         setDraftName(stateRef.current.displayName || sanitizeDisplayName(stateRef.current.user?.displayName || ''));
         setDraftSchool(stateRef.current.schoolName);
@@ -607,10 +747,17 @@ export default function App() {
           setAnalyticsTab(initialTab);
         }
         setShowAnalyticsModal(true);
-        void refreshSharedAnalytics({ force: false });
+        void refreshSharedAnalytics({ force: true });
       },
       openCertificateModal: () => {
         setShowCertificateModal(true);
+      },
+      openWelcomeModal: () => {
+        setShowWelcomeModal(true);
+      },
+      openFeedbackModal: () => {
+        setFbSubmitNotice('');
+        setShowFeedbackModal(true);
       },
       openAdminModal: () => {
         if (
@@ -643,6 +790,7 @@ export default function App() {
         }
         pendingExploredCountRef.current = null;
         lastSyncedCountRef.current = payload.exploredCount;
+        setLiveExploredCount(payload.exploredCount);
 
         const safeName = sanitizeDisplayName(cur.displayName) || sanitizeDisplayName(cur.user.displayName || '') || 'ผู้สำรวจอักษร';
         const safeSchool = sanitizeSchoolName(cur.schoolName) || 'ไม่ระบุโรงเรียน';
@@ -669,6 +817,7 @@ export default function App() {
         };
       },
       syncExplored: (count: number) => {
+        setLiveExploredCount(count);
         const cur = stateRef.current;
         if (!cur.user || !cur.user.emailVerified || !cur.learnerId) return;
         if (lastSyncedCountRef.current === -1 && count === 0) {
@@ -684,23 +833,31 @@ export default function App() {
         const baseline = Math.max(0, lastSyncedCountRef.current);
         const delta = count - baseline;
 
-        if (delta >= 5 || delta < 0 || (count > 0 && count >= totalDisc)) {
-          flushExploredSync(count);
+        if (delta >= 2 || delta < 0 || (count > 0 && count >= totalDisc)) {
+          void flushExploredSync(count, { createIfMissing: true });
         } else if (!syncExploredTimerRef.current) {
           syncExploredTimerRef.current = setTimeout(() => {
-            flushExploredSync();
-          }, 20000);
+            void flushExploredSync(undefined, { createIfMissing: true });
+          }, 1500);
         }
       },
     };
-  }, []);
+  }, [myRecords]);
 
   const mergedRecords = useMemo(() => {
     const map = new Map<string, PairedRecord>();
     for (const r of sharedRecords) map.set(r.id, r);
     for (const r of myRecords) map.set(r.id, r);
-    return Array.from(map.values());
-  }, [sharedRecords, myRecords]);
+    return Array.from(map.values()).map((r) => {
+      const isMe =
+        (learnerId && r.id === learnerId) ||
+        Boolean(displayName && r.displayName === displayName && (!schoolName || r.schoolName === schoolName));
+      if (isMe) {
+        return { ...r, exploredCount: Math.max(r.exploredCount, liveExploredCount) };
+      }
+      return r;
+    });
+  }, [sharedRecords, myRecords, learnerId, displayName, schoolName, liveExploredCount]);
 
   const activeRecord = useMemo(() => {
     if (learnerId) {
@@ -831,12 +988,61 @@ export default function App() {
       }
 
       const explored = window.__SYNONYM_EXPLORED_COUNT__ ? window.__SYNONYM_EXPLORED_COUNT__() : 0;
+      const candidateId = makeLearnerDocId(activeUser.uid, `${cleanName}::${cleanSchool}`);
+      const isSwitchingLearner = Boolean(stateRef.current.learnerId && candidateId !== stateRef.current.learnerId);
+
+      // Update ref & localStorage synchronously so canvas avatar & NPC gender dialogue reflect changes immediately
+      stateRef.current = {
+        ...stateRef.current,
+        displayName: cleanName,
+        schoolName: cleanSchool,
+        groupName: cleanGroup,
+        avatarIdentity: draftAvatarIdentity,
+        avatarColor: draftAvatarColor,
+        learnerId: candidateId,
+        sharedForAnalytics: draftShared,
+        localPre: isSwitchingLearner ? null : stateRef.current.localPre,
+        localPost: isSwitchingLearner ? null : stateRef.current.localPost,
+      };
+      persistLocalState({
+        displayName: cleanName,
+        schoolName: cleanSchool,
+        groupName: cleanGroup,
+        avatarIdentity: draftAvatarIdentity,
+        avatarColor: draftAvatarColor,
+        learnerId: candidateId,
+        sharedForAnalytics: draftShared,
+        localPre: stateRef.current.localPre,
+        localPost: stateRef.current.localPost,
+      });
+      window.dispatchEvent(
+        new CustomEvent('synonym-learner-updated', {
+          detail: {
+            displayName: cleanName,
+            schoolName: cleanSchool,
+            groupName: cleanGroup,
+            avatarIdentity: draftAvatarIdentity,
+            avatarColor: draftAvatarColor,
+            learnerId: candidateId,
+            isSignedIn: Boolean(activeUser && activeUser.emailVerified),
+            email: activeUser.email || '',
+          },
+        })
+      );
+
       setDisplayName(cleanName);
       setSchoolName(cleanSchool);
       setGroupName(cleanGroup);
       setAvatarIdentity(draftAvatarIdentity);
       setAvatarColor(draftAvatarColor);
       setSharedForAnalytics(draftShared);
+      if (isSwitchingLearner) {
+        setLocalPre(null);
+        setLocalPost(null);
+      }
+
+      const existingCloudRec = await fetchLearnerRecordOnce(candidateId).catch(() => null);
+      const bestExplored = Math.max(explored, existingCloudRec?.exploredCount ?? 0);
 
       const nextId = await upsertLearnerProfile({
         displayName: cleanName,
@@ -844,15 +1050,17 @@ export default function App() {
         groupName: cleanGroup,
         avatarIdentity: draftAvatarIdentity,
         avatarColor: draftAvatarColor,
-        exploredCount: explored,
+        exploredCount: bestExplored,
         sharedForAnalytics: draftShared,
       });
       setLearnerId(nextId);
-      lastSyncedCountRef.current = explored;
+      setLiveExploredCount(bestExplored);
+      lastSyncedCountRef.current = bestExplored;
       pendingExploredCountRef.current = null;
 
-      const existingCloudRec = await fetchLearnerRecordOnce(nextId).catch(() => null);
       let hasPreAlready = typeof existingCloudRec?.preScore === 'number';
+      const activeLocalPre = isSwitchingLearner ? null : stateRef.current.localPre;
+      const activeLocalPost = isSwitchingLearner ? null : stateRef.current.localPost;
 
       if (existingCloudRec && typeof existingCloudRec.preScore === 'number') {
         setLocalPre({
@@ -862,7 +1070,7 @@ export default function App() {
           total: existingCloudRec.preTotal || 20,
           pct: existingCloudRec.preScore,
         });
-      } else if (localPre) {
+      } else if (activeLocalPre) {
         hasPreAlready = true;
         await saveQuizScoreToCloud({
           learnerId: nextId,
@@ -872,11 +1080,11 @@ export default function App() {
           avatarIdentity: draftAvatarIdentity,
           avatarColor: draftAvatarColor,
           phase: 'pre',
-          modeSize: localPre.total === 100 ? 100 : 20,
-          score: localPre.score,
-          total: localPre.total,
-          percentage: localPre.pct,
-          exploredCount: explored,
+          modeSize: activeLocalPre.total === 100 ? 100 : 20,
+          score: activeLocalPre.score,
+          total: activeLocalPre.total,
+          percentage: activeLocalPre.pct,
+          exploredCount: bestExplored,
           sharedForAnalytics: draftShared,
         });
       }
@@ -889,7 +1097,7 @@ export default function App() {
           total: existingCloudRec.postTotal || 20,
           pct: existingCloudRec.postScore,
         });
-      } else if (localPost) {
+      } else if (activeLocalPost) {
         await saveQuizScoreToCloud({
           learnerId: nextId,
           displayName: cleanName,
@@ -898,19 +1106,22 @@ export default function App() {
           avatarIdentity: draftAvatarIdentity,
           avatarColor: draftAvatarColor,
           phase: 'post',
-          modeSize: localPost.total === 100 ? 100 : 20,
-          score: localPost.score,
-          total: localPost.total,
-          percentage: localPost.pct,
-          exploredCount: explored,
+          modeSize: activeLocalPost.total === 100 ? 100 : 20,
+          score: activeLocalPost.score,
+          total: activeLocalPost.total,
+          percentage: activeLocalPost.pct,
+          exploredCount: bestExplored,
           sharedForAnalytics: draftShared,
         });
       }
 
-      autoPromptedPreKeyRef.current = nextId;
+      // If WelcomeModal is currently open on first login and user has no Pre-Test yet,
+      // keep autoPromptedPreKeyRef unset so closing WelcomeModal launches mandatory Pre-Test cleanly.
+      autoPromptedPreKeyRef.current = !hasPreAlready && showWelcomeModal ? null : nextId;
       setShowEntryModal(false);
+      void refreshSharedAnalytics({ force: true });
 
-      if (!hasPreAlready) {
+      if (!hasPreAlready && !showWelcomeModal) {
         setTimeout(() => {
           window.SynonymGardenWorld?.openQuiz('pre', true);
         }, 120);
@@ -936,7 +1147,56 @@ export default function App() {
     setLocalPre(null);
     setLocalPost(null);
     setShowAdminModal(false);
+    setShowFeedbackModal(false);
     setShowEntryModal(true);
+  }
+
+  async function handleSubmitFeedback(e: React.FormEvent) {
+    e.preventDefault();
+    setFbSubmitNotice('');
+    if (!user || !user.emailVerified) {
+      setFbSubmitNotice('กรุณาเข้าสู่ระบบด้วยอีเมล Google ก่อนส่งคำแนะนำ');
+      return;
+    }
+    if (!fbMessage.trim()) {
+      setFbSubmitNotice('กรุณาพิมพ์ข้อความก่อนกดส่ง');
+      return;
+    }
+    setFbSubmitting(true);
+    try {
+      await submitVisitorFeedback({
+        displayName: displayName || user.displayName || 'ผู้เยี่ยมชม',
+        schoolName: schoolName || '',
+        category: fbCategory,
+        rating: fbRating,
+        message: fbMessage,
+      });
+      setFbMessage('');
+      setFbRating(5);
+      setFbSubmitNotice('ขอบคุณสำหรับความคิดเห็น! บันทึกลงกระดานเรียบร้อยแล้ว');
+    } catch (err) {
+      setFbSubmitNotice(err instanceof Error ? err.message : 'บันทึกไม่สำเร็จ กรุณาลองใหม่');
+    } finally {
+      setFbSubmitting(false);
+    }
+  }
+
+  async function handleDeleteFeedback(feedbackId: string) {
+    try {
+      await deleteVisitorFeedback(feedbackId);
+    } catch (err) {
+      setFbSubmitNotice(err instanceof Error ? err.message : 'ไม่สามารถลบข้อความได้');
+    }
+  }
+
+  function toggleWelcomeOptOut(checked: boolean) {
+    setWelcomeOptOut(checked);
+    try {
+      if (checked) localStorage.setItem(WELCOME_OPT_OUT_KEY, '1');
+      else localStorage.removeItem(WELCOME_OPT_OUT_KEY);
+    } catch {
+      // ignore storage errors
+    }
   }
 
   const formattedRosterTime = useMemo(() => {
@@ -975,7 +1235,11 @@ export default function App() {
 
     const W = 1400;
     const H = 990;
-    const explored = activeRecord?.exploredCount ?? (window.__SYNONYM_EXPLORED_COUNT__ ? window.__SYNONYM_EXPLORED_COUNT__() : 0);
+    const explored = Math.max(
+      activeRecord?.exploredCount ?? 0,
+      liveExploredCount,
+      window.__SYNONYM_EXPLORED_COUNT__ ? window.__SYNONYM_EXPLORED_COUNT__() : 0
+    );
     const totalDisc = window.__SYNONYM_TOTAL_DISCOVERABLES__ ? window.__SYNONYM_TOTAL_DISCOVERABLES__() : 86;
     const questStatus = window.__SYNONYM_DAILY_QUEST_STATUS__ ? window.__SYNONYM_DAILY_QUEST_STATUS__() : { completed: 0, total: 3 };
     const titleStr = getHonorTitle(postPct, prePct, explored);
@@ -1579,7 +1843,7 @@ export default function App() {
                 onClick={() => {
                   setAnalyticsTab('roster');
                   setShowAnalyticsModal(true);
-                  void refreshSharedAnalytics({ force: false });
+                  void refreshSharedAnalytics({ force: true });
                 }}
                 title="เปิดแท็บรายนามเต็มจอ"
                 className="px-2 py-1 text-[11px] font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors"
@@ -1659,7 +1923,7 @@ export default function App() {
                   onClick={() => {
                     setAnalyticsTab('roster');
                     setShowAnalyticsModal(true);
-                    void refreshSharedAnalytics({ force: false });
+                    void refreshSharedAnalytics({ force: true });
                   }}
                   className="px-2.5 py-1.5 text-[11px] font-medium rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 transition-colors"
                 >
@@ -2089,11 +2353,21 @@ export default function App() {
                   type="button"
                   onClick={() => {
                     setShowCertificateModal(false);
-                    window.SynonymGardenWorld?.openQuiz('post', false);
+                    if (prePct === null && !isAdmin) {
+                      window.SynonymGardenWorld?.openQuiz('pre', false);
+                    } else if (!isAdmin && liveExploredCount < 15) {
+                      return;
+                    } else {
+                      window.SynonymGardenWorld?.openQuiz('post', false);
+                    }
                   }}
                   className="px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shrink-0"
                 >
-                  ไปทำแบบทดสอบหลังสำรวจ (Post-Test)
+                  {prePct === null && !isAdmin
+                    ? 'ทำ Pre-Test ก่อนปลดล็อก Post-Test'
+                    : !isAdmin && liveExploredCount < 15
+                      ? `สำรวจเพิ่มอีก ${15 - liveExploredCount} แห่ง เพื่อปลดล็อก Post-Test`
+                      : 'ไปทำแบบทดสอบหลังสำรวจ (Post-Test)'}
                 </button>
               </div>
             )}
@@ -2105,6 +2379,343 @@ export default function App() {
                 height={990}
                 className="w-full max-w-3xl h-auto rounded-xl shadow-2xl border border-amber-400/50 bg-[#FFFDF7]"
               />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Welcome Overview & Teacher Guide Modal */}
+      {showWelcomeModal && (
+        <div className="fixed inset-0 z-[90] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-5">
+          <div className="bg-[#F8F7F4] border border-amber-300/60 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden text-slate-900">
+            <div className="px-5 sm:px-7 py-4 sm:py-5 bg-slate-950 text-white border-b border-amber-400/35 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-[11px] font-semibold text-amber-300 uppercase tracking-wider">ยินดีต้อนรับสู่</div>
+                <h2 className="font-display text-lg sm:text-2xl font-bold text-white mt-0.5">
+                  อุทยานคำไวพจน์ (Thai Synonym Garden)
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+                  แหล่งเรียนรู้คำไวพจน์ ๖ ดินแดน · อ้างอิงพจนานุกรม ฉบับราชบัณฑิตยสถาน พ.ศ. ๒๕๕๔ ({catalogStats.words.toLocaleString()} คำ)
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowWelcomeModal(false)}
+                className="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 text-white shrink-0 transition-colors"
+              >
+                ปิด
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto touch-pan-y custom-scroll p-4 sm:p-6 space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <section className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2.5 shadow-sm">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-emerald-900">
+                    ภายในอุทยานคำไวพจน์มีอะไรบ้าง?
+                  </h3>
+                  <ul className="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed list-disc list-inside">
+                    <li>
+                      <strong className="text-slate-900">โลกสำรวจ ๖ ดินแดนตำนานไทย:</strong> เมืองหลวง, สระปทุม, ป่าหิมพานต์, อ่าวมหาสมุทร, แดนสวรรค์ และยมโลก พร้อมตัวละคร สัตว์หิมพานต์ และพาหนะขี่ชมอุทยาน
+                    </li>
+                    <li>
+                      <strong className="text-slate-900">ตำราคำไวพจน์ {catalogStats.cats} หมวด ({catalogStats.words.toLocaleString()} คำ):</strong> พร้อมคำอ่านชัดเจน เสียงอ่านภาษาไทย ๓ ระดับความเร็ว ความหมาย ตัวอย่างประโยค และแหล่งอ้างอิงราชบัณฑิตยสถาน (dictionary.orst.go.th)
+                    </li>
+                    <li>
+                      <strong className="text-slate-900">ศูนย์ฝึกและมินิเกมครบวงจร:</strong> บัตรคำ Flashcard, เกมจับคู่ ๖ คู่, มินิเกมทายคำจากตัวละคร ๑๐ ข้อ และแบบทดสอบ Pre-Test / Post-Test
+                    </li>
+                  </ul>
+                </section>
+
+                <section className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2.5 shadow-sm">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-amber-900">
+                    ขั้นตอนการใช้งาน ๔ ขั้นตอน
+                  </h3>
+                  <ol className="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
+                    <li className="flex gap-2.5">
+                      <span className="w-6 h-6 rounded-lg bg-slate-900 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                      <span><strong className="text-slate-900">ลงชื่อเข้าสู่ระบบ:</strong> เชื่อมต่อด้วยอีเมล Google ระบุชื่อ–โรงเรียน และแต่งชุดอวตารประจำตัว</span>
+                    </li>
+                    <li className="flex gap-2.5">
+                      <span className="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                      <span><strong className="text-slate-900">ทำแบบทดสอบก่อนสำรวจ (Pre-Test):</strong> เลือกชุด ๒๐ หรือ ๑๐๐ ข้อ เพื่อบันทึกคะแนนพื้นฐานก่อนเดินชม</span>
+                    </li>
+                    <li className="flex gap-2.5">
+                      <span className="w-6 h-6 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                      <span><strong className="text-slate-900">สำรวจอย่างน้อย ๑๕ แห่ง &amp; ฝึกตำรา:</strong> พูดคุยกับตัวละคร อ่านตำรา ฟังเสียงอ่าน และเล่นมินิเกมทบทวน</span>
+                    </li>
+                    <li className="flex gap-2.5">
+                      <span className="w-6 h-6 rounded-lg bg-violet-600 text-white font-bold text-xs flex items-center justify-center shrink-0">4</span>
+                      <span><strong className="text-slate-900">ปลดล็อก Post-Test &amp; รับเกียรติบัตร:</strong> ทำ Post-Test เพื่อเทียบพัฒนาการ (ผ่าน 90% ขึ้นไป ดาวน์โหลดเกียรติบัตร PNG ได้ทันที)</span>
+                    </li>
+                  </ol>
+                </section>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <section className="bg-amber-50/85 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-2">
+                  <div className="text-xs font-bold text-amber-800 uppercase tracking-wider">ผู้สร้างและพัฒนาสื่อการเรียนรู้</div>
+                  <h3 className="font-display text-lg font-bold text-slate-950">
+                    ว่าที่ ร.ต. สิวพล ท้าวอินต๊ะ (ครูเวย์บิ๊ก)
+                  </h3>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900 text-amber-300 text-xs sm:text-sm font-semibold">
+                    <span>IG : 9way_biig</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed pt-1">
+                    พัฒนาขึ้นเพื่อส่งเสริมการเรียนรู้คำไวพจน์และวรรณคดีไทยแบบเชิงรุก (Active Learning) ให้นักเรียนสนุกกับการสำรวจ ฟังเสียงอ่านที่ถูกต้อง และเข้าถึงคลังศัพท์มาตรฐานราชบัณฑิตยสถานได้ทุกอุปกรณ์
+                  </p>
+                </section>
+
+                <section className="bg-emerald-50/85 border border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-2">
+                  <div className="text-xs font-bold text-emerald-800 uppercase tracking-wider">ประโยชน์สำหรับครูภาษาไทย</div>
+                  <ul className="text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed list-disc list-inside">
+                    <li><strong className="text-slate-900">วัดผลสัมฤทธิ์ทางสถิติอัตโนมัติ:</strong> มีผลคะแนน Pre/Post-Test พร้อมคำนวณ Paired Sample t-test และ Cohen&apos;s d แยกตามโรงเรียน</li>
+                    <li><strong className="text-slate-900">ติดตามผู้เรียนรายบุคคล:</strong> ดูรายนามผู้เยี่ยมชม คะแนน และจำนวนสถานที่ที่สำรวจได้แบบเรียลไทม์</li>
+                    <li><strong className="text-slate-900">คัดกรองจุดอ่อน–ทบทวนคำผิด:</strong> แสดงหมวดที่นักเรียนควรทบทวน และมีระบบรวบรวมคำที่ตอบผิดบ่อยให้ฝึกซ้ำอัตโนมัติ</li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+
+            <div className="px-4 sm:px-6 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <label className="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={welcomeOptOut}
+                  onChange={(e) => toggleWelcomeOptOut(e.target.checked)}
+                  className="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                />
+                <span>ไม่แสดงหน้าแนะนำอัตโนมัติในครั้งถัดไป</span>
+              </label>
+              <div className="flex flex-wrap items-center gap-2 ml-auto">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowWelcomeModal(false);
+                    setShowFeedbackModal(true);
+                  }}
+                  className="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-900 transition-colors"
+                >
+                  กระดานคำแนะนำ
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowWelcomeModal(false)}
+                  className="px-5 py-2 text-xs sm:text-sm font-bold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors shadow-sm"
+                >
+                  เข้าสู่อุทยานคำไวพจน์ →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Visitor Feedback & Suggestions Board Modal */}
+      {showFeedbackModal && (
+        <div className="fixed inset-0 z-[75] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-2 sm:p-5">
+          <div className="bg-[#F8F7F4] border border-slate-200 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden text-slate-900">
+            <div className="px-4 sm:px-6 py-4 bg-slate-950 text-white border-b border-teal-500/35 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="font-display text-lg sm:text-xl font-bold text-white truncate">
+                  กระดานคำแนะนำและข้อเสนอแนะพัฒนาเว็บ
+                </h2>
+                <p className="text-xs sm:text-sm text-teal-200/90 mt-0.5 truncate">
+                  ร่วมส่งคำชื่นชม ข้อเสนอแนะ หรือแนะนำคำไวพจน์เพิ่มเติมแก่ครูเวย์บิ๊ก
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowFeedbackModal(false)}
+                className="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors shrink-0"
+              >
+                ปิด
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto touch-pan-y custom-scroll p-4 sm:p-6 space-y-5">
+              <form
+                onSubmit={handleSubmitFeedback}
+                className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-display text-base font-bold text-slate-900">
+                    เขียนความประทับใจ / ข้อเสนอแนะของคุณ
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    ในนาม: <strong className="text-slate-800">{displayName || user?.displayName || 'ผู้เยี่ยมชม'}</strong>
+                    {schoolName ? ` · ${schoolName}` : ''}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {(
+                    [
+                      ['praise', 'คำชื่นชม / กำลังใจ'],
+                      ['suggestion', 'เสนอแนะพัฒนาเว็บ'],
+                      ['vocabulary', 'แนะนำคำศัพท์ / เนื้อหา'],
+                    ] as const
+                  ).map(([val, label]) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setFbCategory(val)}
+                      className={`px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border transition-colors ${
+                        fbCategory === val
+                          ? 'border-teal-600 bg-teal-600 text-white shadow-sm'
+                          : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-slate-600 mr-1">ความพึงพอใจ:</span>
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        key={star}
+                        type="button"
+                        onClick={() => setFbRating(star)}
+                        className={`w-8 h-8 rounded-lg text-base font-bold transition-colors ${
+                          star <= fbRating
+                            ? 'bg-amber-400 text-slate-950'
+                            : 'bg-slate-100 text-slate-400 hover:bg-slate-200'
+                        }`}
+                        aria-label={`ให้คะแนน ${star} ดาว`}
+                      >
+                        ★
+                      </button>
+                    ))}
+                  </div>
+                  <span className="text-xs text-slate-500 tabular-nums">{fbMessage.length}/500</span>
+                </div>
+
+                <textarea
+                  value={fbMessage}
+                  onChange={(e) => setFbMessage(e.target.value.slice(0, 500))}
+                  maxLength={500}
+                  rows={3}
+                  placeholder="พิมพ์คำชม ความรู้สึกหลังสำรวจอุทยาน หรือข้อเสนอแนะเพื่อพัฒนาเว็บไซต์เพิ่มเติม..."
+                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 text-slate-900"
+                />
+
+                {fbSubmitNotice && (
+                  <div className="text-xs sm:text-sm font-medium text-teal-800 bg-teal-50 border border-teal-200 rounded-xl px-3.5 py-2">
+                    {fbSubmitNotice}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  {!hasVerifiedAuth ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowFeedbackModal(false);
+                        setShowEntryModal(true);
+                      }}
+                      className="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-900 text-amber-300 hover:bg-slate-800 transition-colors"
+                    >
+                      เข้าสู่ระบบ Google ก่อนส่งคำแนะนำ
+                    </button>
+                  ) : (
+                    <div className="text-xs text-slate-500">ข้อความจะแสดงบนกระดานคำแนะนำทันที</div>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={fbSubmitting || !hasVerifiedAuth}
+                    className="px-5 py-2 text-xs sm:text-sm font-bold rounded-xl bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white transition-colors shadow-sm ml-auto"
+                  >
+                    {fbSubmitting ? 'กำลังส่ง...' : 'ส่งคำแนะนำ'}
+                  </button>
+                </div>
+              </form>
+
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-display text-base font-bold text-slate-900 tabular-nums">
+                    ความคิดเห็นจากผู้เยี่ยมชม ({feedbackItems.length})
+                  </h3>
+                </div>
+
+                {feedbackError ? (
+                  <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-xs sm:text-sm text-rose-800">
+                    {feedbackError}
+                  </div>
+                ) : feedbackLoading ? (
+                  <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">
+                    กำลังโหลดความคิดเห็นจากฐานข้อมูล...
+                  </div>
+                ) : feedbackItems.length === 0 ? (
+                  <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">
+                    {hasVerifiedAuth
+                      ? 'ยังไม่มีข้อความคำแนะนำ เชิญร่วมประเดิมข้อความแรกได้เลย!'
+                      : 'กรุณาเข้าสู่ระบบด้วยอีเมล Google เพื่อดูและร่วมแสดงความคิดเห็น'}
+                  </div>
+                ) : (
+                  <div className="space-y-2.5">
+                    {feedbackItems.map((item) => {
+                      const canDelete = Boolean(isAdmin || (user && item.uid === user.uid));
+                      const catLabel =
+                        item.category === 'praise'
+                          ? 'คำชื่นชม'
+                          : item.category === 'vocabulary'
+                            ? 'แนะนำคำศัพท์'
+                            : 'เสนอแนะพัฒนาเว็บ';
+                      const dateLabel = item.createdAtMs
+                        ? new Intl.DateTimeFormat('th-TH', {
+                            day: 'numeric',
+                            month: 'short',
+                            year: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          }).format(new Date(item.createdAtMs))
+                        : 'เมื่อสักครู่';
+                      return (
+                        <div
+                          key={item.id}
+                          className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2 shadow-sm"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="min-w-0">
+                              <div className="font-display font-bold text-sm text-slate-900 truncate">
+                                {item.displayName}
+                                {item.schoolName && (
+                                  <span className="font-sans font-normal text-xs text-slate-500 ml-1.5">
+                                    · {item.schoolName}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-[11px] text-slate-400">{dateLabel}</div>
+                            </div>
+                            <div className="flex items-center gap-2 shrink-0">
+                              <span className="px-2 py-0.5 text-[11px] font-semibold rounded-lg bg-teal-50 border border-teal-200 text-teal-800">
+                                {catLabel}
+                              </span>
+                              <span className="text-amber-500 text-xs font-bold tracking-tight tabular-nums">
+                                {'★'.repeat(item.rating)}
+                              </span>
+                              {canDelete && (
+                                <button
+                                  type="button"
+                                  onClick={() => void handleDeleteFeedback(item.id)}
+                                  className="px-2 py-0.5 text-[11px] font-semibold rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition-colors"
+                                >
+                                  ลบ
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+                            {item.message}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>

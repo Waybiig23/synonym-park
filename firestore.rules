@@ -103,9 +103,22 @@ service cloud.firestore {
         );
     }
 
+    function isValidVisitorFeedback(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'schoolName', 'category', 'rating', 'message', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'schoolName', 'category', 'rating', 'message', 'createdAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60
+        && data.schoolName is string && data.schoolName.size() <= 80
+        && data.category is string && data.category in ['praise', 'suggestion', 'vocabulary']
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 500
+        && data.createdAt is timestamp;
+    }
+
     match /learnerResults/{learnerId} {
       allow get: if isVerifiedUser() && isValidId(learnerId) && (
-        existing().uid == request.auth.uid || existing().sharedForAnalytics == true || isAdmin()
+        resource == null || existing().uid == request.auth.uid || existing().sharedForAnalytics == true || isAdmin()
       );
       allow list: if isVerifiedUser() && (
         resource.data.uid == request.auth.uid || resource.data.sharedForAnalytics == true || isAdmin()
@@ -118,12 +131,23 @@ service cloud.firestore {
         && incoming().updatedAt == request.time;
       allow update: if isVerifiedUser()
         && isValidId(learnerId)
+        && resource != null
         && (existing().uid == request.auth.uid || isAdmin())
         && isValidLearnerResult(incoming())
         && incoming().uid == existing().uid
-        && incoming().createdAt == existing().createdAt
+        && (
+          ('createdAt' in existing() && existing().createdAt is timestamp && incoming().createdAt == existing().createdAt) ||
+          ((!('createdAt' in existing()) || !(existing().createdAt is timestamp)) && incoming().createdAt == request.time)
+        )
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly([
+        && incoming().diff(existing()).addedKeys().hasOnly([
+          'displayName', 'schoolName', 'groupName',
+          'avatarIdentity', 'avatarColor',
+          'preRaw', 'preTotal', 'preScore',
+          'postRaw', 'postTotal', 'postScore',
+          'exploredCount', 'sharedForAnalytics', 'createdAt', 'updatedAt'
+        ])
+        && incoming().diff(existing()).changedKeys().hasOnly([
           'displayName', 'schoolName', 'groupName',
           'avatarIdentity', 'avatarColor',
           'preRaw', 'preTotal', 'preScore',
@@ -135,7 +159,7 @@ service cloud.firestore {
 
     match /testAttempts/{attemptId} {
       allow get: if isVerifiedUser() && isValidId(attemptId) && (
-        existing().uid == request.auth.uid || isAdmin()
+        resource == null || existing().uid == request.auth.uid || isAdmin()
       );
       allow list: if isVerifiedUser() && (
         resource.data.uid == request.auth.uid || isAdmin()
@@ -161,6 +185,7 @@ service cloud.firestore {
         && incoming().updatedAt == request.time;
       allow update: if isAdmin()
         && isValidId(overrideId)
+        && resource != null
         && isValidWordOverride(incoming())
         && incoming().updatedByUid == existing().updatedByUid
         && incoming().createdAt == existing().createdAt
@@ -169,6 +194,20 @@ service cloud.firestore {
           'action', 'catId', 'targetWord', 'word', 'reading', 'meaning', 'example', 'updatedAt'
         ]);
       allow delete: if isAdmin() && isValidId(overrideId);
+    }
+
+    match /visitorFeedback/{feedbackId} {
+      allow get: if isVerifiedUser() && isValidId(feedbackId);
+      allow list: if isVerifiedUser();
+      allow create: if isVerifiedUser()
+        && isValidId(feedbackId)
+        && isValidVisitorFeedback(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser()
+        && isValidId(feedbackId)
+        && resource != null
+        && (existing().uid == request.auth.uid || isAdmin());
     }
   }
 }

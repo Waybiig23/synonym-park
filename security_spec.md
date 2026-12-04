@@ -9,6 +9,7 @@
 6. **PII Isolation**: No email, phone number, or home address fields are stored or permitted in `learnerResults` or `testAttempts`.
 7. **Volumetric & Type Bounds**: `displayName` is 1..60 chars, `schoolName` is 1..80 chars, `groupName` is 0..40 chars, percentages are 0..100, `modeSize` is in `[20, 100]`, `phase` is in `['pre', 'post']`, and IDs match `^[a-zA-Z0-9_\-]+$` (`<= 128` chars).
 8. **Admin-Only Vocabulary Overrides (`WordOverride`)**: Only `isAdmin()` (`request.auth.token.email == 'siwapon.4748@gmail.com'` with `email_verified == true`) may `create`, `update`, or `delete` `/wordOverrides/{overrideId}`. `action` must be `'add' | 'edit' | 'delete'`, `catId` matches `^[a-zA-Z0-9_\-]+$` (`1..64`), `word` (`<= 80`), `targetWord` (`<= 80`), `reading` (`<= 120`), `meaning` (`<= 240`), `example` (`<= 320`), `updatedByUid == request.auth.uid`, and no raw email/PII fields are permitted.
+9. **Visitor Feedback Board (`VisitorFeedback`)**: Verified signed-in users (`isVerifiedUser()`) may read and create `/visitorFeedback/{feedbackId}` entries bound to `uid == request.auth.uid` with `createdAt == request.time`, `displayName` (`1..60`), `schoolName` (`0..80`), `category` in `['praise', 'suggestion', 'vocabulary']`, integer `rating` (`1..5`), `message` (`1..500`), and strict field allowlist (no email PII). Updates are forbidden (`allow update: if false`), and deletion is restricted to the document owner (`existing().uid == request.auth.uid`) or `isAdmin()`.
 
 ## 2. The "Dirty Dozen+" Attack Payloads (All Must Return PERMISSION_DENIED)
 1. **Unauthenticated Create**: Creating `/learnerResults/id1` without auth (`request.auth == null`).
@@ -25,4 +26,6 @@
 12. **Attempt Tampering**: Attempting to `update` or `delete` an existing `/testAttempts/att1` document.
 13. **Non-Admin Word Override**: Regular verified learner attempting to `create`, `update`, or `delete` `/wordOverrides/ov1`.
 14. **Word Override PII/Oversize Injection**: Admin attempting to inject `updatedByEmail` or a 1000-char `meaning` into `/wordOverrides/ov1`.
+15. **Feedback Spoofing / Oversized Message**: Creating `/visitorFeedback/fb1` with `uid` of another user, `rating: 99`, an email field, or a 600-char `message`.
+16. **Unauthorized Feedback Delete**: Regular user `uidB` attempting to `delete` or `update` `uidA`'s `/visitorFeedback/fb1`.
 

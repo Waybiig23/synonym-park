@@ -16,6 +16,7 @@ import {
   updateDoc,
   addDoc,
   deleteDoc,
+  deleteField,
   getDocs,
   writeBatch,
   collection,
@@ -30,8 +31,10 @@ import firebaseConfig from '../firebase-applet-config.json';
 import type {
   AvatarColor,
   AvatarIdentity,
+  FeedbackCategory,
   PairedRecord,
   TestAttemptRecord,
+  VisitorFeedback,
   WordOverride,
   WordOverrideAction,
 } from './stats';
@@ -207,9 +210,168 @@ export interface UpsertLearnerInput {
   sharedForAnalytics: boolean;
 }
 
+export interface LearnerFallbackProfile {
+  displayName?: string;
+  schoolName?: string;
+  groupName?: string;
+  avatarIdentity?: AvatarIdentity;
+  avatarColor?: AvatarColor;
+  sharedForAnalytics?: boolean;
+  createIfMissing?: boolean;
+}
+
+const ALLOWED_LEARNER_DOC_KEYS = new Set([
+  'uid',
+  'displayName',
+  'schoolName',
+  'groupName',
+  'avatarIdentity',
+  'avatarColor',
+  'preRaw',
+  'preTotal',
+  'preScore',
+  'postRaw',
+  'postTotal',
+  'postScore',
+  'exploredCount',
+  'sharedForAnalytics',
+  'createdAt',
+  'updatedAt',
+]);
+
+function isValidFirestoreTimestamp(val: unknown): boolean {
+  return Boolean(
+    val &&
+      typeof val === 'object' &&
+      'toMillis' in val &&
+      typeof (val as { toMillis?: unknown }).toMillis === 'function'
+  );
+}
+
+function buildScoreGroupHeal(
+  existingData: Record<string, unknown>,
+  prefix: 'pre' | 'post'
+): Record<string, unknown> {
+  const rawKey = `${prefix}Raw`;
+  const totalKey = `${prefix}Total`;
+  const scoreKey = `${prefix}Score`;
+  const hasAny =
+    rawKey in existingData || totalKey in existingData || scoreKey in existingData;
+  if (!hasAny) return {};
+
+  const rawVal = existingData[rawKey];
+  const totalVal = existingData[totalKey];
+  const scoreVal = existingData[scoreKey];
+
+  const isAlreadyValid =
+    rawKey in existingData &&
+    totalKey in existingData &&
+    scoreKey in existingData &&
+    typeof rawVal === 'number' &&
+    Number.isFinite(rawVal) &&
+    rawVal >= 0 &&
+    typeof totalVal === 'number' &&
+    (totalVal === 20 || totalVal === 100) &&
+    rawVal <= totalVal &&
+    typeof scoreVal === 'number' &&
+    Number.isFinite(scoreVal) &&
+    scoreVal >= 0 &&
+    scoreVal <= 100;
+
+  if (isAlreadyValid) return {};
+
+  if (typeof scoreVal === 'number' && Number.isFinite(scoreVal)) {
+    const pct = Math.max(0, Math.min(100, Math.round(scoreVal * 10) / 10));
+    const total = totalVal === 100 ? 100 : 20;
+    const raw =
+      typeof rawVal === 'number' && Number.isFinite(rawVal) && rawVal >= 0 && rawVal <= total
+        ? Math.round(rawVal)
+        : Math.max(0, Math.min(total, Math.round((pct / 100) * total)));
+    return {
+      [rawKey]: raw,
+      [totalKey]: total,
+      [scoreKey]: pct,
+    };
+  }
+
+  // Incomplete/corrupted score fields with no valid percentage -> strip cleanly
+  const cleanup: Record<string, unknown> = {};
+  if (rawKey in existingData) cleanup[rawKey] = deleteField();
+  if (totalKey in existingData) cleanup[totalKey] = deleteField();
+  if (scoreKey in existingData) cleanup[scoreKey] = deleteField();
+  return cleanup;
+}
+
+function buildLearnerHealPatch(
+  existingData: Record<string, unknown>,
+  fallback?: LearnerFallbackProfile
+): Record<string, unknown> {
+  const patch: Record<string, unknown> = {};
+
+  for (const key of Object.keys(existingData)) {
+    if (!ALLOWED_LEARNER_DOC_KEYS.has(key)) {
+      patch[key] = deleteField();
+    }
+  }
+
+  const curName =
+    typeof existingData.displayName === 'string' ? sanitizeDisplayName(existingData.displayName) : '';
+  if (!curName || existingData.displayName !== curName) {
+    patch.displayName =
+      curName || sanitizeDisplayName(fallback?.displayName || '') || 'ผู้สำรวจอักษร';
+  }
+
+  const curSchool =
+    typeof existingData.schoolName === 'string' ? sanitizeSchoolName(existingData.schoolName) : '';
+  if (!curSchool || existingData.schoolName !== curSchool) {
+    patch.schoolName =
+      curSchool || sanitizeSchoolName(fallback?.schoolName || '') || 'ไม่ระบุโรงเรียน';
+  }
+
+  if (typeof existingData.groupName !== 'string' || existingData.groupName.length > 40) {
+    patch.groupName = sanitizeGroupName(
+      typeof existingData.groupName === 'string'
+        ? existingData.groupName
+        : fallback?.groupName || ''
+    );
+  }
+
+  if (
+    'avatarIdentity' in existingData &&
+    (typeof existingData.avatarIdentity !== 'string' ||
+      !VALID_IDENTITIES.has(existingData.avatarIdentity as AvatarIdentity))
+  ) {
+    patch.avatarIdentity = sanitizeAvatarIdentity(fallback?.avatarIdentity);
+  }
+
+  if (
+    'avatarColor' in existingData &&
+    (typeof existingData.avatarColor !== 'string' ||
+      !VALID_COLORS.has(existingData.avatarColor as AvatarColor))
+  ) {
+    patch.avatarColor = sanitizeAvatarColor(fallback?.avatarColor);
+  }
+
+  if (typeof existingData.sharedForAnalytics !== 'boolean') {
+    patch.sharedForAnalytics =
+      typeof fallback?.sharedForAnalytics === 'boolean' ? fallback.sharedForAnalytics : true;
+  }
+
+  if (!isValidFirestoreTimestamp(existingData.createdAt)) {
+    patch.createdAt = serverTimestamp();
+  }
+
+  Object.assign(patch, buildScoreGroupHeal(existingData, 'pre'));
+  Object.assign(patch, buildScoreGroupHeal(existingData, 'post'));
+
+  return patch;
+}
+
 export async function upsertLearnerProfile(input: UpsertLearnerInput): Promise<string> {
   const user = auth.currentUser;
-  if (!user) throw new Error('กรุณาเข้าสู่ระบบด้วยอีเมล Google ก่อนบันทึกข้อมูล');
+  if (!user || !user.emailVerified) {
+    throw new Error('กรุณาเข้าสู่ระบบด้วยอีเมล Google ที่ยืนยันตัวตนแล้วก่อนบันทึกข้อมูล');
+  }
 
   const displayName = sanitizeDisplayName(input.displayName);
   if (!displayName) throw new Error('กรุณาระบุชื่อผู้เรียน');
@@ -226,7 +388,17 @@ export async function upsertLearnerProfile(input: UpsertLearnerInput): Promise<s
   try {
     const snap = await getDoc(ref);
     if (snap.exists()) {
+      const existingData = snap.data() as Record<string, unknown>;
+      const healPatch = buildLearnerHealPatch(existingData, {
+        displayName,
+        schoolName,
+        groupName,
+        avatarIdentity,
+        avatarColor,
+        sharedForAnalytics: Boolean(input.sharedForAnalytics),
+      });
       await updateDoc(ref, {
+        ...healPatch,
         displayName,
         schoolName,
         groupName,
@@ -274,7 +446,9 @@ export interface SaveQuizInput {
 
 export async function saveQuizScoreToCloud(input: SaveQuizInput): Promise<{ learnerId: string }> {
   const user = auth.currentUser;
-  if (!user) throw new Error('กรุณาเข้าสู่ระบบด้วยอีเมล Google ก่อนบันทึกผลคะแนน');
+  if (!user || !user.emailVerified) {
+    throw new Error('กรุณาเข้าสู่ระบบด้วยอีเมล Google ที่ยืนยันตัวตนแล้วก่อนบันทึกผลคะแนน');
+  }
 
   const displayName = sanitizeDisplayName(input.displayName) || 'ผู้สำรวจอักษร';
   const schoolName = sanitizeSchoolName(input.schoolName) || 'ไม่ระบุโรงเรียน';
@@ -287,8 +461,11 @@ export async function saveQuizScoreToCloud(input: SaveQuizInput): Promise<{ lear
   const score = Math.max(0, Math.min(total, Math.round(input.score)));
   const percentage = Math.max(0, Math.min(100, Math.round((score / total) * 1000) / 10));
 
+  const uidPrefix = `${user.uid.replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 64) || 'user'}_`;
   const learnerId =
-    input.learnerId && /^[a-zA-Z0-9_\-]+$/.test(input.learnerId)
+    input.learnerId &&
+    /^[a-zA-Z0-9_\-]+$/.test(input.learnerId) &&
+    input.learnerId.startsWith(uidPrefix)
       ? input.learnerId
       : await upsertLearnerProfile({
           displayName,
@@ -310,7 +487,17 @@ export async function saveQuizScoreToCloud(input: SaveQuizInput): Promise<{ lear
         : { postRaw: score, postTotal: total, postScore: percentage };
 
     if (snap.exists()) {
+      const existingData = snap.data() as Record<string, unknown>;
+      const healPatch = buildLearnerHealPatch(existingData, {
+        displayName,
+        schoolName,
+        groupName,
+        avatarIdentity,
+        avatarColor,
+        sharedForAnalytics: Boolean(input.sharedForAnalytics),
+      });
       await updateDoc(learnerRef, {
+        ...healPatch,
         displayName,
         schoolName,
         groupName,
@@ -364,22 +551,57 @@ export async function saveQuizScoreToCloud(input: SaveQuizInput): Promise<{ lear
 
 export async function syncExploredCountToCloud(
   learnerId: string,
-  exploredCount: number
-): Promise<void> {
+  exploredCount: number,
+  fallback?: LearnerFallbackProfile
+): Promise<boolean> {
   const user = auth.currentUser;
-  if (!user || !learnerId || !/^[a-zA-Z0-9_\-]+$/.test(learnerId)) return;
+  if (!user || !user.emailVerified || !learnerId || !/^[a-zA-Z0-9_\-]+$/.test(learnerId)) {
+    return false;
+  }
+  const safeCount = Math.max(0, Math.min(500, Math.round(exploredCount || 0)));
   const path = `learnerResults/${learnerId}`;
   const ref = doc(db, 'learnerResults', learnerId);
   try {
+    const snap = await getDoc(ref);
+    if (!snap.exists()) {
+      const cleanName = sanitizeDisplayName(fallback?.displayName || '');
+      const cleanSchool = sanitizeSchoolName(fallback?.schoolName || '');
+      if (fallback?.createIfMissing && cleanName && cleanSchool) {
+        await setDoc(ref, {
+          uid: user.uid,
+          displayName: cleanName,
+          schoolName: cleanSchool,
+          groupName: sanitizeGroupName(fallback.groupName || ''),
+          avatarIdentity: sanitizeAvatarIdentity(fallback.avatarIdentity),
+          avatarColor: sanitizeAvatarColor(fallback.avatarColor),
+          exploredCount: safeCount,
+          sharedForAnalytics:
+            typeof fallback.sharedForAnalytics === 'boolean' ? fallback.sharedForAnalytics : true,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+        return true;
+      }
+      return false;
+    }
+
+    const existingData = snap.data() as Record<string, unknown>;
+    if (existingData.uid !== user.uid && !isAdminEmail(user.email)) {
+      return false;
+    }
+
+    const healPatch = buildLearnerHealPatch(existingData, fallback);
     await updateDoc(ref, {
-      exploredCount: Math.max(0, Math.min(500, Math.round(exploredCount))),
+      ...healPatch,
+      exploredCount: safeCount,
       updatedAt: serverTimestamp(),
     });
+    return true;
   } catch (error) {
     const code = (error as { code?: string } | null)?.code;
     const msg = error instanceof Error ? error.message : String(error);
     if (code === 'not-found' || msg.includes('No document to update')) {
-      return;
+      return false;
     }
     handleFirestoreError(error, OperationType.UPDATE, path);
   }
@@ -524,7 +746,7 @@ function mapLearnerDoc(id: string, data: Record<string, unknown>): PairedRecord 
 
 export async function fetchLearnerRecordOnce(learnerId: string): Promise<PairedRecord | null> {
   const user = auth.currentUser;
-  if (!user || !learnerId || !/^[a-zA-Z0-9_\-]+$/.test(learnerId)) return null;
+  if (!user || !user.emailVerified || !learnerId || !/^[a-zA-Z0-9_\-]+$/.test(learnerId)) return null;
   const path = `learnerResults/${learnerId}`;
   try {
     const snap = await getDoc(doc(db, 'learnerResults', learnerId));
@@ -844,4 +1066,102 @@ export async function batchDeleteAttempts(attemptIds: string[]): Promise<number>
     handleFirestoreError(error, OperationType.DELETE, 'testAttempts');
   }
 }
+
+export function sanitizeFeedbackMessage(raw: string): string {
+  return String(raw || '').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 500);
+}
+
+export async function submitVisitorFeedback(input: {
+  displayName: string;
+  schoolName: string;
+  category: FeedbackCategory;
+  rating: number;
+  message: string;
+}): Promise<string> {
+  const user = auth.currentUser;
+  if (!user || !user.emailVerified) {
+    throw new Error('กรุณาเข้าสู่ระบบด้วยอีเมล Google ที่ยืนยันแล้วก่อนส่งคำแนะนำ');
+  }
+  const displayName = sanitizeDisplayName(input.displayName) || 'ผู้เยี่ยมชม';
+  const schoolName = sanitizeSchoolName(input.schoolName);
+  const category: FeedbackCategory =
+    input.category === 'praise' || input.category === 'vocabulary' ? input.category : 'suggestion';
+  const rating = Math.max(1, Math.min(5, Math.round(Number(input.rating) || 5)));
+  const message = sanitizeFeedbackMessage(input.message);
+  if (!message) {
+    throw new Error('กรุณาพิมพ์ข้อความคำแนะนำหรือความประทับใจก่อนส่ง');
+  }
+
+  const path = 'visitorFeedback';
+  try {
+    const docRef = await addDoc(collection(db, path), {
+      uid: user.uid,
+      displayName,
+      schoolName,
+      category,
+      rating,
+      message,
+      createdAt: serverTimestamp(),
+    });
+    return docRef.id;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, path);
+  }
+}
+
+export function subscribeVisitorFeedback(
+  onData: (items: VisitorFeedback[]) => void,
+  onError: (err: unknown) => void
+): Unsubscribe {
+  const path = 'visitorFeedback';
+  const q = query(collection(db, path), limit(150));
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      const items = snapshot.docs.map((d) => {
+        const data = d.data();
+        const createdAtMs =
+          data.createdAt && typeof data.createdAt.toMillis === 'function' ? data.createdAt.toMillis() : 0;
+        const cat: FeedbackCategory =
+          data.category === 'praise' || data.category === 'vocabulary' ? data.category : 'suggestion';
+        return {
+          id: d.id,
+          uid: String(data.uid || ''),
+          displayName: String(data.displayName || 'ผู้เยี่ยมชม'),
+          schoolName: String(data.schoolName || ''),
+          category: cat,
+          rating: typeof data.rating === 'number' ? Math.max(1, Math.min(5, Math.round(data.rating))) : 5,
+          message: String(data.message || ''),
+          createdAtMs,
+        } as VisitorFeedback;
+      });
+      items.sort((a, b) => b.createdAtMs - a.createdAtMs);
+      onData(items);
+    },
+    (error) => {
+      try {
+        handleFirestoreError(error, OperationType.LIST, path);
+      } catch (wrapped) {
+        onError(wrapped);
+      }
+    }
+  );
+}
+
+export async function deleteVisitorFeedback(feedbackId: string): Promise<void> {
+  const user = auth.currentUser;
+  if (!user || !user.emailVerified) {
+    throw new Error('กรุณาเข้าสู่ระบบด้วยอีเมล Google ก่อนลบข้อความ');
+  }
+  if (!feedbackId || !/^[a-zA-Z0-9_\-]+$/.test(feedbackId)) {
+    throw new Error('รหัสข้อความไม่ถูกต้อง');
+  }
+  const path = `visitorFeedback/${feedbackId}`;
+  try {
+    await deleteDoc(doc(db, 'visitorFeedback', feedbackId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
 

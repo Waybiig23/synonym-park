@@ -107,12 +107,20 @@
             <svg class="w-3.5 h-3.5 text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             <span>รายนาม &amp; สถิติ</span>
           </button>
+          <button id="btnOpenWelcome" type="button" title="ภาพรวมและคู่มือการใช้งานอุทยานคำไวพจน์" class="px-2.5 xl:px-3 py-1.5 min-h-[38px] text-xs xl:text-sm font-medium rounded-xl border border-white/15 bg-white/8 hover:bg-white/15 text-slate-100 transition-all duration-150 whitespace-nowrap shrink-0 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>แนะนำเว็บ</span>
+          </button>
+          <button id="btnOpenFeedback" type="button" title="ร่วมแสดงความคิดเห็นและข้อเสนอแนะพัฒนาเว็บ" class="px-2.5 xl:px-3 py-1.5 min-h-[38px] text-xs xl:text-sm font-medium rounded-xl border border-teal-400/35 bg-teal-500/18 hover:bg-teal-500/28 text-teal-100 transition-all duration-150 whitespace-nowrap shrink-0 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-teal-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>คำแนะนำ</span>
+          </button>
         </div>
 
         <!-- Always-Visible Core Learning Buttons -->
         <button id="btnOpenCodex" type="button" class="px-2.5 sm:px-3.5 py-1.5 min-h-[40px] lg:min-h-[38px] text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-all duration-150 whitespace-nowrap shrink-0 tabular-nums flex items-center gap-1.5 shadow-sm">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          <span id="btnOpenCodexText" class="hidden sm:inline">ตำรา (1,903 คำ)</span>
+          <span id="btnOpenCodexText" class="hidden sm:inline">ตำรา (1,925 คำ)</span>
           <span class="sm:hidden">ตำรา</span>
         </button>
         <button id="btnOpenQuiz" type="button" class="px-2.5 sm:px-3.5 py-1.5 min-h-[40px] lg:min-h-[38px] text-xs sm:text-sm font-semibold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-all duration-150 whitespace-nowrap shrink-0 flex items-center gap-1.5 shadow-sm">
@@ -178,6 +186,18 @@
           <svg class="w-4 h-4 text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
           <span class="truncate">ผลสถิติ Pre/Post</span>
         </button>
+        <button id="btnMobWelcome" type="button" class="min-h-[44px] px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-white/15 bg-white/8 hover:bg-white/15 text-slate-100 flex items-center gap-2 text-left">
+          <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span class="truncate">แนะนำเว็บ &amp; คู่มือ</span>
+        </button>
+        <button id="btnMobFeedback" type="button" class="min-h-[44px] px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-teal-400/35 bg-teal-500/18 hover:bg-teal-500/28 text-teal-100 flex items-center gap-2 text-left">
+          <svg class="w-4 h-4 text-teal-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="truncate">คำแนะนำผู้เยี่ยมชม</span>
+        </button>
+        <button id="btnMobNpcQuiz" type="button" class="min-h-[44px] px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-violet-400/35 bg-violet-500/20 hover:bg-violet-500/30 text-violet-100 flex items-center gap-2 text-left">
+          <svg class="w-4 h-4 text-violet-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          <span class="truncate">มินิเกมทายตัวละคร</span>
+        </button>
         <button id="btnMobFullscreen" type="button" class="col-span-2 min-h-[44px] px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-emerald-400/35 bg-emerald-500/18 hover:bg-emerald-500/28 text-emerald-100 flex items-center justify-center gap-2 text-left">
           <svg class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
           <span id="mobFullscreenText" class="truncate">เต็มหน้าจอ</span>
@@ -227,8 +247,8 @@
     <canvas id="miniMapCanvas" width="186" height="164" class="block w-[124px] h-[109px] sm:w-[156px] sm:h-[138px] lg:w-[186px] lg:h-[164px] rounded-xl cursor-pointer border border-white/10"></canvas>
   </div>
 
-  <!-- Direction Compass Guide HUD (Top-Left below Header, Points to Next Undiscovered Target) -->
-  <div id="compassHud" class="fixed top-[calc(max(0.5rem,env(safe-area-inset-top))+58px)] sm:top-[calc(max(0.5rem,env(safe-area-inset-top))+66px)] left-2.5 sm:left-4 z-20 pointer-events-auto bg-slate-950/88 backdrop-blur-xl border border-amber-400/35 shadow-[0_10px_30px_rgba(0,0,0,0.45)] rounded-2xl px-2.5 py-2 text-slate-100 flex items-center gap-2 max-w-[238px] sm:max-w-[330px] transition-all">
+  <!-- Direction Compass Guide HUD (Top-Left below Header on Desktop; cleanly stacked below Zoom bar on <640px mobile) -->
+  <div id="compassHud" class="fixed top-[calc(max(0.5rem,env(safe-area-inset-top))+104px)] sm:top-[calc(max(0.5rem,env(safe-area-inset-top))+66px)] left-2.5 sm:left-4 z-20 pointer-events-auto bg-slate-950/88 backdrop-blur-xl border border-amber-400/35 shadow-[0_10px_30px_rgba(0,0,0,0.45)] rounded-2xl px-2.5 py-2 text-slate-100 flex items-center gap-2 max-w-[calc(100vw-20px)] sm:max-w-[340px] transition-all">
     <div id="compassDial" class="w-9 h-9 rounded-full bg-slate-900 border border-amber-400/55 flex items-center justify-center shrink-0 shadow-inner">
       <svg id="compassArrowSvg" class="w-5 h-5 text-amber-400 transition-transform duration-150" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 2L17.5 19L12 15.2L6.5 19L12 2Z"/>
@@ -237,20 +257,22 @@
     <div id="compassInfoCol" class="min-w-0 flex-1">
       <div class="flex items-center gap-1.5 text-[10px] font-semibold leading-tight">
         <span class="text-amber-300 shrink-0">นำทาง</span>
-        <span id="compassRealmBadge" class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 truncate">แดนสวรรค์</span>
+        <span class="text-white/30" aria-hidden="true">·</span>
+        <span id="compassRealmBadge" class="text-slate-200 truncate">แดนสวรรค์</span>
+        <span class="text-white/30" aria-hidden="true">·</span>
         <span id="compassDistLabel" class="text-emerald-300 tabular-nums shrink-0">0 ม.</span>
       </div>
       <div id="compassTargetName" class="font-display text-xs font-bold text-white truncate mt-0.5">กำลังค้นหาจุดสำรวจ...</div>
     </div>
     <div id="compassBtnGroup" class="flex items-center gap-1 shrink-0">
-      <button id="btnCompassGo" type="button" title="เดินหรือวาร์ปไปยังจุดหมายนี้" class="px-2 py-1 min-h-[28px] rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-bold transition-colors whitespace-nowrap">เดินไป</button>
-      <button id="btnCompassNext" type="button" title="เปลี่ยนเป้าหมายถัดไป" class="px-2 py-1 min-h-[28px] rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-semibold transition-colors whitespace-nowrap">ถัดไป</button>
+      <button id="btnCompassGo" type="button" title="เดินหรือวาร์ปไปยังจุดหมายนี้" class="px-2.5 py-1 min-h-[36px] sm:min-h-[30px] rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-bold transition-colors whitespace-nowrap">เดินไป</button>
+      <button id="btnCompassNext" type="button" title="เปลี่ยนเป้าหมายถัดไป" class="px-2.5 py-1 min-h-[36px] sm:min-h-[30px] rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-semibold transition-colors whitespace-nowrap">ถัดไป</button>
     </div>
-    <button id="btnCompassToggle" type="button" title="ย่อ/ขยายเข็มทิศ" aria-label="ย่อหรือขยายเข็มทิศ" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">−</button>
+    <button id="btnCompassToggle" type="button" title="ย่อ/ขยายเข็มทิศ" aria-label="ย่อหรือขยายเข็มทิศ" class="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">−</button>
   </div>
 
   <!-- Camera Zoom + Fullscreen Controls (Top Right below HUD) -->
-  <div class="fixed top-[calc(max(0.5rem,env(safe-area-inset-top))+58px)] sm:top-[calc(max(0.5rem,env(safe-area-inset-top))+66px)] right-2.5 sm:right-4 z-20 pointer-events-auto flex items-center gap-0.5 p-1 bg-slate-950/84 backdrop-blur-xl border border-white/15 shadow-[0_8px_28px_rgba(0,0,0,0.4)] rounded-2xl text-slate-100">
+  <div class="fixed top-[calc(max(0.5rem,env(safe-area-inset-top))+56px)] sm:top-[calc(max(0.5rem,env(safe-area-inset-top))+66px)] right-2.5 sm:right-4 z-20 pointer-events-auto flex items-center gap-0.5 p-1 bg-slate-950/84 backdrop-blur-xl border border-white/15 shadow-[0_8px_28px_rgba(0,0,0,0.4)] rounded-2xl text-slate-100">
     <button id="btnZoomOut" type="button" title="ซูมออก (-)" aria-label="ซูมออก" class="w-9 h-9 rounded-xl hover:bg-white/12 active:bg-white/20 flex items-center justify-center text-slate-200 hover:text-white transition-colors">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6"/></svg>
     </button>
@@ -284,8 +306,8 @@
           <p id="exploreModalSummary" class="text-xs sm:text-sm text-slate-300 tabular-nums mt-0.5">สำรวจแล้ว 0 / 185 แห่ง (0%)</p>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btnResetExplore" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-xl border border-white/20 hover:bg-white/10 text-slate-200 transition-colors">เริ่มสำรวจใหม่</button>
-          <button id="btnCloseExplore" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors">ปิด</button>
+          <button id="btnResetExplore" type="button" class="px-3 py-1.5 min-h-[40px] text-xs sm:text-sm font-medium rounded-xl border border-white/20 hover:bg-white/10 text-slate-200 transition-colors whitespace-nowrap">เริ่มสำรวจใหม่</button>
+          <button id="btnCloseExplore" type="button" class="px-3.5 py-1.5 min-h-[40px] text-xs sm:text-sm font-semibold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors whitespace-nowrap">ปิด</button>
         </div>
       </div>
       <div class="w-full h-2 bg-slate-200 shrink-0">
@@ -304,9 +326,13 @@
           <h2 id="entityTitle" class="font-display text-lg sm:text-2xl font-bold text-white mt-0.5 truncate">ช้าง</h2>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap justify-end">
-          <button id="btnToggleSpeedEntity" type="button" title="สลับความเร็วเสียงอ่าน (ช้า / ปกติ)" class="btn-tts-speed px-2.5 py-1.5 min-h-[36px] text-xs font-semibold rounded-xl border border-emerald-400/40 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 transition-colors whitespace-nowrap">เสียง: ช้า</button>
-          <button id="btnToggleReadingsEntity" type="button" class="px-3 py-1.5 min-h-[36px] text-xs font-semibold rounded-xl border border-amber-400/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 transition-colors">ซ่อนคำอ่าน</button>
-          <button id="btnCloseEntity" type="button" class="px-3.5 py-1.5 min-h-[36px] text-xs sm:text-sm font-medium rounded-xl border border-white/20 hover:bg-white/10 text-slate-200 shrink-0 transition-colors">ปิด</button>
+          <button id="btnReplayEntitySound" type="button" title="ฟังเสียงร้องเฉพาะสายพันธุ์อีกครั้ง" class="hidden px-3 py-1.5 min-h-[40px] text-xs font-semibold rounded-xl border border-amber-400/50 bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 transition-colors whitespace-nowrap items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span id="btnReplayEntitySoundLabel">ฟังเสียงสัตว์</span>
+          </button>
+          <button id="btnToggleSpeedEntity" type="button" title="สลับความเร็วเสียงอ่าน (ช้า / ปกติ)" class="btn-tts-speed px-2.5 py-1.5 min-h-[40px] text-xs font-semibold rounded-xl border border-emerald-400/40 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 transition-colors whitespace-nowrap">เสียง: ช้า</button>
+          <button id="btnToggleReadingsEntity" type="button" class="px-3 py-1.5 min-h-[40px] text-xs font-semibold rounded-xl border border-amber-400/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 transition-colors whitespace-nowrap">ซ่อนคำอ่าน</button>
+          <button id="btnCloseEntity" type="button" class="px-3.5 py-1.5 min-h-[40px] text-xs sm:text-sm font-medium rounded-xl border border-white/20 hover:bg-white/10 text-slate-200 shrink-0 transition-colors whitespace-nowrap">ปิด</button>
         </div>
       </div>
       <div id="entityBody" class="p-4 sm:p-6 overflow-y-auto touch-pan-y custom-scroll grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
@@ -315,28 +341,42 @@
   </div>
 
   <!-- NPC / Deity Dialogue Modal -->
-  <div id="dialogueModal" class="hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4">
-    <div class="bg-[#F8F7F4] border border-slate-200/80 rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden">
-      <div class="px-5 sm:px-6 py-4 bg-slate-950 text-white border-b border-amber-500/30 flex items-center justify-between gap-4">
+  <div id="dialogueModal" class="hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-md flex items-end sm:items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-[#F8F7F4] border border-slate-200/80 rounded-2xl shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 py-4 bg-slate-950 text-white border-b border-amber-500/30 flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <div id="npcRoleLabel" class="text-xs text-amber-300 truncate">บุคคลแห่งพระนคร</div>
+          <div id="npcRoleLabel" class="text-xs font-medium text-amber-300 truncate">บุคคลแห่งพระนคร</div>
           <h3 id="npcNameLabel" class="font-display text-lg sm:text-xl font-bold mt-0.5 truncate">พระราชา (องค์ภูมินทร์)</h3>
+          <div id="npcVoiceMetaLabel" class="text-[11px] sm:text-xs text-slate-300 mt-1 truncate">ฐานะ: กษัตริย์ · ช่วงวัย: วัยกลางคน · น้ำเสียงสุขุมทรงบารมี</div>
         </div>
-        <button id="btnCloseDialogue" type="button" class="px-3 py-1.5 min-h-[36px] text-xs sm:text-sm rounded-xl border border-white/20 hover:bg-white/10 text-slate-200 shrink-0 transition-colors">ปิด</button>
+        <button id="btnCloseDialogue" type="button" class="px-3.5 py-2 min-h-[44px] sm:min-h-[38px] text-xs sm:text-sm font-medium rounded-xl border border-white/20 hover:bg-white/10 text-slate-200 shrink-0 transition-colors whitespace-nowrap">ปิด</button>
       </div>
-      <div class="p-5 sm:p-6 space-y-3">
+      <div class="p-4 sm:p-6 space-y-3 overflow-y-auto touch-pan-y custom-scroll">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span id="npcAudienceLine" class="truncate">สนทนาตามเพศผู้เล่น: ชาย</span>
+          <span id="npcAutoVoiceState" class="font-medium text-emerald-700 whitespace-nowrap">พากย์เสียงตามวัยและฐานะ</span>
+        </div>
         <p id="npcQuoteText" class="text-base sm:text-lg leading-relaxed text-slate-800 bg-white border border-slate-200/90 rounded-xl p-4 sm:p-5"></p>
-        <div id="npcQuoteIndex" class="text-xs text-slate-500 tabular-nums">บทสนทนาที่ 1 / 3</div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <div id="npcQuoteIndex" class="text-xs text-slate-500 tabular-nums">บทสนทนาที่ 1 / 3</div>
+          <div class="flex items-center gap-2">
+            <button id="btnToggleNpcAutoVoice" type="button" class="px-3 py-1.5 min-h-[40px] text-xs font-semibold rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition-colors whitespace-nowrap">พากย์อัตโนมัติ: เปิด</button>
+            <button id="btnSpeakNpcQuote" type="button" class="px-3.5 py-1.5 min-h-[40px] text-xs font-semibold rounded-xl border border-emerald-400/60 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 transition-colors whitespace-nowrap inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span id="btnSpeakNpcQuoteLabel">ฟังเสียงพากย์</span>
+            </button>
+          </div>
+        </div>
       </div>
-      <div class="px-5 sm:px-6 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <button id="btnNextDialogue" type="button" class="px-3.5 py-2 min-h-[40px] text-xs sm:text-sm font-semibold rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-800 transition-colors">
+      <div class="px-4 sm:px-6 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button id="btnNextDialogue" type="button" class="px-3.5 py-2 min-h-[44px] sm:min-h-[40px] text-xs sm:text-sm font-semibold rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-800 transition-colors whitespace-nowrap">
           สนทนาต่อ
         </button>
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btnDialogueUnderstand" type="button" class="px-3.5 py-2 min-h-[40px] text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-colors">
+          <button id="btnDialogueUnderstand" type="button" class="px-3.5 py-2 min-h-[44px] sm:min-h-[40px] text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-colors whitespace-nowrap">
             ✓ เข้าใจแล้ว (บันทึกสำรวจจุดนี้)
           </button>
-          <button id="btnNpcSynonyms" type="button" class="px-3.5 py-2 min-h-[40px] text-xs sm:text-sm font-semibold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors">
+          <button id="btnNpcSynonyms" type="button" class="px-3.5 py-2 min-h-[44px] sm:min-h-[40px] text-xs sm:text-sm font-semibold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors whitespace-nowrap">
             ดูคำไวพจน์ประจำตัว
           </button>
         </div>
@@ -350,13 +390,13 @@
       <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-slate-950 text-white border-b border-amber-500/30 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <div>
           <h2 class="font-display text-lg sm:text-2xl font-bold text-white">ตำราคำไวพจน์หลวง</h2>
-          <p id="codexStatsText" class="text-xs sm:text-sm text-slate-300 tabular-nums">8 หมวดหลัก · 161 หมวดหมู่ · 1,903 คำแท้</p>
+          <p id="codexStatsText" class="text-xs sm:text-sm text-slate-300 tabular-nums">8 หมวดหลัก · 161 หมวดหมู่ · 1,925 คำแท้</p>
         </div>
         <div class="flex items-center gap-2 flex-1 min-w-[240px] max-w-2xl justify-end flex-wrap sm:flex-nowrap">
           <input id="codexSearchInput" type="search" placeholder="ค้นหาคำไวพจน์ คำอ่าน หรือความหมาย..." class="w-full px-3 sm:px-3.5 py-2 min-h-[40px] text-sm bg-slate-900 text-white placeholder-slate-400 border border-white/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          <button id="btnToggleSpeedCodex" type="button" title="สลับความเร็วเสียงอ่าน (ช้า / ปกติ)" class="btn-tts-speed px-3 py-2 min-h-[40px] text-xs font-semibold rounded-xl border border-emerald-400/40 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 shrink-0 whitespace-nowrap transition-colors">เสียง: ช้า</button>
+          <button id="btnToggleSpeedCodex" type="button" title="สลับความเร็วเสียงอ่าน (ช้ามาก / ช้า / ปกติ)" class="btn-tts-speed px-3 py-2 min-h-[40px] text-xs font-semibold rounded-xl border border-emerald-400/40 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 shrink-0 whitespace-nowrap transition-colors">เสียง: ช้า</button>
           <button id="btnToggleReadingsCodex" type="button" class="px-3 py-2 min-h-[40px] text-xs font-semibold rounded-xl border border-amber-400/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 shrink-0 whitespace-nowrap transition-colors">ซ่อนคำอ่าน</button>
-          <button id="btnOpenStudyFromCodex" type="button" class="px-3 py-2 min-h-[40px] text-xs font-semibold rounded-xl border border-violet-400/40 bg-violet-600/80 hover:bg-violet-500 text-white shrink-0 whitespace-nowrap transition-colors">บัตรคำ &amp; จับคู่</button>
+          <button id="btnOpenStudyFromCodex" type="button" class="px-3 py-2 min-h-[40px] text-xs font-semibold rounded-xl border border-violet-400/40 bg-violet-600/80 hover:bg-violet-500 text-white shrink-0 whitespace-nowrap transition-colors">บัตรคำ · จับคู่ · ทายตัวละคร</button>
           <button id="btnCloseCodex" type="button" class="px-3.5 py-2 min-h-[40px] text-sm font-semibold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 shrink-0 transition-colors">ปิด</button>
         </div>
       </div>
@@ -436,20 +476,21 @@
     <div class="bg-[#F8F7F4] border border-slate-200/80 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-slate-950 text-white border-b border-violet-500/35 flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <h2 class="font-display text-base sm:text-xl font-bold text-white truncate">บัตรคำ (Flashcard) &amp; เกมจับคู่คำไวพจน์</h2>
-          <p id="studyGameSubtitle" class="text-xs sm:text-sm text-violet-200/90 mt-0.5 truncate">ฝึกทบทวนคำไวพจน์และจับคู่ 6 คู่ก่อนทำแบบทดสอบ</p>
+          <h2 class="font-display text-base sm:text-xl font-bold text-white truncate">ศูนย์ฝึกทบทวน: บัตรคำ · จับคู่ · ทายตัวละคร</h2>
+          <p id="studyGameSubtitle" class="text-xs sm:text-sm text-violet-200/90 mt-0.5 truncate">ฝึกทบทวนคำไวพจน์ จับคู่ 6 คู่ และทายคำจากตัวละครในอุทยาน</p>
         </div>
         <div class="flex items-center gap-2 shrink-0 flex-wrap justify-end">
-          <button id="btnToggleSpeedStudy" type="button" title="สลับความเร็วเสียงอ่าน (ช้า / ปกติ)" class="btn-tts-speed px-2.5 py-1.5 min-h-[36px] text-xs font-semibold rounded-xl border border-emerald-400/40 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 transition-colors whitespace-nowrap">เสียง: ช้า</button>
+          <button id="btnToggleSpeedStudy" type="button" title="สลับความเร็วเสียงอ่าน (ช้ามาก / ช้า / ปกติ)" class="btn-tts-speed px-2.5 py-1.5 min-h-[36px] text-xs font-semibold rounded-xl border border-emerald-400/40 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 transition-colors whitespace-nowrap">เสียง: ช้า</button>
           <button id="btnCloseStudyGame" type="button" class="px-3.5 py-1.5 min-h-[36px] text-xs sm:text-sm font-semibold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors">ปิด</button>
         </div>
       </div>
       <div id="studyGameToolbar" class="px-4 sm:px-6 py-2.5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-1.5">
-          <button id="btnModeFlashcard" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors bg-violet-600 text-white">บัตรคำ Flashcard</button>
-          <button id="btnModeMatching" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200">เกมจับคู่ 6 คู่</button>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="btnModeFlashcard" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors bg-violet-600 text-white">บัตรคำ Flashcard</button>
+          <button id="btnModeMatching" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200">เกมจับคู่ 6 คู่</button>
+          <button id="btnModeNpcQuiz" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200">ทายคำจากตัวละคร 10 ข้อ</button>
         </div>
-        <div class="flex items-center gap-2 flex-wrap">
+        <div id="studySourceWrap" class="flex items-center gap-2 flex-wrap">
           <label for="studySourceSelect" class="text-xs font-semibold text-slate-600">แหล่งคำศัพท์:</label>
           <select id="studySourceSelect" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-500">
             <option value="active_cat">หมวดย่อยที่กำลังอ่าน</option>
@@ -493,13 +534,15 @@
     ];
     const BASS_NOTES = [261.63, 196.00, 220.00, 196.00, 261.63, 220.00, 196.00, 261.63];
 
+    let duckTimer = null;
+
     function ensureContext() {
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return false;
         ctx = new AC();
         masterGain = ctx.createGain();
-        masterGain.gain.value = 0.7;
+        masterGain.gain.value = 0.78;
         masterGain.connect(ctx.destination);
 
         musicGain = ctx.createGain();
@@ -507,13 +550,30 @@
         musicGain.connect(masterGain);
 
         sfxGain = ctx.createGain();
-        sfxGain.gain.value = 0.45;
+        sfxGain.gain.value = 0.52;
         sfxGain.connect(masterGain);
       }
       if (ctx.state === 'suspended') {
-        ctx.resume();
+        ctx.resume().catch(() => {});
       }
       return true;
+    }
+
+    function duckMusic(durationMs = 1500) {
+      if (!ctx || !musicGain) return;
+      const now = ctx.currentTime;
+      try {
+        musicGain.gain.cancelScheduledValues(now);
+        musicGain.gain.setTargetAtTime(0.035, now, 0.04);
+      } catch (_) {}
+      if (duckTimer) clearTimeout(duckTimer);
+      duckTimer = setTimeout(() => {
+        duckTimer = null;
+        if (!ctx || !musicGain) return;
+        try {
+          musicGain.gain.setTargetAtTime(0.18, ctx.currentTime, 0.25);
+        } catch (_) {}
+      }, Math.max(300, durationMs));
     }
 
     function playMusicBoxNote(freq, duration = 0.48, vol = 0.28, type = 'sine') {
@@ -584,6 +644,7 @@
     }
 
     function autoStartOnFirstGesture() {
+      ensureContext();
       if (!hasStartedOnce) {
         startMusic();
       }
@@ -609,145 +670,348 @@
 
     function createNoiseBuffer(seconds) {
       const sr = ctx.sampleRate;
-      const buf = ctx.createBuffer(1, sr * seconds, sr);
+      const len = Math.max(1, Math.floor(sr * seconds));
+      const buf = ctx.createBuffer(1, len, sr);
       const data = buf.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
       return buf;
+    }
+
+    function createPinkNoiseBuffer(seconds) {
+      const sr = ctx.sampleRate;
+      const len = Math.max(1, Math.floor(sr * seconds));
+      const buf = ctx.createBuffer(1, len, sr);
+      const data = buf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+        b6 = white * 0.115926;
+      }
+      return buf;
+    }
+
+    function playFormantTone(startTime, duration, freqStart, freqMid, freqEnd, f1Freq, f2Freq, gainPeak = 0.3, oscType = 'sawtooth', noiseMix = 0.12) {
+      const t = startTime;
+      const osc = ctx.createOscillator();
+      const oscSub = ctx.createOscillator();
+      const f1 = ctx.createBiquadFilter();
+      const f2 = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+
+      osc.type = oscType;
+      osc.frequency.setValueAtTime(freqStart, t);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(25, freqMid), t + duration * 0.35);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(25, freqEnd), t + duration);
+
+      oscSub.type = 'triangle';
+      oscSub.frequency.setValueAtTime(freqStart * 0.5, t);
+      oscSub.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd * 0.5), t + duration);
+
+      f1.type = 'bandpass';
+      f1.frequency.setValueAtTime(f1Freq, t);
+      f1.Q.value = 2.6;
+
+      f2.type = 'lowpass';
+      f2.frequency.setValueAtTime(f2Freq, t);
+
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(gainPeak, t + Math.min(0.045, duration * 0.18));
+      g.gain.setValueAtTime(gainPeak * 0.85, t + duration * 0.6);
+      g.gain.exponentialRampToValueAtTime(0.001, t + duration);
+
+      osc.connect(f1);
+      oscSub.connect(f2);
+      f1.connect(g);
+      f2.connect(g);
+      g.connect(sfxGain);
+
+      if (noiseMix > 0) {
+        const ns = ctx.createBufferSource();
+        ns.buffer = createPinkNoiseBuffer(duration + 0.04);
+        const nf = ctx.createBiquadFilter();
+        nf.type = 'bandpass';
+        nf.frequency.setValueAtTime(f1Freq * 1.15, t);
+        nf.Q.value = 1.4;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.001, t);
+        ng.gain.linearRampToValueAtTime(gainPeak * noiseMix, t + 0.04);
+        ng.gain.exponentialRampToValueAtTime(0.001, t + duration);
+        ns.connect(nf); nf.connect(ng); ng.connect(sfxGain);
+        ns.start(t); ns.stop(t + duration + 0.04);
+      }
+
+      osc.start(t); oscSub.start(t);
+      osc.stop(t + duration + 0.03); oscSub.stop(t + duration + 0.03);
     }
 
     function playCreatureSound(kind) {
       if (!ensureContext()) return;
       const now = ctx.currentTime;
+      duckMusic(1100);
 
       if (kind === 'erawan') {
-        // ช้างเอราวัณ 3 เศียร: เสียงแตรสังข์ทิพย์ประสาน 3 เศียร + ระฆังสวรรค์
-        [170, 220, 275].forEach((baseF, idx) => {
-          const t = now + idx * 0.04;
-          const osc = ctx.createOscillator();
-          const filter = ctx.createBiquadFilter();
-          const g = ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(baseF, t);
-          osc.frequency.exponentialRampToValueAtTime(baseF * 2.35, t + 0.22);
-          osc.frequency.exponentialRampToValueAtTime(baseF * 1.65, t + 0.68);
-          filter.type = 'bandpass';
-          filter.frequency.setValueAtTime(860, t);
-          filter.Q.value = 2.6;
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.24, t + 0.06);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.72);
-          osc.connect(filter); filter.connect(g); g.connect(sfxGain);
-          osc.start(t); osc.stop(t + 0.74);
+        // ช้างเอราวัณ 3 เศียร: แตรสังข์ทิพย์ 3 เศียรประสาน + ลมปอด + ระฆังสวรรค์
+        [165, 220, 278].forEach((baseF, idx) => {
+          playFormantTone(now + idx * 0.055, 0.72, baseF, baseF * 2.25, baseF * 1.55, 780 + idx * 140, 1900, 0.22, 'sawtooth', 0.16);
         });
         [1046.5, 1318.5, 1567.98].forEach((f, idx) => {
-          const t = now + 0.14 + idx * 0.07;
+          const t = now + 0.16 + idx * 0.07;
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(f, t);
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.18, t + 0.015);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.16, t + 0.015);
           g.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
           osc.connect(g); g.connect(sfxGain);
           osc.start(t); osc.stop(t + 0.5);
         });
       } else if (kind === 'elephant') {
-        // แปร๊น! brassy trumpet sweep
-        const osc = ctx.createOscillator();
-        const filter = ctx.createBiquadFilter();
-        const g = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(190, now);
-        osc.frequency.exponentialRampToValueAtTime(520, now + 0.18);
-        osc.frequency.exponentialRampToValueAtTime(340, now + 0.55);
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(700, now);
-        filter.Q.value = 3;
-        g.gain.setValueAtTime(0.01, now);
-        g.gain.linearRampToValueAtTime(0.45, now + 0.06);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-        osc.connect(filter); filter.connect(g); g.connect(sfxGain);
-        osc.start(now); osc.stop(now + 0.66);
-      } else if (kind === 'horse') {
-        // ฮี้! whinny with vibrato
+        // ช้างร้องแปร๊น! (ทรัมเป็ตจากงวง + ลมเป่า + เสียงทุ้มลำตัว)
+        playFormantTone(now, 0.72, 185, 535, 315, 760, 1650, 0.38, 'sawtooth', 0.25);
+        playFormantTone(now + 0.08, 0.48, 220, 490, 290, 920, 1800, 0.18, 'sawtooth', 0.1);
+      } else if (kind === 'horse' || kind === 'hell_steed') {
+        // ม้าร้องฮี้! (สั่นเครือสายเสียง + เสียงพ่นลมจมูก)
+        const isFiery = kind === 'hell_steed';
         const osc = ctx.createOscillator();
         const lfo = ctx.createOscillator();
         const lfoG = ctx.createGain();
-        const g = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(640, now);
-        osc.frequency.exponentialRampToValueAtTime(310, now + 0.55);
-        lfo.frequency.value = 18;
-        lfoG.gain.value = 45;
-        lfo.connect(lfoG); lfoG.connect(osc.frequency);
-        g.gain.setValueAtTime(0.01, now);
-        g.gain.linearRampToValueAtTime(0.38, now + 0.04);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
-        osc.connect(g); g.connect(sfxGain);
-        lfo.start(now); osc.start(now);
-        lfo.stop(now + 0.6); osc.stop(now + 0.6);
-      } else if (kind === 'lion' || kind === 'tiger') {
-        // คำราม: deep filtered roar
-        const osc = ctx.createOscillator();
-        const noise = ctx.createBufferSource();
-        noise.buffer = createNoiseBuffer(0.7);
         const filter = ctx.createBiquadFilter();
         const g = ctx.createGain();
         osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(kind === 'lion' ? 115 : 135, now);
-        osc.frequency.exponentialRampToValueAtTime(65, now + 0.65);
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(420, now);
-        g.gain.setValueAtTime(0.01, now);
-        g.gain.linearRampToValueAtTime(0.42, now + 0.08);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
-        osc.connect(filter); noise.connect(filter); filter.connect(g); g.connect(sfxGain);
-        osc.start(now); noise.start(now);
-        osc.stop(now + 0.71); noise.stop(now + 0.71);
-      } else if (kind === 'garuda') {
-        // พญาครุฑ: เสียงร้องอินทรีสวรรค์ทรงพลัง + เสียงกระพือปีก
-        const noise = ctx.createBufferSource();
-        noise.buffer = createNoiseBuffer(0.48);
+        osc.frequency.setValueAtTime(isFiery ? 520 : 660, now);
+        osc.frequency.exponentialRampToValueAtTime(isFiery ? 780 : 910, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(isFiery ? 210 : 285, now + 0.65);
+        lfo.frequency.value = isFiery ? 22 : 17;
+        lfoG.gain.value = 52;
+        lfo.connect(lfoG); lfoG.connect(osc.frequency);
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1150, now);
+        filter.Q.value = 1.8;
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.38, now + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+        osc.connect(filter); filter.connect(g); g.connect(sfxGain);
+        lfo.start(now); osc.start(now);
+        lfo.stop(now + 0.7); osc.stop(now + 0.7);
+        // Snort tail
+        const ns = ctx.createBufferSource();
+        ns.buffer = createPinkNoiseBuffer(0.28);
         const nf = ctx.createBiquadFilter();
-        nf.type = 'bandpass';
-        nf.frequency.setValueAtTime(620, now);
-        nf.frequency.exponentialRampToValueAtTime(280, now + 0.45);
+        nf.type = 'bandpass'; nf.frequency.value = isFiery ? 1500 : 880;
         const ng = ctx.createGain();
-        ng.gain.setValueAtTime(0.01, now);
-        ng.gain.linearRampToValueAtTime(0.28, now + 0.08);
-        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
-        noise.connect(nf); nf.connect(ng); ng.connect(sfxGain);
-        noise.start(now); noise.stop(now + 0.47);
-        [980, 1280].forEach((f, idx) => {
-          const t = now + idx * 0.14;
+        ng.gain.setValueAtTime(0.001, now + 0.45);
+        ng.gain.linearRampToValueAtTime(0.22, now + 0.5);
+        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+        ns.connect(nf); nf.connect(ng); ng.connect(sfxGain);
+        ns.start(now + 0.45); ns.stop(now + 0.73);
+      } else if (kind === 'lion' || kind === 'tiger') {
+        // ราชสีห์ / เสือโคร่ง: คำรามก้องอก (กราวลึก + ลมคำรามในลำคอ)
+        const base = kind === 'lion' ? 92 : 124;
+        playFormantTone(now, 0.78, base * 1.15, base * 1.38, base * 0.58, 320, 620, 0.42, 'sawtooth', 0.42);
+        if (kind === 'tiger') {
+          playFormantTone(now + 0.34, 0.42, 145, 195, 76, 480, 920, 0.3, 'sawtooth', 0.35);
+        }
+      } else if (kind === 'bull' || kind === 'buffalo') {
+        // โค / กระบือ: มอ~ ทุ้มก้องกังวาน
+        const base = kind === 'buffalo' ? 92 : 122;
+        playFormantTone(now, 0.72, base, base * 1.16, base * 0.76, kind === 'buffalo' ? 320 : 420, 750, 0.36, 'sawtooth', 0.14);
+      } else if (kind === 'deer') {
+        // กวาง: ร้องแอก-แอก เสียงนาสิกป่าโปร่ง
+        [0, 0.24].forEach((off) => {
+          playFormantTone(now + off, 0.18, 490, 560, 320, 980, 1800, 0.28, 'sawtooth', 0.15);
+        });
+      } else if (kind === 'goat') {
+        // แพะและแกะ: เสียงสั่นเครือ "แบ๊ะ-แบ๊ะ~"
+        [0, 0.3].forEach((off) => {
+          const t = now + off;
           const osc = ctx.createOscillator();
+          const lfo = ctx.createOscillator();
+          const lfoG = ctx.createGain();
+          const f = ctx.createBiquadFilter();
           const g = ctx.createGain();
           osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(f, t);
-          osc.frequency.exponentialRampToValueAtTime(f * 1.48, t + 0.07);
-          osc.frequency.exponentialRampToValueAtTime(f * 0.85, t + 0.22);
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.18, t + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
-          osc.connect(g); g.connect(sfxGain);
-          osc.start(t); osc.stop(t + 0.25);
+          osc.frequency.setValueAtTime(325, t);
+          osc.frequency.linearRampToValueAtTime(275, t + 0.24);
+          lfo.frequency.value = 23;
+          lfoG.gain.value = 34;
+          lfo.connect(lfoG); lfoG.connect(osc.frequency);
+          f.type = 'bandpass'; f.frequency.value = 980; f.Q.value = 2.4;
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.32, t + 0.025);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+          osc.connect(f); f.connect(g); g.connect(sfxGain);
+          lfo.start(t); osc.start(t);
+          lfo.stop(t + 0.26); osc.stop(t + 0.26);
         });
-      } else if (kind === 'swan') {
-        // สุวรรณหงส์: ระฆังทองสวรรค์ + เสียงกระพือปีกหงส์
-        [880, 1174.66, 1479.98, 1760].forEach((f, idx) => {
-          const t = now + idx * 0.075;
+      } else if (kind === 'pig') {
+        // หมูป่า: อู๊ด-อู๊ด ในลำคอ
+        [0, 0.2].forEach((off) => {
+          playFormantTone(now + off, 0.16, 165, 255, 130, 540, 1100, 0.3, 'sawtooth', 0.25);
+        });
+      } else if (kind === 'dog' || kind === 'hellhound') {
+        // สุนัข / สุนัขยมบาล: โฮ่ง-โฮ่ง!
+        const isHell = kind === 'hellhound';
+        [0, 0.2].forEach((off) => {
+          playFormantTone(now + off, isHell ? 0.19 : 0.14, isHell ? 210 : 370, isHell ? 185 : 320, isHell ? 90 : 155, isHell ? 520 : 880, isHell ? 950 : 1750, 0.36, 'sawtooth', 0.28);
+        });
+      } else if (kind === 'cat') {
+        // แมว: เสียง "เหมียว~" แบบไล่คลื่น + เสียงกรนในคอเบาๆ
+        playFormantTone(now, 0.44, 520, 880, 440, 1450, 2600, 0.32, 'triangle', 0.08);
+        const purr = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoG = ctx.createGain();
+        const pg = ctx.createGain();
+        purr.type = 'sine'; purr.frequency.value = 115;
+        lfo.frequency.value = 26; lfoG.gain.value = 0.08;
+        pg.gain.setValueAtTime(0.08, now + 0.42);
+        pg.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+        lfo.connect(lfoG); lfoG.connect(pg.gain);
+        purr.connect(pg); pg.connect(sfxGain);
+        lfo.start(now + 0.42); purr.start(now + 0.42);
+        lfo.stop(now + 0.86); purr.stop(now + 0.86);
+      } else if (kind === 'rabbit') {
+        // กระต่าย: เคาะเท้าเบาๆ ตุ้บ + จี๊ดอ่อนโยน
+        const thump = ctx.createOscillator();
+        const tg = ctx.createGain();
+        thump.type = 'sine';
+        thump.frequency.setValueAtTime(140, now);
+        thump.frequency.exponentialRampToValueAtTime(52, now + 0.09);
+        tg.gain.setValueAtTime(0.28, now);
+        tg.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        thump.connect(tg); tg.connect(sfxGain);
+        thump.start(now); thump.stop(now + 0.11);
+        [0.14, 0.25].forEach((off) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1650, now + off);
+          osc.frequency.exponentialRampToValueAtTime(2250, now + off + 0.05);
+          g.gain.setValueAtTime(0.001, now + off);
+          g.gain.linearRampToValueAtTime(0.18, now + off + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.08);
+          osc.connect(g); g.connect(sfxGain);
+          osc.start(now + off); osc.stop(now + off + 0.09);
+        });
+      } else if (kind === 'mouse') {
+        // หนู: จี๊ดๆ 4 จังหวะเร็ว
+        for (let i = 0; i < 4; i++) {
+          const t = now + i * 0.085;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(2450, t);
+          osc.frequency.exponentialRampToValueAtTime(3400, t + 0.045);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.18, t + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.068);
+          osc.connect(g); g.connect(sfxGain); osc.start(t); osc.stop(t + 0.075);
+        }
+      } else if (kind === 'monkey') {
+        // ลิง: เจี๊ยกๆ 4 จังหวะร่าเริง
+        for (let i = 0; i < 4; i++) {
+          const t = now + i * 0.115;
+          playFormantTone(t, 0.095, 740 + i * 35, 1480 + i * 60, 920, 1600, 3100, 0.28, 'triangle', 0.08);
+        }
+      } else if (kind === 'rooster') {
+        // ไก่ป่า: ขัน 4 พยางค์ "เอ้ก-อี-เอ้ก-เอ้กกกก!"
+        const syllables = [
+          { off: 0.0, dur: 0.11, f1: 660, f2: 790, f3: 740 },
+          { off: 0.14, dur: 0.09, f1: 790, f2: 930, f3: 880 },
+          { off: 0.25, dur: 0.12, f1: 740, f2: 960, f3: 890 },
+          { off: 0.40, dur: 0.48, f1: 940, f2: 990, f3: 640 }
+        ];
+        syllables.forEach((s) => {
+          playFormantTone(now + s.off, s.dur, s.f1, s.f2, s.f3, 1450, 2900, 0.3, 'sawtooth', 0.12);
+        });
+      } else if (kind === 'crow') {
+        // อีกาดำ: กาา~ กาา~ (แหบพร่าสมจริง)
+        [0, 0.28].forEach((off) => {
+          playFormantTone(now + off, 0.21, 390, 440, 295, 980, 1850, 0.34, 'sawtooth', 0.35);
+        });
+      } else if (kind === 'eagle_hawk' || kind === 'garuda') {
+        // พญาอินทรี / พญาครุฑ: กรี๊ดเหยี่ยวแหลมคม + ลมปีกกระพือ
+        const isGaruda = kind === 'garuda';
+        const ns = ctx.createBufferSource();
+        ns.buffer = createPinkNoiseBuffer(0.5);
+        const nf = ctx.createBiquadFilter();
+        nf.type = 'bandpass'; nf.frequency.setValueAtTime(520, now);
+        nf.frequency.exponentialRampToValueAtTime(220, now + 0.48);
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.001, now);
+        ng.gain.linearRampToValueAtTime(isGaruda ? 0.3 : 0.22, now + 0.08);
+        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        ns.connect(nf); nf.connect(ng); ng.connect(sfxGain);
+        ns.start(now); ns.stop(now + 0.49);
+        const cries = isGaruda ? [1040, 1340] : [1750];
+        cries.forEach((f, idx) => {
+          playFormantTone(now + idx * 0.14, 0.28, f, f * 1.25, f * 0.72, f * 1.4, 3400, 0.24, 'sawtooth', 0.1);
+        });
+      } else if (kind === 'peacock') {
+        // นกยูง: ปิ๊ว-อ๊าว! ก้องไพร
+        playFormantTone(now, 0.18, 920, 1280, 1080, 1750, 3200, 0.28, 'sawtooth', 0.1);
+        playFormantTone(now + 0.21, 0.34, 1180, 960, 620, 1500, 2800, 0.3, 'sawtooth', 0.14);
+      } else if (kind === 'karavek') {
+        // นกการเวก: ทำนองสกุณาสวรรค์ 6 โน้ตพลิ้วไหว
+        [1318.5, 1567.98, 1760, 2093, 1760, 2349.3].forEach((f, i) => {
+          const t = now + i * 0.075;
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(f, t);
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.22, t + 0.015);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.07, t + 0.06);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.2, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          osc.connect(g); g.connect(sfxGain);
+          osc.start(t); osc.stop(t + 0.15);
+        });
+      } else if (kind === 'owl') {
+        // นกเค้าแมว: ฮูก... ฮู-ฮูก กังวานยามราตรี
+        [0, 0.3].forEach((off, idx) => {
+          playFormantTone(now + off, idx === 0 ? 0.22 : 0.38, 410, 395, 330, 440, 820, 0.26, 'sine', 0.18);
+        });
+      } else if (kind === 'bird') {
+        // นกป่า / สกุณา: จิ๊บ-จิริ๊บ 3 จังหวะ
+        [0, 0.14, 0.30].forEach((off, idx) => {
+          const t = now + off;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          const base = 1580 + idx * 180;
+          osc.frequency.setValueAtTime(base, t);
+          osc.frequency.exponentialRampToValueAtTime(base * 1.48, t + 0.055);
+          osc.frequency.exponentialRampToValueAtTime(base * 1.08, t + 0.11);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.24, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+          osc.connect(g); g.connect(sfxGain);
+          osc.start(t); osc.stop(t + 0.13);
+        });
+      } else if (kind === 'swan') {
+        // สุวรรณหงส์: แตรหงส์นุ่มนวล + เสียงระฆังสวรรค์
+        playFormantTone(now, 0.26, 440, 520, 410, 960, 1900, 0.22, 'triangle', 0.1);
+        [880, 1174.66, 1479.98, 1760].forEach((f, idx) => {
+          const t = now + 0.08 + idx * 0.075;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.2, t + 0.015);
           g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
           osc.connect(g); g.connect(sfxGain);
           osc.start(t); osc.stop(t + 0.38);
         });
       } else if (kind === 'kinnari') {
-        // กินรี: ท่วงทำนองขลุ่ยสวรรค์ไพเราะ
+        // กินรี / กินนร: ขลุ่ยสวรรค์ไพเราะอ่อนหวาน
         [783.99, 987.77, 1174.66, 1567.98].forEach((f, idx) => {
           const t = now + idx * 0.085;
           const osc = ctx.createOscillator();
@@ -755,278 +1019,233 @@
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(f, t);
           osc.frequency.linearRampToValueAtTime(f * 1.03, t + 0.14);
-          g.gain.setValueAtTime(0.01, t);
+          g.gain.setValueAtTime(0.001, t);
           g.gain.linearRampToValueAtTime(0.22, t + 0.02);
           g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
           osc.connect(g); g.connect(sfxGain);
           osc.start(t); osc.stop(t + 0.32);
         });
-      } else if (kind === 'naga') {
-        // พญานาค: เสียงคำรามใต้มหาสมุทร + แก้วมณีนาคา
-        const osc = ctx.createOscillator();
+      } else if (kind === 'night_bird') {
+        // นกอสูรราตรี: ร้องแหวกอากาศ + ปีกกระพือ
+        const ns = ctx.createBufferSource();
+        ns.buffer = createPinkNoiseBuffer(0.42);
+        const nf = ctx.createBiquadFilter();
+        nf.type = 'bandpass'; nf.frequency.setValueAtTime(480, now);
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.001, now); ng.gain.linearRampToValueAtTime(0.24, now + 0.06);
+        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+        ns.connect(nf); nf.connect(ng); ng.connect(sfxGain);
+        ns.start(now); ns.stop(now + 0.41);
+        playFormantTone(now, 0.34, 860, 960, 490, 1200, 2200, 0.24, 'sawtooth', 0.16);
+      } else if (kind === 'bee') {
+        // ผึ้ง / แมลงภู่: เสียงหึ่งๆ ปีกสั่นถี่แบบธรรมชาติ
+        [188, 196].forEach((freq) => {
+          const osc = ctx.createOscillator();
+          const lfo = ctx.createOscillator();
+          const lfoG = ctx.createGain();
+          const f = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.linearRampToValueAtTime(freq * 1.15, now + 0.25);
+          osc.frequency.linearRampToValueAtTime(freq * 0.96, now + 0.52);
+          lfo.frequency.value = 28; lfoG.gain.value = 0.05;
+          f.type = 'lowpass'; f.frequency.value = 920;
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.14, now + 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.54);
+          lfo.connect(lfoG); lfoG.connect(g.gain);
+          osc.connect(f); f.connect(g); g.connect(sfxGain);
+          lfo.start(now); osc.start(now);
+          lfo.stop(now + 0.56); osc.stop(now + 0.56);
+        });
+      } else if (kind === 'butterfly') {
+        // ผีเสื้อ: กระพือปีกเบาพริ้ว + ประกายเกสรดอกไม้
+        const ns = ctx.createBufferSource();
+        ns.buffer = createPinkNoiseBuffer(0.45);
+        const f = ctx.createBiquadFilter();
+        f.type = 'bandpass'; f.frequency.setValueAtTime(1400, now);
+        const lfo = ctx.createOscillator();
+        const lfoG = ctx.createGain();
+        const ng = ctx.createGain();
+        lfo.frequency.value = 11; lfoG.gain.value = 0.08;
+        ng.gain.setValueAtTime(0.001, now);
+        ng.gain.linearRampToValueAtTime(0.16, now + 0.06);
+        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+        lfo.connect(lfoG); lfoG.connect(ng.gain);
+        ns.connect(f); f.connect(ng); ng.connect(sfxGain);
+        lfo.start(now); ns.start(now);
+        lfo.stop(now + 0.46); ns.stop(now + 0.46);
+        [1318.5, 1760].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const cg = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = freq;
+          cg.gain.setValueAtTime(0.001, now + i * 0.09);
+          cg.gain.linearRampToValueAtTime(0.09, now + i * 0.09 + 0.02);
+          cg.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.25);
+          osc.connect(cg); cg.connect(sfxGain);
+          osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + 0.26);
+        });
+      } else if (kind === 'insect_ant') {
+        // ฝูงมดและแมลง: จิ้งหรีด/แมลงร้องจิ๊ด-จิ๊ด-จิ๊ด เป็นจังหวะ
+        for (let i = 0; i < 5; i++) {
+          const t = now + i * 0.075;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(3600 + (i % 2) * 350, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.14, t + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.048);
+          osc.connect(g); g.connect(sfxGain);
+          osc.start(t); osc.stop(t + 0.055);
+        }
+      } else if (kind === 'frog') {
+        // กบ: อ๊บ-อ๊บ (formant sweep ชัดเจน)
+        [0, 0.22].forEach((off) => {
+          playFormantTone(now + off, 0.14, 190, 445, 290, 740, 1450, 0.34, 'sawtooth', 0.08);
+        });
+      } else if (kind === 'snake') {
+        // งู: เสียงขู่ "ฟ่อออ~" ปลายลิ้นสั่น
+        const ns = ctx.createBufferSource();
+        ns.buffer = createNoiseBuffer(0.55);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(3600, now);
+        filter.Q.value = 1.3;
+        const lfo = ctx.createOscillator();
+        const lfoG = ctx.createGain();
+        lfo.frequency.value = 18; lfoG.gain.value = 700;
+        lfo.connect(lfoG); lfoG.connect(filter.frequency);
         const g = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(110, now);
-        osc.frequency.exponentialRampToValueAtTime(190, now + 0.25);
-        osc.frequency.exponentialRampToValueAtTime(85, now + 0.65);
-        g.gain.setValueAtTime(0.01, now);
-        g.gain.linearRampToValueAtTime(0.32, now + 0.06);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
-        osc.connect(g); g.connect(sfxGain);
-        osc.start(now); osc.stop(now + 0.7);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.25, now + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+        ns.connect(filter); filter.connect(g); g.connect(sfxGain);
+        lfo.start(now); ns.start(now);
+        lfo.stop(now + 0.54); ns.stop(now + 0.54);
+      } else if (kind === 'crocodile') {
+        // จระเข้: คำรามทุ้มต่ำสั่นผิวน้ำ + น้ำกระเพื่อม
+        playFormantTone(now, 0.58, 72, 86, 52, 240, 520, 0.38, 'sawtooth', 0.35);
+      } else if (kind === 'crab') {
+        // ปูทะเล / ปูม้า: กริ๊ก-กริ๊ก-กริ๊ก-กริ๊ก (ขบกระดองก้าม)
+        for (let i = 0; i < 4; i++) {
+          const t = now + i * 0.085;
+          const ns = ctx.createBufferSource();
+          ns.buffer = createNoiseBuffer(0.04);
+          const f = ctx.createBiquadFilter();
+          f.type = 'bandpass'; f.frequency.value = 2100 + (i % 2) * 500; f.Q.value = 4.5;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.32, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.036);
+          ns.connect(f); f.connect(g); g.connect(sfxGain);
+          ns.start(t); ns.stop(t + 0.042);
+        }
+      } else if (kind === 'fish' || kind === 'turtle' || kind === 'ray' || kind === 'seahorse') {
+        // สัตว์น้ำ: ฟองอากาศบุ๋งๆ + ระลอกคลื่นตามชนิด
+        if (kind === 'turtle') {
+          // เต่า: ถอนหายใจนุ่ม + ฟองน้ำช้าๆ
+          const ns = ctx.createBufferSource();
+          ns.buffer = createPinkNoiseBuffer(0.36);
+          const nf = ctx.createBiquadFilter();
+          nf.type = 'lowpass'; nf.frequency.value = 650;
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.001, now);
+          ng.gain.linearRampToValueAtTime(0.2, now + 0.07);
+          ng.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          ns.connect(nf); nf.connect(ng); ng.connect(sfxGain);
+          ns.start(now); ns.stop(now + 0.35);
+        }
+        const bubbles = kind === 'turtle' ? 2 : kind === 'seahorse' ? 4 : 3;
+        for (let i = 0; i < bubbles; i++) {
+          const t = now + (kind === 'turtle' ? 0.14 : 0) + i * 0.095;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          const startF = kind === 'ray' ? 240 + i * 70 : kind === 'seahorse' ? 620 + i * 160 : 410 + i * 125;
+          osc.frequency.setValueAtTime(startF, t);
+          osc.frequency.exponentialRampToValueAtTime(startF * 2.2, t + 0.08);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.23, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.092);
+          osc.connect(g); g.connect(sfxGain);
+          osc.start(t); osc.stop(t + 0.1);
+        }
+      } else if (kind === 'whale') {
+        // วาฬ: เพลงวาฬใต้มหาสมุทรล้ำลึก
+        playFormantTone(now, 0.85, 138, 224, 92, 340, 680, 0.36, 'sine', 0.05);
+      } else if (kind === 'dolphin') {
+        // โลมา: คลิกโซนาร์ถี่ + เสียงผิวปากสดใส
+        for (let i = 0; i < 4; i++) {
+          const t = now + i * 0.045;
+          const ns = ctx.createBufferSource();
+          ns.buffer = createNoiseBuffer(0.02);
+          const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2800; f.Q.value = 5;
+          const g = ctx.createGain(); g.gain.setValueAtTime(0.24, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.018);
+          ns.connect(f); f.connect(g); g.connect(sfxGain); ns.start(t); ns.stop(t + 0.02);
+        }
+        [0.18, 0.34].forEach((off, idx) => {
+          const t = now + off;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1350 + idx * 320, t);
+          osc.frequency.exponentialRampToValueAtTime(2450 + idx * 240, t + 0.12);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.22, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          osc.connect(g); g.connect(sfxGain);
+          osc.start(t); osc.stop(t + 0.15);
+        });
+      } else if (kind === 'naga') {
+        // พญานาค: คำรามใต้มหาสมุทร + แก้วมณีนาคา
+        playFormantTone(now, 0.65, 108, 185, 82, 360, 740, 0.32, 'triangle', 0.18);
         [659.25, 987.77, 1318.5].forEach((f, i) => {
           const t = now + 0.1 + i * 0.08;
           const o2 = ctx.createOscillator();
           const g2 = ctx.createGain();
           o2.type = 'sine'; o2.frequency.setValueAtTime(f, t);
-          g2.gain.setValueAtTime(0.01, t); g2.gain.linearRampToValueAtTime(0.18, t + 0.02);
+          g2.gain.setValueAtTime(0.001, t); g2.gain.linearRampToValueAtTime(0.18, t + 0.02);
           g2.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
           o2.connect(g2); g2.connect(sfxGain); o2.start(t); o2.stop(t + 0.3);
         });
       } else if (kind === 'ship') {
         // เรือสำเภาทอง: แตรสังข์เดินเรือ + เสียงคลื่นซัด
         const noise = ctx.createBufferSource();
-        noise.buffer = createNoiseBuffer(0.6);
+        noise.buffer = createPinkNoiseBuffer(0.6);
         const nf = ctx.createBiquadFilter();
         nf.type = 'bandpass'; nf.frequency.setValueAtTime(520, now);
         const ng = ctx.createGain();
-        ng.gain.setValueAtTime(0.01, now); ng.gain.linearRampToValueAtTime(0.24, now + 0.12);
+        ng.gain.setValueAtTime(0.001, now); ng.gain.linearRampToValueAtTime(0.24, now + 0.12);
         ng.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
         noise.connect(nf); nf.connect(ng); ng.connect(sfxGain);
         noise.start(now); noise.stop(now + 0.6);
-        const horn = ctx.createOscillator();
-        const hg = ctx.createGain();
-        horn.type = 'triangle';
-        horn.frequency.setValueAtTime(196, now);
-        horn.frequency.linearRampToValueAtTime(246.94, now + 0.2);
-        hg.gain.setValueAtTime(0.01, now); hg.gain.linearRampToValueAtTime(0.3, now + 0.05);
-        hg.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-        horn.connect(hg); hg.connect(sfxGain); horn.start(now); horn.stop(now + 0.57);
-      } else if (kind === 'pig') {
-        // หมู / หมูป่า: อู๊ดๆ
-        for (let i = 0; i < 2; i++) {
-          const t = now + i * 0.18;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(175, t);
-          osc.frequency.exponentialRampToValueAtTime(240, t + 0.08);
-          osc.frequency.exponentialRampToValueAtTime(140, t + 0.14);
-          g.gain.setValueAtTime(0.01, t); g.gain.linearRampToValueAtTime(0.24, t + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
-          osc.connect(g); g.connect(sfxGain); osc.start(t); osc.stop(t + 0.16);
-        }
-      } else if (kind === 'mouse') {
-        // หนู: จี๊ดๆ 3 ครั้ง
-        for (let i = 0; i < 3; i++) {
-          const t = now + i * 0.09;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(2200, t);
-          osc.frequency.exponentialRampToValueAtTime(3100, t + 0.05);
-          g.gain.setValueAtTime(0.01, t); g.gain.linearRampToValueAtTime(0.18, t + 0.01);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
-          osc.connect(g); g.connect(sfxGain); osc.start(t); osc.stop(t + 0.08);
-        }
-      } else if (kind === 'monkey') {
-        // เจี๊ยกๆ 3 rapid chirps
-        for (let i = 0; i < 3; i++) {
-          const t = now + i * 0.13;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(750, t);
-          osc.frequency.exponentialRampToValueAtTime(1450, t + 0.09);
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.28, t + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-          osc.connect(g); g.connect(sfxGain);
-          osc.start(t); osc.stop(t + 0.11);
-        }
-      } else if (kind === 'bird' || kind === 'owl') {
-        // จิ๊บๆ / avian trill / owl hoot
-        const base = kind === 'owl' ? 420 : 1400;
-        for (let i = 0; i < 2; i++) {
-          const t = now + i * 0.16;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(base, t);
-          osc.frequency.exponentialRampToValueAtTime(kind === 'owl' ? base * 0.85 : base * 1.45, t + 0.08);
-          osc.frequency.exponentialRampToValueAtTime(base * 1.05, t + 0.14);
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.26, t + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
-          osc.connect(g); g.connect(sfxGain);
-          osc.start(t); osc.stop(t + 0.16);
-        }
-      } else if (kind === 'whale') {
-        // เสียงวาฬร้องกังวานใต้น้ำ
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(140, now);
-        osc.frequency.exponentialRampToValueAtTime(220, now + 0.28);
-        osc.frequency.exponentialRampToValueAtTime(110, now + 0.72);
-        g.gain.setValueAtTime(0.01, now);
-        g.gain.linearRampToValueAtTime(0.32, now + 0.08);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
-        osc.connect(g); g.connect(sfxGain);
-        osc.start(now); osc.stop(now + 0.76);
-      } else if (kind === 'dolphin') {
-        // โลมาคลิกและผิวปากสดใส
-        for (let i = 0; i < 3; i++) {
-          const t = now + i * 0.11;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(1250 + i * 240, t);
-          osc.frequency.exponentialRampToValueAtTime(2100 + i * 260, t + 0.08);
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.2, t + 0.015);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-          osc.connect(g); g.connect(sfxGain);
-          osc.start(t); osc.stop(t + 0.11);
-        }
-      } else if (kind === 'frog') {
-        // อ๊บๆ กบร้อง
-        for (let i = 0; i < 2; i++) {
-          const t = now + i * 0.18;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(210, t);
-          osc.frequency.exponentialRampToValueAtTime(420, t + 0.09);
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.28, t + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-          osc.connect(g); g.connect(sfxGain);
-          osc.start(t); osc.stop(t + 0.13);
-        }
-      } else if (kind === 'fish' || kind === 'turtle' || kind === 'ray' || kind === 'seahorse' || kind === 'crab' || kind === 'crocodile') {
-        // ปลาเป่าฟอง / เสียงน้ำกระเพื่อม
-        for (let i = 0; i < 3; i++) {
-          const t = now + i * 0.1;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'sine';
-          const startF = kind === 'crocodile' ? 210 + i * 65 : 380 + i * 110;
-          osc.frequency.setValueAtTime(startF, t);
-          osc.frequency.exponentialRampToValueAtTime(startF * 2.1, t + 0.08);
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.25, t + 0.015);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
-          osc.connect(g); g.connect(sfxGain);
-          osc.start(t); osc.stop(t + 0.1);
-        }
-      } else if (kind === 'deer' || kind === 'bull' || kind === 'buffalo') {
-        // มอ / เสียงกวางและกระบือ
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = 'triangle';
-        const base = kind === 'buffalo' ? 118 : kind === 'bull' ? 140 : 420;
-        osc.frequency.setValueAtTime(base, now);
-        osc.frequency.exponentialRampToValueAtTime(kind === 'deer' ? 340 : base * 0.78, now + 0.45);
-        g.gain.setValueAtTime(0.01, now);
-        g.gain.linearRampToValueAtTime(0.32, now + 0.05);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
-        osc.connect(g); g.connect(sfxGain);
-        osc.start(now); osc.stop(now + 0.5);
-      } else if (kind === 'peacock') {
-        // นกยูง: melodious resonant call
-        [980, 740].forEach((f, idx) => {
-          const t = now + idx * 0.14;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(f, t);
-          osc.frequency.exponentialRampToValueAtTime(f * 1.35, t + 0.12);
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.28, t + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
-          osc.connect(g); g.connect(sfxGain);
-          osc.start(t); osc.stop(t + 0.18);
-        });
-      } else if (kind === 'bee') {
-        // ผึ้ง: warm gentle buzz
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(210, now);
-        osc.frequency.linearRampToValueAtTime(245, now + 0.25);
-        g.gain.setValueAtTime(0.01, now);
-        g.gain.linearRampToValueAtTime(0.14, now + 0.05);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-        osc.connect(g); g.connect(sfxGain);
-        osc.start(now); osc.stop(now + 0.36);
-      } else if (kind === 'cat') {
-        // เหมียว! soft pitch glide
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(860, now + 0.12);
-        osc.frequency.exponentialRampToValueAtTime(480, now + 0.32);
-        g.gain.setValueAtTime(0.01, now);
-        g.gain.linearRampToValueAtTime(0.28, now + 0.04);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-        osc.connect(g); g.connect(sfxGain);
-        osc.start(now); osc.stop(now + 0.37);
-      } else if (kind === 'dog') {
-        // โฮ่งๆ! playful double bark
-        for (let i = 0; i < 2; i++) {
-          const t = now + i * 0.16;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(340, t);
-          osc.frequency.exponentialRampToValueAtTime(160, t + 0.11);
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.32, t + 0.015);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-          osc.connect(g); g.connect(sfxGain);
-          osc.start(t); osc.stop(t + 0.13);
-        }
-      } else if (kind === 'snake') {
-        // ฟ่อ! filtered hiss
-        const noise = ctx.createBufferSource();
-        noise.buffer = createNoiseBuffer(0.45);
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'highpass';
-        filter.frequency.value = 2800;
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.01, now);
-        g.gain.linearRampToValueAtTime(0.22, now + 0.06);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-        noise.connect(filter); filter.connect(g); g.connect(sfxGain);
-        noise.start(now); noise.stop(now + 0.44);
+        playFormantTone(now, 0.55, 196, 246.94, 230, 620, 1250, 0.28, 'triangle', 0.05);
       } else if (kind === 'wind' || kind === 'rain') {
-        // สายลม / สายฝน: soothing soft whoosh
+        // สายลม / สายฝน
         const noise = ctx.createBufferSource();
-        noise.buffer = createNoiseBuffer(0.55);
+        noise.buffer = createPinkNoiseBuffer(0.55);
         const filter = ctx.createBiquadFilter();
         filter.type = 'bandpass';
         filter.frequency.setValueAtTime(kind === 'wind' ? 480 : 1200, now);
         filter.frequency.linearRampToValueAtTime(kind === 'wind' ? 880 : 900, now + 0.5);
         filter.Q.value = 1.6;
         const g = ctx.createGain();
-        g.gain.setValueAtTime(0.01, now);
+        g.gain.setValueAtTime(0.001, now);
         g.gain.linearRampToValueAtTime(0.24, now + 0.12);
         g.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
         noise.connect(filter); filter.connect(g); g.connect(sfxGain);
         noise.start(now); noise.stop(now + 0.54);
       } else if (kind === 'deity') {
         // เสียงพิณสวรรค์ arpeggio
-        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-        notes.forEach((f, idx) => {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, idx) => {
           const t = now + idx * 0.065;
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(f, t);
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.22, t + 0.015);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.2, t + 0.015);
           g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
           osc.connect(g); g.connect(sfxGain);
           osc.start(t); osc.stop(t + 0.47);
@@ -1040,7 +1259,7 @@
           osc.type = idx === 0 ? 'triangle' : 'sine';
           osc.frequency.setValueAtTime(f, t);
           osc.frequency.exponentialRampToValueAtTime(f * 0.96, t + 0.75);
-          g.gain.setValueAtTime(0.01, t);
+          g.gain.setValueAtTime(0.001, t);
           g.gain.linearRampToValueAtTime(idx === 0 ? 0.34 : 0.18, t + 0.03);
           g.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
           osc.connect(g); g.connect(sfxGain);
@@ -1048,102 +1267,57 @@
         });
       } else if (kind === 'giant') {
         // ยักษ์ & ผีเสื้อสมุทร: เสียงคำรามกึกก้องทรงพลัง
+        playFormantTone(now, 0.65, 102, 118, 56, 320, 680, 0.38, 'sawtooth', 0.25);
+      } else if (kind === 'preta') {
+        // เปรต: เสียงหวีดสูงโหยหวน "วี้ดด~"
         const osc = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoG = ctx.createGain();
         const g = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(105, now);
-        osc.frequency.exponentialRampToValueAtTime(58, now + 0.62);
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(380, now);
-        g.gain.setValueAtTime(0.01, now);
-        g.gain.linearRampToValueAtTime(0.38, now + 0.06);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-        osc.connect(filter); filter.connect(g); g.connect(sfxGain);
-        osc.start(now); osc.stop(now + 0.66);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1180, now);
+        osc.frequency.exponentialRampToValueAtTime(1640, now + 0.18);
+        osc.frequency.exponentialRampToValueAtTime(920, now + 0.7);
+        lfo.frequency.value = 9; lfoG.gain.value = 42;
+        lfo.connect(lfoG); lfoG.connect(osc.frequency);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.22, now + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+        osc.connect(g); g.connect(sfxGain);
+        lfo.start(now); osc.start(now);
+        lfo.stop(now + 0.74); osc.stop(now + 0.74);
+      } else if (kind === 'asurakai') {
+        // อสุรกาย: เสียงคำรามพร่าลึกลับ
+        playFormantTone(now, 0.58, 155, 195, 110, 560, 1100, 0.3, 'sawtooth', 0.4);
       } else if (kind === 'ghost') {
-        // ภูตผี เปรต อสุรกาย: เสียงหวิววิญญาณล่องลอย
+        // ภูตผีปีศาจ: เสียงหวิววิญญาณล่องลอย
         const osc = ctx.createOscillator();
         const lfo = ctx.createOscillator();
         const lfoG = ctx.createGain();
         const g = ctx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(620, now);
-        osc.frequency.exponentialRampToValueAtTime(420, now + 0.65);
+        osc.frequency.exponentialRampToValueAtTime(410, now + 0.68);
         lfo.frequency.value = 7.5;
-        lfoG.gain.value = 28;
+        lfoG.gain.value = 32;
         lfo.connect(lfoG); lfoG.connect(osc.frequency);
-        g.gain.setValueAtTime(0.01, now);
+        g.gain.setValueAtTime(0.001, now);
         g.gain.linearRampToValueAtTime(0.24, now + 0.12);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
         osc.connect(g); g.connect(sfxGain);
         lfo.start(now); osc.start(now);
-        lfo.stop(now + 0.7); osc.stop(now + 0.7);
-      } else if (kind === 'hellhound') {
-        // สุนัขยมบาล: เห่าคำรามก้อง
-        for (let i = 0; i < 2; i++) {
-          const t = now + i * 0.18;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(165, t);
-          osc.frequency.exponentialRampToValueAtTime(92, t + 0.14);
-          const f = ctx.createBiquadFilter();
-          f.type = 'lowpass'; f.frequency.value = 520;
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.3, t + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
-          osc.connect(f); f.connect(g); g.connect(sfxGain);
-          osc.start(t); osc.stop(t + 0.16);
-        }
-      } else if (kind === 'hell_steed') {
-        // ม้าเพลิงทมิฬ: เสียงม้าศึกคำราม + ประกายไฟ
-        const osc = ctx.createOscillator();
-        const lfo = ctx.createOscillator();
-        const lfoG = ctx.createGain();
-        const g = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(480, now);
-        osc.frequency.exponentialRampToValueAtTime(210, now + 0.56);
-        lfo.frequency.value = 16; lfoG.gain.value = 38;
-        lfo.connect(lfoG); lfoG.connect(osc.frequency);
-        const f = ctx.createBiquadFilter();
-        f.type = 'lowpass'; f.frequency.value = 1100;
-        g.gain.setValueAtTime(0.01, now);
-        g.gain.linearRampToValueAtTime(0.32, now + 0.04);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
-        osc.connect(f); f.connect(g); g.connect(sfxGain);
-        lfo.start(now); osc.start(now); lfo.stop(now + 0.6); osc.stop(now + 0.6);
-      } else if (kind === 'night_bird') {
-        // นกอสูรราตรี: เสียงร้องแหวกอากาศ + กระพือปีก
-        const noise = ctx.createBufferSource();
-        noise.buffer = createNoiseBuffer(0.4);
-        const nf = ctx.createBiquadFilter();
-        nf.type = 'bandpass'; nf.frequency.setValueAtTime(460, now);
-        const ng = ctx.createGain();
-        ng.gain.setValueAtTime(0.01, now); ng.gain.linearRampToValueAtTime(0.24, now + 0.06);
-        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-        noise.connect(nf); nf.connect(ng); ng.connect(sfxGain);
-        noise.start(now); noise.stop(now + 0.4);
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(840, now);
-        osc.frequency.exponentialRampToValueAtTime(520, now + 0.32);
-        g.gain.setValueAtTime(0.01, now); g.gain.linearRampToValueAtTime(0.24, now + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-        osc.connect(g); g.connect(sfxGain); osc.start(now); osc.stop(now + 0.36);
+        lfo.stop(now + 0.72); osc.stop(now + 0.72);
       } else {
-        // กระต่าย, ผีเสื้อ, ผู้คน: gentle chime
-        const notes = kind === 'human' ? [440, 523.25] : [784, 988, 1175];
+        // ผู้คน / ค่าตั้งต้นสุภาพ
+        const notes = kind === 'human' ? [440, 523.25] : [659.25, 783.99, 987.77];
         notes.forEach((f, idx) => {
           const t = now + idx * 0.07;
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(f, t);
-          g.gain.setValueAtTime(0.01, t);
-          g.gain.linearRampToValueAtTime(0.2, t + 0.01);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.18, t + 0.01);
           g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
           osc.connect(g); g.connect(sfxGain);
           osc.start(t); osc.stop(t + 0.27);
@@ -1154,8 +1328,9 @@
     function playUiSfx(type) {
       if (!ensureContext()) return;
       const now = ctx.currentTime;
-      if (type === 'correct') {
-        [523.25, 659.25, 783.99].forEach((f, i) => {
+      if (type === 'correct' || type === 'discover') {
+        const notes = type === 'discover' ? [587.33, 783.99, 1046.5] : [523.25, 659.25, 783.99];
+        notes.forEach((f, i) => {
           const t = now + i * 0.06;
           const o = ctx.createOscillator();
           const g = ctx.createGain();
@@ -1191,16 +1366,16 @@
       }
     }
 
-    return { toggleMusic, autoStartOnFirstGesture, playCreatureSound, playUiSfx };
+    return { toggleMusic, autoStartOnFirstGesture, duckMusic, playCreatureSound, playUiSfx };
   })();
 
   // =========================================================================
   // 2. THAI SYNONYM CODEX DATA (Verified Royal Institute Dictionary 2554)
   // =========================================================================
-  const REF_RID = "พจนานุกรม ฉบับราชบัณฑิตยสถาน พ.ศ. ๒๕๕๔";
-  const REF_LIT = "พจนานุกรม ฉบับราชบัณฑิตยสถาน พ.ศ. ๒๕๕๔ · วรรณคดีไทย";
-  const REF_ROYAL = "พจนานุกรม ฉบับราชบัณฑิตยสถาน พ.ศ. ๒๕๕๔ · คำราชาศัพท์";
-  const REF_MYTH = "พจนานุกรม ฉบับราชบัณฑิตยสถาน พ.ศ. ๒๕๕๔ · คติไตรภูมิและวรรณคดี";
+  const REF_RID = "พจนานุกรม ฉบับราชบัณฑิตยสถาน พ.ศ. ๒๕๕๔ (dictionary.orst.go.th)";
+  const REF_LIT = "พจนานุกรม ฉบับราชบัณฑิตยสถาน พ.ศ. ๒๕๕๔ (dictionary.orst.go.th) · วรรณคดีไทย";
+  const REF_ROYAL = "พจนานุกรม ฉบับราชบัณฑิตยสถาน พ.ศ. ๒๕๕๔ (dictionary.orst.go.th) · คำราชาศัพท์";
+  const REF_MYTH = "พจนานุกรม ฉบับราชบัณฑิตยสถาน พ.ศ. ๒๕๕๔ (dictionary.orst.go.th) · คติไตรภูมิและวรรณคดี";
 
   // Format: { id, title, shortTitle, icon, subs: [ { title, cats: [ { id, name, words: [[w, r, m, ex, ref], ...] } ] } ] }
   const CODEX_DATA = [
@@ -1234,7 +1409,9 @@
               ["นฤเบศร์", "นะ-รึ-เบด", "พระเจ้าแผ่นดินผู้เป็นใหญ่", "นฤเบศร์ทรงอุปถัมภ์ศิลปวิทยา", REF_LIT],
               ["ภูเบศร์", "พู-เบด", "พระมหากษัตริย์ผู้ครองแผ่นดิน", "ปวงชนถวายความเคารพแด่พระภูเบศร์", REF_LIT],
               ["ราชา", "รา-ชา", "พระเจ้าแผ่นดิน", "พระราชาเสด็จออกว่าราชการในท้องพระโรง", REF_ROYAL],
-              ["นโรดม", "นะ-โร-ดม", "พระราชา, ผู้ประเสริฐสุดในหมู่นรชน", "พระนโรดมทรงปกครองไพร่ฟ้าด้วยทศพิธราชธรรม", REF_LIT]
+              ["นโรดม", "นะ-โร-ดม", "พระราชา, ผู้ประเสริฐสุดในหมู่นรชน", "พระนโรดมทรงปกครองไพร่ฟ้าด้วยทศพิธราชธรรม", REF_LIT],
+              ["ขัตติยะ", "ขัด-ติ-ยะ", "กษัตริย์ ผู้สืบเชื้อสายกษัตริย์", "องค์ขัตติยะทรงทศพิธราชธรรมปกครองไพร่ฟ้า", REF_LIT],
+              ["ราเชนทร์", "รา-เชน", "พระราชาผู้เป็นใหญ่", "พระราเชนทร์เสด็จออกมหาสมาคม ณ ท้องพระโรง", REF_LIT]
             ]},
             { id: "queen", name: "พระราชินี / มเหสี", words: [
               ["อัครมเหสี", "อัก-คะ-ระ-มะ-เห-สี", "พระมเหสีเอก", "พระอัครมเหสีทรงเปี่ยมด้วยพระเมตตา", REF_ROYAL],
@@ -1342,7 +1519,7 @@
               ["หน่อเนื้อ", "หน่อ-เนื้อ", "ลูกหลานเชื้อสายเดียวกัน", "ทรงเป็นหน่อเนื้อเชื้อกษัตริย์", REF_LIT],
               ["ยุวชน", "ยุ-วะ-ชน", "เด็กและวัยรุ่น", "ยุวชนร่วมกันบำเพ็ญประโยชน์", REF_LIT],
               ["ละอ่อน", "ละ-อ่อน", "เด็กน้อย (คำถิ่นเหนือ/ล้านนา)", "ละอ่อนน้อยวิ่งเล่นอย่างร่าเริง", REF_LIT],
-              ["ศิศุ", "สิ-สุ", "ทารกหรือเด็กเล็ก", "ศิศุวัยเยาว์เรียนรู้ภาษาอย่างรวดเร็ว", REF_LIT]
+              ["ปิโยรส", "ปิ-โย-รด", "ลูกรัก โอรสผู้เป็นที่รัก", "พระชนกทรงอบรมสั่งสอนปิโยรสด้วยความเมตตา", REF_LIT]
             ]},
             { id: "siblings", name: "พี่และน้อง", words: [
               ["เชษฐา", "เชด-ถา", "พี่ชาย", "พระเชษฐาทรงปกป้องอนุชาเสมอ", REF_LIT],
@@ -1527,7 +1704,10 @@
               ["กริน", "กะ-ริน", "ช้าง (ผู้มีงวง)", "พญากรินเดินลงอาบน้ำในลำธาร", REF_LIT],
               ["เอราวัณ", "เอ-รา-วัน", "ช้างทรงของพระอินทร์", "ช้างเอราวัณมีสามสิบสามเศียรในแดนสวรรค์", REF_MYTH],
               ["คชาธาร", "คะ-ชา-ทาน", "ช้างทรงของพระมหากษัตริย์", "พระคชาธารประดับเครื่องทรงทองคำสง่างาม", REF_LIT],
-              ["ไอยราวัณ", "ไอ-ยะ-รา-วัน", "ช้างเอราวัณ 3 เศียร พาหนะของพระอินทร์", "ช้างไอยราวัณเดินเยื้องย่างอย่างสง่างามหน้าวิมานแก้ว", REF_MYTH]
+              ["ไอยราวัณ", "ไอ-ยะ-รา-วัน", "ช้างเอราวัณ 3 เศียร พาหนะของพระอินทร์", "ช้างไอยราวัณเดินเยื้องย่างอย่างสง่างามหน้าวิมานแก้ว", REF_MYTH],
+              ["คเชนทร์", "คะ-เชน", "ช้างใหญ่ จอมช้าง", "พระยาคเชนทร์ก้าวย่างอย่างองอาจคู่พระบารมี", REF_LIT],
+              ["หัตถี", "หัด-ถี", "ช้าง", "ฝูงหัตถีเดินเรียงรายเลียบสายน้ำ", REF_LIT],
+              ["กรินทร์", "กะ-ริน", "ช้างใหญ่ พญาช้าง", "พญากรินทร์ชูงวงร้องกึกก้องกลางไพร", REF_LIT]
             ]},
             { id: "horse", name: "ม้า", words: [
               ["อาชา", "อา-ชา", "ม้า", "ขุนศึกควบอาชาข้ามทุ่งกว้าง", REF_LIT],
@@ -1540,7 +1720,7 @@
               ["อัศวะ", "อัด-สะ-วะ", "ม้า (สันสกฤต)", "พลอัศวะตั้งแถวอย่างสง่างาม", REF_LIT],
               ["อัศวราช", "อัด-สะ-วะ-ราด", "ม้าทรงตัวประเสริฐ", "อัศวราชวิ่งสง่างามในขบวนเสด็จ", REF_LIT],
               ["อาชาไนย", "อา-ชา-ไน", "ม้าพันธุ์ดีที่ฝึกมาอย่างยอดเยี่ยม", "ม้าอาชาไนยวิ่งเร็วไม่รู้จักเหน็ดเหนื่อย", REF_LIT],
-              ["หัย", "ไห-ยะ", "ม้า (คำสันสกฤต)", "พลม้าหัยเคลื่อนพลอย่างพร้อมเพรียง", REF_LIT],
+              ["หัย", "ไห", "ม้า (คำสันสกฤต)", "พลม้าหัยเคลื่อนพลอย่างพร้อมเพรียง", REF_LIT],
               ["กัณฐกะ", "กัน-ถะ-กะ", "ม้าทรงคู่บารมีสีขาวในพุทธประวัติ", "ม้ากัณฐกะควบทะยานข้ามรัตติกาลอย่างสง่างาม", REF_LIT],
               ["ม้า", "ม้า", "สัตว์กีบเดี่ยววิ่งเร็วใช้ขี่และเทียมรถ", "ม้าฝีเท้าดีวิ่งควบกลางทุ่งกว้าง", REF_RID],
               ["อัศว", "อัด-สะ-วะ", "ม้า (สันสกฤต)", "อัศวราชวิ่งสง่างามหน้าขบวน", REF_LIT],
@@ -1635,12 +1815,12 @@
             ]},
             { id: "cat", name: "แมว", words: [
               ["วิฬาร์", "วิ-ลา", "แมว", "เจ้าวิฬาร์นอนขดตัวบนเบาะนุ่ม", REF_LIT],
-              ["มาร์จาร", "มาน-จาน", "แมว (สันสกฤต)", "มาร์จารย่องเบาอย่างเงียบเชียบ", REF_LIT],
+              ["มาร์จาร", "มา-จาน", "แมว (สันสกฤต)", "มาร์จารย่องเบาอย่างเงียบเชียบ", REF_LIT],
               ["วิฬาร", "วิ-ลาน", "แมว", "วิฬารสายพันธุ์ไทยมีดวงตาสีอำพัน", REF_LIT],
               ["ศุภลักษณ์", "สุบ-พะ-ลัก", "แมวไทยมงคลสีทองแดง", "แมวศุภลักษณ์เป็นแมวมงคลโบราณ", REF_LIT],
               ["วิเชียรมาศ", "วิ-เชียน-มาด", "แมวไทยเก้าแต้มตาฟ้า", "แมววิเชียรมาศงามดั่งเพชรแห่งดวงจันทร์", REF_LIT],
               ["สีสวาด", "สี-สะ-หวาด", "แมวโคราชสีเงิน", "แมวสีสวาดเชื่อว่านำโชคลาภมาให้", REF_LIT],
-              ["โกญจา", "กน-จา", "แมวไทยสีดำสนิทตาเหลือง", "แมวโกญจาเป็นแมวมงคลตามตำราโบราณ", REF_LIT],
+              ["โกญจา", "โกน-จา", "แมวไทยสีดำสนิทตาเหลือง", "แมวโกญจาเป็นแมวมงคลตามตำราโบราณ", REF_LIT],
               ["นิลรัตน์", "นิน-ละ-รัด", "แมวไทยดำทั้งตัวและลิ้น", "แมวนิลรัตน์หายากยิ่งในปัจจุบัน", REF_LIT],
               ["เก้าแต้ม", "เก้า-แต้ม", "แมวไทยมงคลมีลายจุดเก้าแห่ง", "แมวเก้าแต้มเดินเคลียคลออยู่หน้าเรือน", REF_LIT],
               ["แซมเศวต", "แซม-สะ-เหวด", "แมวไทยมงคลขนดำแซมขาว", "แมวแซมเศวตเป็นแมวโบราณในสมุดข่อย", REF_LIT]
@@ -1719,7 +1899,8 @@
               ["ทวิชากร", "ทะ-วิ-ชา-กอน", "นก (หมู่ผู้เกิดสองครั้ง)", "ทวิชากรทำรังบนยอดไม้สูง", REF_LIT],
               ["เวหาสจร", "เว-หา-สะ-จอน", "ผู้เที่ยวไปในท้องฟ้า หมายถึง นก", "เวหาสจรร่อนถลาเคียงสายลมเหนือสมุทร", REF_LIT],
               ["ขคะ", "ขะ-คะ", "นก, สัตว์ที่ไปในอากาศ (ป./ส.)", "หมู่ขคะโผผินร่อนลมบนฟากฟ้ายามอรุณ", REF_LIT],
-              ["ศกุนตะ", "สะ-กุน-ตะ", "นก (ส. ศกุนฺต)", "เสียงศกุนตะขับขานก้องไพรสณฑ์ยามเช้า", REF_LIT]
+              ["ศกุนตะ", "สะ-กุน-ตะ", "นก (ส. ศกุนฺต)", "เสียงศกุนตะขับขานก้องไพรสณฑ์ยามเช้า", REF_LIT],
+              ["วิหงค์", "วิ-หง", "นก", "ฝูงวิหงค์โผผินบินข้ามขอบฟ้า", REF_LIT]
             ]},
             { id: "swan", name: "หงส์", words: [
               ["เหมราช", "เห-มะ-ราด", "พญาหงส์ทอง", "สุวรรณเหมราชร่อนลงสระบัว", REF_LIT],
@@ -1760,7 +1941,7 @@
               ["มธุป", "มะ-ทุบ", "ผู้ดื่มน้ำหวาน (ผึ้ง)", "มธุปดูดน้ำหวานจากเกสร", REF_LIT],
               ["ผึ้งหลวง", "ผึ้ง-หลวง", "ผึ้งป่าขนาดใหญ่", "รังผึ้งหลวงห้อยอยู่บนกิ่งไทร", REF_RID],
               ["แมลงภู่", "มะ-แลง-พู่", "แมลงปีกแข็งสีน้ำเงินเหลือบ", "แมลงภู่ตอมดอกบานชื่น", REF_RID],
-              ["อาลี", "อา-ลี", "แมลงภู่หรือผึ้ง", "ฝูงอาลีบินกลับรวงรัง", REF_LIT],
+              ["อลิ", "อะ-ลิ", "แมลงภู่หรือผึ้ง", "ฝูงอลิตอมเกสรดอกบัวในสระปทุม", REF_LIT],
               ["ภุมรี", "พุม-มะ-รี", "แมลงภู่หรือผึ้งตัวเมีย", "ภุมรีดูดน้ำหวานจากเกสรบัว", REF_LIT],
               ["ภุมเรศ", "พุม-มะ-เรด", "จอมแมลงภู่หรือผึ้ง", "ภุมเรศร่อนลงสู่เกสรดอกปทุม", REF_LIT],
               ["ผึ้ง", "ผึ้ง", "แมลงสร้างรวงผึ้งและน้ำหวาน", "ผึ้งงานขยันขันแข็งเก็บน้ำหวาน", REF_RID],
@@ -1912,7 +2093,7 @@
               ["แร้ง", "แร้ง", "นกขนาดใหญ่กินซากสัตว์", "ฝูงแร้งบินวนเหนือยอดไม้สูง", REF_RID],
               ["อีแร้ง", "อี-แร้ง", "นกแร้ง", "อีแร้งช่วยย่อยสลายซากตามธรรมชาติ", REF_RID],
               ["คิชฌะ", "คิด-ชะ", "นกแร้ง (บาลี)", "เขาคิชฌกูฏแปลว่าภูเขายอดคล้ายนกแร้ง", REF_LIT],
-              ["คฤธระ", "คะ-ริด-ทะ-ระ", "นกแร้ง (สันสกฤต)", "คำว่าคฤธระปรากฏในวรรณคดีสันสกฤต", REF_LIT],
+              ["คิชฌ์", "คิด", "นกแร้ง", "คิชฌ์ร่อนถลาเหนือยอดคีรี", REF_LIT],
               ["นกออก", "นก-ออก", "นกอินทรีทะเลชนิดหนึ่ง", "นกออกโฉบจับปลาริมอ่าวชลธี", REF_RID],
               ["เหยี่ยวรุ้ง", "เหยี่ยว-รุ้ง", "นกเหยี่ยวขนาดกลางพบในป่าไทย", "เหยี่ยวรุ้งส่งเสียงร้องก้องไพร", REF_RID]
             ]},
@@ -1984,7 +2165,9 @@
               ["ภานุ", "พา-นุ", "ดวงอาทิตย์ (ผู้มีรัศมี)", "แสงภานุสาดส่องทั่วอุทยานยามเช้า", REF_LIT],
               ["อังศุมาลิน", "อัง-สุ-มา-ลิน", "ดวงอาทิตย์ (ผู้มีรัศมีเป็นพวง)", "แสงอังศุมาลินทอประกายทองเหนือยอดเขาคีรี", REF_LIT],
               ["สหัสสรังสี", "สะ-หัด-สะ-รัง-สี", "ดวงอาทิตย์ (ผู้มีพันรัศมี)", "สหัสสรังสีขึ้นทางทิศบูรพาในยามรุ่งอรุณ", REF_LIT],
-              ["สุริยง", "สุ-ริ-ยง", "ดวงอาทิตย์ ตะวัน", "สุริยงอัสดงลับทิวเขายามสายัณห์", REF_LIT]
+              ["สุริยง", "สุ-ริ-ยง", "ดวงอาทิตย์ ตะวัน", "สุริยงอัสดงลับทิวเขายามสายัณห์", REF_LIT],
+              ["อาภากร", "อา-พา-กอน", "ดวงอาทิตย์ (ผู้ทำความสว่าง)", "แสงอาภากรทอประกายทองเหนือยอดวิมาน", REF_LIT],
+              ["รำไพ", "รำ-ไพ", "ดวงอาทิตย์ แสงสว่าง", "แสงรำไพส่องสว่างขับไล่ความมืดมิด", REF_LIT]
             ]},
             { id: "moon", name: "ดวงจันทร์", words: [
               ["จันทรา", "จัน-ทรา", "ดวงจันทร์", "แสงจันทราสาดส่องสระบัวในราตรี", REF_LIT],
@@ -2030,7 +2213,9 @@
               ["เวหาศน์", "เว-หาด", "อากาศและท้องฟ้า", "นกวิหคโบยบินกลางเวหาศน์", REF_LIT],
               ["นภมณฑล", "นบ-พะ-มน-ทน", "ท้องฟ้า อาณาบริเวณแห่งฟากฟ้า", "วิหคโบยบินข้ามนภมณฑลอย่างเสรี", REF_LIT],
               ["คัคนัมพร", "คัก-คะ-นำ-พอน", "ท้องฟ้า เวหา", "สายรุ้งพาดผ่านคัคนัมพรหลังสายฝนโปรย", REF_LIT],
-              ["อากาศ", "อา-กาด", "ท้องฟ้า ห้วงเวหา ที่ว่างเบื้องบน", "ก้อนเมฆลอยล่องไปในอากาศอันปลอดโปร่ง", REF_RID]
+              ["อากาศ", "อา-กาด", "ท้องฟ้า ห้วงเวหา ที่ว่างเบื้องบน", "ก้อนเมฆลอยล่องไปในอากาศอันปลอดโปร่ง", REF_RID],
+              ["คัคนานต์", "คัก-คะ-นาน", "ท้องฟ้า อากาศ", "ดาราพร่างพราวทั่วคัคนานต์ยามราตรี", REF_LIT],
+              ["เวหน", "เว-หน", "ท้องฟ้า ทางฟ้า", "ปักษาโบยบินสู่เวหนอันกว้างใหญ่", REF_LIT]
             ]},
             { id: "star", name: "ดวงดาว", words: [
               ["ดารา", "ดา-รา", "ดวงดาว", "หมู่ดาราส่องแสงระยับยามราตรี", REF_LIT],
@@ -2063,7 +2248,7 @@
               ["พยับเมฆ", "พะ-ยับ-เมก", "สีครึ้มของก้อนเมฆฝน", "ท้องฟ้ายามเย็นเป็นสีพยับเมฆ", REF_RID]
             ]},
             { id: "rainbow", name: "สายรุ้ง", words: [
-              ["อินทรธนู", "อิน-ทระ-ทะ-นู", "ธนูของพระอินทร์ (สายรุ้ง)", "อินทรธนูเจ็ดสีโค้งพาดผ่านแดนสวรรค์", REF_LIT],
+              ["อินทรธนู", "อิน-ทะ-ระ-ทะ-นู", "ธนูของพระอินทร์ (สายรุ้ง)", "อินทรธนูเจ็ดสีโค้งพาดผ่านแดนสวรรค์", REF_LIT],
               ["รุ้งกินน้ำ", "รุ้ง-กิน-น้ำ", "ปรากฏการณ์แสงเจ็ดสีหลังฝน", "รุ้งกินน้ำปรากฏเหนือม่านน้ำตก", REF_RID],
               ["ศรอัมพร", "สอน-อำ-พอน", "สายรุ้งบนท้องฟ้า", "ศรอัมพรโค้งรับแสงแดดหลังฝนซา", REF_LIT],
               ["สัปตวรรณ", "สับ-ตะ-วัน", "รุ้งเจ็ดสี", "สายรุ้งสัปตวรรณงดงามจับตา", REF_LIT],
@@ -2190,19 +2375,23 @@
               ["พสุมดี", "พะ-สุ-มะ-ดี", "แผ่นดินผู้ทรงทรัพย์", "พสุมดีหล่อเลี้ยงทุกชีวิตบนโลก", REF_LIT],
               ["ไผท", "ผะ-ไท", "แผ่นดิน บ้านเมือง ประเทศ", "รักษาผืนไผทให้ร่มเย็นเป็นสุขสืบไป", REF_LIT],
               ["ธรา", "ทะ-รา", "แผ่นดิน พื้นโลก", "สายน้ำหล่อเลี้ยงผืนธราให้อุดมสมบูรณ์", REF_LIT],
-              ["เมทนีดล", "เม-ทะ-นี-ดน", "พื้นแผ่นดิน ภาคพื้นปฐพี", "ปวงพฤกษาหยั่งรากลึกลงสู่เมทนีดล", REF_LIT]
+              ["เมทนีดล", "เม-ทะ-นี-ดน", "พื้นแผ่นดิน ภาคพื้นปฐพี", "ปวงพฤกษาหยั่งรากลึกลงสู่เมทนีดล", REF_LIT],
+              ["ปฐวี", "ปะ-ถะ-วี", "แผ่นดิน โลก", "แผ่นปฐวีมั่นคงรองรับสรรพชีวิต", REF_LIT],
+              ["วสุธา", "วะ-สุ-ทา", "แผ่นดิน", "สายพิรุณหลั่งรดทั่วผืนวสุธา", REF_LIT]
             ]},
             { id: "wind", name: "ลม", words: [
               ["วายุ", "วา-ยุ", "ลม", "พระพายพัดวายุเย็นสบาย", REF_LIT],
               ["พระพาย", "พระ-พาย", "เทพแห่งลม", "พระพายรำเพยพัดให้ใบไม้ไหว", REF_LIT],
               ["มารุต", "มา-รุด", "ลม", "มารุตพัดพาเรือใบแล่นฉิว", REF_LIT],
-              ["อนิล", "อะ-นิล", "ลม", "อนิลโบกพัดให้สไบพลิ้ว", REF_LIT],
+              ["อนิล", "อะ-นิน", "ลม", "อนิลโบกพัดให้สไบพลิ้ว", REF_LIT],
               ["วาตะ", "วา-ตะ", "ลม", "ลมวาตะพัดเมฆให้เคลื่อนคล้อย", REF_LIT],
               ["ลม", "ลม", "กระแสอากาศที่เคลื่อนที่", "สายลมพัดเย็นชื่นใจริมฝั่งทะเล", REF_RID],
               ["วาโย", "วา-โย", "ธาตุลม", "พลังวาโยพัดพาใบไม้ปลิวไสว", REF_LIT],
               ["ลมโชย", "ลม-โชย", "ลมพัดเบาๆ อย่างต่อเนื่อง", "นั่งรับลมโชยริมสระปทุม", REF_RID],
-              ["วายุภัค", "วา-ยุ-พัก", "สายลมหรือเทพแห่งลม", "สายลมวายุภัคพัดผ่านยอดเขา", REF_LIT],
-              ["สมิรณ", "สะ-มิ-รอน", "ลม (สันสกฤต)", "ลมสมิรณพัดพาใบไม้ร่วงปลิวไสว", REF_LIT]
+              ["ปวน", "ปะ-วน", "ลม", "สายลมพัดปวนโชยอ่อนยามเย็น", REF_LIT],
+              ["สมิรณ", "สะ-มิ-รอน", "ลม (สันสกฤต)", "ลมสมิรณพัดพาใบไม้ร่วงปลิวไสว", REF_LIT],
+              ["สายลม", "สาย-ลม", "กระแสลมที่พัดเป็นสาย", "สายลมยามเช้าพัดผ่านทิวไม้เย็นสบาย", REF_RID],
+              ["พายุ", "พา-ยุ", "ลมแรงที่พัดโหมกระหน่ำ", "พายุพัดเมฆฝนเคลื่อนผ่านยอดคีรี", REF_RID]
             ]},
             { id: "rain", name: "ฝน", words: [
               ["พิรุณ", "พิ-รุน", "ฝน", "สายพิรุณโปรยปรายชุ่มฉ่ำ", REF_LIT],
@@ -2215,7 +2404,8 @@
               ["ละอองฝน", "ละ-ออง-ฝน", "ฝนฝอยละเอียด", "ละอองฝนโปรยปรายพาสายรุ้งปรากฏ", REF_RID],
               ["ฝนพรำ", "ฝน-พรำ", "ฝนที่ตกปรอยๆ อย่างต่อเนื่อง", "อากาศเย็นสบายในวันฝนพรำ", REF_RID],
               ["เมฆฝน", "เมก-ฝน", "ก้อนเมฆสีเข้มที่กลั่นเป็นน้ำฝน", "เมฆฝนโปรยปรายให้ความชุ่มฉ่ำแก่ป่า", REF_RID],
-              ["พายุฝน", "พา-ยุ-ฝน", "ฝนที่ตกหนักพร้อมลมแรง", "หลังพายุฝนสงบมักมีสายรุ้งปรากฏ", REF_RID]
+              ["พายุฝน", "พา-ยุ-ฝน", "ฝนที่ตกหนักพร้อมลมแรง", "หลังพายุฝนสงบมักมีสายรุ้งปรากฏ", REF_RID],
+              ["วรรษ", "วัด", "ฝน หรือปี", "สายวรรษโปรยปรายให้ผืนพสุธาชุ่มฉ่ำ", REF_LIT]
             ]},
             { id: "fire", name: "ไฟ", words: [
               ["อัคคี", "อัก-คี", "ไฟ", "เปลวอัคคีส่องสว่างในคบเพลิง", REF_LIT],
@@ -2227,7 +2417,7 @@
               ["ชาตเวท", "ชา-ตะ-เวด", "ไฟ (สันสกฤต)", "เปลวชาตเวทในคบเพลิงลุกสว่างไสว", REF_LIT],
               ["เปลวเพลิง", "เปลว-เพลิง", "ยอดของไฟที่ลุกโชติช่วง", "เปลวเพลิงจากคบไฟสว่างไสว", REF_RID],
               ["อัคนี", "อัก-คะ-นี", "เทพแห่งไฟหรือไฟ", "บูชาพระอัคนีตามประเพณีพราหมณ์", REF_LIT],
-              ["ฮุตาสน์", "หุ-ตา-สะ", "ไฟ (สันสกฤต: ผู้บริโภคเครื่องบูชา)", "ควันธูปลอยเหนือเปลวฮุตาสน์", REF_LIT],
+              ["ปาวก", "ปา-วก", "ไฟ", "เปลวปาวกโชติช่วงส่องสว่างในคบเพลิง", REF_LIT],
               ["กูณฑ์", "กูน", "ไฟหรือหลุมบูชาไฟในพิธีพราหมณ์", "เปลวไฟศักดิ์สิทธิ์ลุกสว่างในกูณฑ์บูชา", REF_LIT],
               ["ไฟ", "ไฟ", "พลังงานแสงและความร้อนที่เกิดจากการลุกไหม้", "คบไฟส่องสว่างหน้าประตูพระนคร", REF_RID],
               ["เพลิงกัลป์", "เพลิง-กัน", "ไฟอันร้อนแรงยิ่งในตำนาน", "เปลวไฟลุกโชติช่วงดุจเพลิงกัลป์", REF_LIT],
@@ -2358,7 +2548,9 @@
               ["บุษกร", "บุด-สะ-กอน", "ดอกบัวหรือเกสรบัว", "แมลงภู่ตอมบุษกรหอมกรุ่น", REF_LIT],
               ["สาโรช", "สา-โรด", "ดอกบัว (สิ่งที่เกิดในสระ)", "สาโรชเบ่งบานรับน้ำค้างกลางบึง", REF_LIT],
               ["บัวหลวง", "บัว-หลวง", "ดอกบัวขนาดใหญ่สีชมพูหรือขาว", "บัวหลวงชูดอกพ้นผิวน้ำรับแสงอรุณ", REF_RID],
-              ["ปุณฑริก", "ปุน-ดะ-ริก", "บัวขาว", "สระอโนดาตงามด้วยดอกปุณฑริกขาวสะอาด", REF_LIT]
+              ["ปุณฑริก", "ปุน-ดะ-ริก", "บัวขาว", "สระอโนดาตงามด้วยดอกปุณฑริกขาวสะอาด", REF_LIT],
+              ["นิลุบล", "นิ-ลุ-บน", "ดอกบัวสีน้ำเงินหรือบัวขาบ", "ดอกนิลุบลบานสะพรั่งกลางสระน้ำใส", REF_LIT],
+              ["จงกล", "จง-กน", "ดอกบัวสาย", "กลีบจงกลเบ่งบานรับแสงสุริยันยามเช้า", REF_LIT]
             ]},
             { id: "tree", name: "ต้นไม้", words: [
               ["พฤกษา", "พรึก-สา", "ต้นไม้", "พฤกษาเขียวขจีให้ร่มเงาเย็นสบาย", REF_LIT],
@@ -2371,7 +2563,9 @@
               ["พฤกษชาติ", "พรึก-สะ-ชาด", "พันธุ์ไม้ต่างๆ", "พฤกษชาติเขียวขจีเต็มหุบเขา", REF_LIT],
               ["รุกขา", "รุก-ขา", "ต้นไม้ (คำกลอน)", "หมู่รุกขาออกดอกผลเต็มป่า", REF_LIT],
               ["พฤกษลดา", "พรึก-สะ-ละ-ดา", "ต้นไม้และเถาวัลย์", "พฤกษลดาเลื้อยพันอย่างงดงาม", REF_LIT],
-              ["ทุม", "ทุม", "ต้นไม้", "ใต้ร่มทุมเย็นสบายเหมาะแก่การพักผ่อน", REF_LIT]
+              ["ทุม", "ทุม", "ต้นไม้", "ใต้ร่มทุมเย็นสบายเหมาะแก่การพักผ่อน", REF_LIT],
+              ["รุกข์", "รุก", "ต้นไม้", "ใต้ร่มรุกข์อันร่มรื่นกลางป่าหิมพานต์", REF_LIT],
+              ["ทุมา", "ทุ-มา", "ต้นไม้ ไม้พุ่ม หรือดอกไม้", "หมู่ทุมาผลิดอกสะพรั่งทั่วไพรสณฑ์", REF_LIT]
             ]},
             { id: "grass", name: "หญ้าและพืชพันธุ์", words: [
               ["ติณชาติ", "ติน-นะ-ชาด", "หญ้าและพืชตระกูลหญ้า", "กวางเล็มติณชาติเขียวสด", REF_LIT],
@@ -2406,7 +2600,7 @@
               ["อัสสัตถะ", "อัด-สัด-ถะ", "ต้นโพธิ์ (บาลี)", "ต้นอัสสัตถะแผ่กิ่งก้านร่มเย็น", REF_LIT],
               ["โพธิพฤกษ์", "โพ-ทิ-พรึก", "ต้นโพธิ์อันเป็นไม้มงคล", "โพธิพฤกษ์ยืนต้นสง่างามในพระอาราม", REF_LIT],
               ["นิโครธ", "นิ-โครด", "ต้นไทรใหญ่ (บาลี)", "ใต้นิโครธมีสายลมเย็นพัดผ่านตลอดวัน", REF_LIT],
-              ["ต้นไทร", "ต้น-ไทร", "ไม้ยืนต้นรากอากาศห้อยย้อยให้ร่มเงากว้าง", "นกนานาพันธุ์ทำรังบนต้นไทรใหญ่", REF_RID],
+              ["ต้นไทร", "ต้น-ไซ", "ไม้ยืนต้นรากอากาศห้อยย้อยให้ร่มเงากว้าง", "นกนานาพันธุ์ทำรังบนต้นไทรใหญ่", REF_RID],
               ["อโศก", "อะ-โสก", "ต้นไม้ดอกช่อสีส้มแดงถือเป็นไม้มงคล", "ต้นอโศกน้ำออกดอกบานริมสระปทุม", REF_RID],
               ["ราชพฤกษ์", "ราด-ชะ-พรึก", "ต้นคูน ดอกสีเหลืองอร่ามเป็นต้นไม้ประจำชาติ", "ต้นราชพฤกษ์ออกดอกเหลืองสะพรั่งฤดูร้อน", REF_RID],
               ["ต้นพิกุล", "ต้น-พิ-กุน", "ไม้มงคลดอกเล็กสีขาวกลิ่นหอมกรุ่น", "เก็บดอกพิกุลใต้ต้นมาร้อยมาลัย", REF_RID],
@@ -2457,7 +2651,8 @@
             { id: "cave_cliff", name: "ถ้ำและหน้าผา", words: [
               ["ถ้ำ", "ถ้ำ", "โพรงลึกเข้าไปในภูเขาหรือใต้ดิน", "ฤๅษีบำเพ็ญเพียรในถ้ำอันเงียบสงบ", REF_RID],
               ["คูหา", "คู-หา", "ถ้ำหรือโพรงในภูเขา", "แสงสว่างส่องลอดเข้าสู่คูหาหิน", REF_LIT],
-              ["คัหระ", "คัห-ระ", "ถ้ำ ซอกเขา ลึก (สันสกฤต)", "สายน้ำไหลเซาะผ่านคัหระศิลา", REF_LIT],
+              ["เงื้อมผา", "เงื้อม-ผา", "ส่วนของหน้าผาที่ยื่นชะโงกออกมา", "นักเดินทางหลบแดดใต้เงื้อมผาสูง", REF_RID],
+              ["อุโมงค์", "อุ-โมง", "ช่องทางที่เจาะเข้าไปในภูเขาหรือใต้ดิน", "ธารน้ำใสไหลลอดอุโมงค์ศิลา", REF_RID],
               ["ผา", "ผา", "หน้าผาหินสูงชัน", "ยืนชมทิวทัศน์ป่าหิมพานต์บนยอดผา", REF_RID],
               ["หน้าผา", "หน้า-ผา", "ผนังหินหรือภูเขาที่สูงชัน", "สายน้ำตกไหลดิ่งลงมาจากหน้าผาสูง", REF_RID],
               ["ชะง่อนผา", "ชะ-ง่อน-ผา", "แง่หินที่ยื่นออกมาจากหน้าผา", "นกอินทรีทำรังบนชะง่อนผาสูง", REF_RID],
@@ -2607,7 +2802,7 @@
               ["ศิวิกา", "สิ-วิ-กา", "วอหรือคานหามเจ้านาย", "เชิญเสด็จขึ้นประทับบนศิวิกาทอง", REF_LIT],
               ["พิชัยราชรถ", "พิ-ไช-ราด-ชะ-รด", "ราชรถแห่งชัยชนะ", "พิชัยราชรถแกะสลักลวดลายไทย", REF_ROYAL],
               ["ยานมาศ", "ยาน-มาด", "คานหามทองคำ", "เคลื่อนขบวนยานมาศอย่างสมพระเกียรติ", REF_LIT],
-              ["รถทรง", "รด-ทรง", "รถที่ประทับของพระราชา", "รถทรงเทียมม้าสีขาวสง่างาม", REF_LIT],
+              ["รถทรง", "รด-ซง", "รถที่ประทับของพระราชา", "รถทรงเทียมม้าสีขาวสง่างาม", REF_LIT],
               ["เสลี่ยง", "สะ-เหลี่ยง", "คานหามมีหลังคาหรือที่นั่ง", "เจ้านายประทับบนเสลี่ยงทอง", REF_RID],
               ["เกวียน", "เกวียน", "รถล้อไม้เทียมวัวหรือควาย", "พ่อค้าบรรทุกข้าวสารใส่เกวียน", REF_RID],
               ["ราชยาน", "ราด-ชะ-ยาน", "พาหนะทรงของพระมหากษัตริย์", "ขบวนราชยานเคลื่อนผ่านอย่างสง่างาม", REF_ROYAL],
@@ -2690,7 +2885,7 @@
               ["สวรรคาลัย", "สะ-หวัน-คา-ไล", "แดนสวรรค์อันเป็นที่สถิต", "สถิต ณ สวรรคาลัยอันรุ่งเรือง", REF_MYTH],
               ["ชั้นฟ้า", "ชั้น-ฟ้า", "ภพภูมิเบื้องบนของเทวดา", "ทวยเทพสถิตอยู่บนชั้นฟ้า", REF_MYTH],
               ["แดนทิพย์", "แดน-ทิบ", "ดินแดนอันบริสุทธิ์งดงาม", "แดนทิพย์สว่างไสวด้วยรัศมีแก้ว", REF_MYTH],
-              ["สรวงสวรรค์", "สรวง-สะ-หวัน", "เมืองสวรรค์อันเกษมศานติ์", "เสียงดนตรีกังวานทั่วสรวงสวรรค์", REF_MYTH],
+              ["สรวงสวรรค์", "สวง-สะ-หวัน", "เมืองสวรรค์อันเกษมศานติ์", "เสียงดนตรีกังวานทั่วสรวงสวรรค์", REF_MYTH],
               ["สุคติภูมิ", "สุ-คะ-ติ-พูม", "ภพภูมิอันเป็นสุขคือสวรรค์", "ผู้ทำความดีย่อมไปสู่สุคติภูมิ", REF_MYTH],
               ["เทวสถาน", "เท-วะ-สะ-ถาน", "ที่สถิตของเทวดา", "วิมานแก้วเป็นเทวสถานอันรุ่งเรือง", REF_MYTH],
               ["ดาวดึงส์", "ดาว-วะ-ดึง", "สวรรค์ชั้นที่ 2 ที่ประทับของพระอินทร์", "ช้างเอราวัณสถิต ณ สวรรค์ชั้นดาวดึงส์", REF_MYTH],
@@ -2709,7 +2904,9 @@
               ["ชาวฟ้า", "ชาว-ฟ้า", "เทวดาผู้อยู่บนสวรรค์", "หมู่ชาวฟ้าเหาะมาชมความงาม", REF_MYTH],
               ["เทวบุตร", "เท-วะ-บุด", "เทวดาเพศชาย", "เทวบุตรเสด็จลงมาอวยพร", REF_MYTH],
               ["เทวดา", "เท-วะ-ดา", "ชาวสวรรค์ผู้มีฤทธิ์", "เหล่าเทวดาชุมนุมฟังธรรมบนดาวดึงส์", REF_MYTH],
-              ["อมรเทพ", "อะ-มอน-ระ-เทบ", "เทพเจ้าผู้ไม่รู้จักตาย", "อมรเทพเปล่งรัศมีสว่างไสวทั่ววิมาน", REF_MYTH]
+              ["อมรเทพ", "อะ-มอน-ระ-เทบ", "เทพเจ้าผู้ไม่รู้จักตาย", "อมรเทพเปล่งรัศมีสว่างไสวทั่ววิมาน", REF_MYTH],
+              ["นิรชร", "นิ-ระ-ชอน", "เทวดา (ผู้ไม่มีความแก่)", "เหล่าเทพนิรชรแซ่ซ้องสาธุการทั่วแดนสวรรค์", REF_MYTH],
+              ["ไตรทศ", "ไตร-ทด", "เทวดา (เหล่าเทพทั้งสามสิบสามองค์)", "หมู่ไตรทศสถิต ณ สวรรค์ชั้นดาวดึงส์", REF_MYTH]
             ]},
             { id: "goddess", name: "นางฟ้า", words: [
               ["อัปสร", "อับ-สอน", "นางฟ้าผู้เกิดจากน้ำ", "นางฟ้าอัปสรร่ายรำบนกลีบเมฆ", REF_MYTH],
@@ -2767,7 +2964,7 @@
               ["อิศรา", "อิด-สะ-รา", "พระอิศวรผู้เป็นใหญ่", "พระอิศราทรงประทับบนเขาไกรลาส", REF_MYTH],
               ["พระอิศวร", "พระ-อิ-สวน", "มหาเทพผู้เป็นใหญ่ในไกรลาส", "พระอิศวรประทานพรแด่ผู้บำเพ็ญตบะ", REF_MYTH],
               ["มหేశวร", "มะ-เห-สวน", "ผู้เป็นใหญ่สูงสุด (พระศิวะ)", "พระมหేశวรทรงสังวาลย์งูและตรีศูล", REF_MYTH],
-              ["รุทร", "รุด-ทระ", "พระศิวะปางดุร้าย", "พระรุทรปราบปรามความชั่วร้าย", REF_MYTH],
+              ["รุทร", "รุด-ทะ-ระ", "พระศิวะปางดุร้าย", "พระรุทรปราบปรามความชั่วร้าย", REF_MYTH],
               ["นิลกัณฐ์", "นิน-ละ-กัน", "ผู้มีคอสีน้ำเงิน (พระศิวะ)", "องค์นิลกัณฐ์ทรงกลืนพิษเพื่อช่วยโลก", REF_MYTH],
               ["ศังกร", "สัง-กอน", "ผู้ทำความสุขให้เกิด (พระศิวะ)", "พระศังกรประทับบนยอดเขาไกรลาส", REF_MYTH]
             ]},
@@ -2820,7 +3017,7 @@
               ["พระฤๅษี", "พระ-รือ-สี", "นักพรตผู้ทรงฌานในป่า", "พระฤๅษีชุบเลี้ยงกุมารในอาศรม", REF_MYTH],
               ["มุนีนาถ", "มุ-นี-นาด", "จอมแห่งมุนีและนักพรต", "กราบไหว้พระมุนีนาถผู้ทรงศีล", REF_MYTH],
               ["บรรพชิต", "บัน-พะ-ชิด", "นักบวชผู้สละเรือน", "บรรพชิตบำเพ็ญภาวนาในป่าลึก", REF_MYTH],
-              ["ภิกษุ", "พิด-สุ / พิก-สุ", "พระภิกษุผู้ทรงศีลในพุทธศาสนา", "ภิกษุแสดงธรรมเทศนาให้ชาวเมืองฟัง", REF_MYTH],
+              ["ภิกษุ", "พิก-สุ", "พระภิกษุผู้ทรงศีลในพุทธศาสนา", "ภิกษุแสดงธรรมเทศนาให้ชาวเมืองฟัง", REF_MYTH],
               ["พระสงฆ์", "พระ-สง", "หมู่สาวกของพระพุทธเจ้าผู้ทรงศีล", "ชาวบ้านร่วมทำบุญตักบาตรแด่พระสงฆ์", REF_MYTH]
             ]},
             { id: "kinnari", name: "กินรีและกินนร", words: [
@@ -2852,7 +3049,7 @@
               ["ยมภูมิ", "ยม-มะ-พูม", "ภูมิของพญายมราช", "ผู้ทำความดีย่อมไม่หวั่นเกรงภัยในยมภูมิ", REF_MYTH]
             ]},
             { id: "ghost_demon", name: "ภูต ผี ปีศาจ และอสุรกาย", words: [
-              ["ภูต", "พูต", "อมนุษย์ สิ่งลี้ลับ หรือผี", "ภูตไพรล่องลอยท่ามกลางหมอกควัน", REF_MYTH],
+              ["ภูต", "พูด", "อมนุษย์ สิ่งลี้ลับ หรือผี", "ภูตไพรล่องลอยท่ามกลางหมอกควัน", REF_MYTH],
               ["ปีศาจ", "ปี-สาด", "ผีร้ายหรืออมนุษย์", "เหล่าปีศาจในวรรณคดีเกรงกลัวพุทธคุณ", REF_MYTH],
               ["เปรต", "เปรด", "สัตว์ในอบายภูมิที่มีรูปร่างสูงผอม อดอยาก", "ชาวพุทธมักอุทิศส่วนกุศลแผ่เมตตาแก่หมู่เปรต", REF_MYTH],
               ["อสุรกาย", "อะ-สุ-ระ-กาย", "อมนุษย์จำพวกหนึ่งในอบายภูมิ", "อสุรกายอาศัยอยู่ในถ้ำลึกอันมืดสลัว", REF_MYTH],
@@ -3143,11 +3340,11 @@
               ["รันทด", "รัน-ทด", "ท้อแท้เศร้าใจ", "แม้ยามรันทดก็ยังไม่สิ้นหวัง", REF_LIT],
               ["ระทม", "ระ-ทม", "ทุกข์ใจตรอมใจ", "ความระทมค่อยๆ จางหายเมื่อเวลาผ่านไป", REF_LIT],
               ["โศก", "โสก", "ความทุกข์เสียใจ", "คลายความโศกด้วยกำลังใจจากสหาย", REF_LIT],
-              ["เศร้าสร้อย", "เศร้า-สร้อย", "หดหู่ใจซึมเศร้า", "ดนตรีบรรเลงท่วงทำนองเศร้าสร้อย", REF_RID],
+              ["เศร้าสร้อย", "เส้า-ส้อย", "หดหู่ใจซึมเศร้า", "ดนตรีบรรเลงท่วงทำนองเศร้าสร้อย", REF_RID],
               ["โศกศัลย์", "โสก-สัน", "ความเศร้าโศกเสียใจอย่างยิ่ง", "กลอนนิราศพรรณนาความโศกศัลย์", REF_LIT],
               ["ตรอมใจ", "ตรอม-ใจ", "ทุกข์ใจจนซูบผอม", "ปลอบประโลมเพื่อนมิให้ตรอมใจ", REF_RID],
               ["อาลัย", "อา-ไล", "คิดถึงและเสียดายไม่อยากจากไป", "กล่าวคำอำลาด้วยความอาลัย", REF_LIT],
-              ["ความเศร้า", "ความ-เศร้า", "ความหม่นหมองเสียใจ", "ก้าวผ่านความเศร้าด้วยกำลังใจจากเพื่อน", REF_RID],
+              ["ความเศร้า", "ความ-เส้า", "ความหม่นหมองเสียใจ", "ก้าวผ่านความเศร้าด้วยกำลังใจจากเพื่อน", REF_RID],
               ["โทมนัส", "โท-มะ-นัด", "ความเสียใจ ไม่สบายใจ", "เมื่อตั้งสติได้ความโทมนัสก็เบาบางลง", REF_LIT]
             ]}
           ]
@@ -3433,7 +3630,7 @@
               ["มโหรี", "มะ-โห-รี", "วงดนตรีไทยบรรเลงขับกล่อม", "วงมโหรีบรรเลงเพลงไทยเดิมยามเย็น", REF_RID],
               ["ปี่พาทย์", "ปี่-พาด", "วงดนตรีไทยประเภทเครื่องตีและเป่า", "เสียงวงปี่พาทย์ดังก้องในงานมงคล", REF_RID],
               ["ระนาด", "ระ-นาด", "เครื่องดนตรีไทยทำด้วยไม้ตีเป็นทำนอง", "เสียงระนาดเอกดังกังวานแจ่มใส", REF_RID],
-              ["ฆ้องวง", "ฆ้อง-วง", "เครื่องดนตรีไทยประกอบด้วยลูกฆ้องเรียงเป็นวง", "บรรเลงฆ้องวงประสานเสียงกับปี่พาทย์", REF_RID],
+              ["ฆ้องวง", "ค้อง-วง", "เครื่องดนตรีไทยประกอบด้วยลูกฆ้องเรียงเป็นวง", "บรรเลงฆ้องวงประสานเสียงกับปี่พาทย์", REF_RID],
               ["ดนตรี", "ดน-ตรี", "เสียงที่เรียบเรียงเป็นทำนองจังหวะไพเราะ", "เสียงดนตรีไทยบรรเลงกล่อมอุทยาน", REF_RID],
               ["คีตศิลป์", "คี-ตะ-สิน", "ศิลปะแห่งการขับร้องและดนตรี", "สืบสานคีตศิลป์ไทยให้อยู่คู่แผ่นดิน", REF_LIT]
             ]},
@@ -3555,7 +3752,7 @@
               ["ลิลิต", "ลิ-ลิด", "วรรณคดีที่แต่งด้วยโคลงสลับร่าย", "ลิลิตพระลอเป็นยอดวรรณคดีไทย", REF_RID],
               ["วรรณกรรม", "วัน-นะ-กำ", "งานประพันธ์ทั้งร้อยแก้วและร้อยกรอง", "วรรณกรรมไทยอุดมด้วยคำไวพจน์ไพเราะ", REF_RID],
               ["ร้อยกรอง", "ร้อย-กรอง", "คำประพันธ์ที่มีฉันทลักษณ์คล้องจอง", "แต่งร้อยกรองพรรณนาธรรมชาติอย่างงดงาม", REF_RID],
-              ["เสภา", "เส-ภา", "คำประพันธ์ขับร้องเล่าเรื่องในวรรณคดี", "ขุนช้างขุนแผนเป็นบทเสภาอันเลื่องชื่อ", REF_RID]
+              ["เสภา", "เส-พา", "คำประพันธ์ขับร้องเล่าเรื่องในวรรณคดี", "ขุนช้างขุนแผนเป็นบทเสภาอันเลื่องชื่อ", REF_RID]
             ]},
             { id: "season", name: "ฤดูกาล", words: [
               ["ฤดู", "รึ-ดู", "ช่วงเวลาของปีที่แบ่งตามภูมิอากาศ", "อากาศเปลี่ยนแปลงไปตามฤดูทั้งสาม", REF_RID],
@@ -6392,8 +6589,8 @@
     { id: 'ent_dog_2', discId: 'ent_dog', type: 'animal', kind: 'dog', rideable: false, name: 'สุนัขริมธาร (สารเมย)', catId: 'dog', realm: 'lotus', x: 1180, y: 1980, homeX: 1180, homeY: 1980, range: 160, speed: 68, soundText: 'บ๊อกๆ!', speech: ['สุนัขวิ่งเล่นตามท่านคุรุริมสระปทุม'] },
 
     { id: 'ent_bee', discId: 'ent_bee', type: 'animal', kind: 'bee', rideable: false, isFlyer: true, name: 'ผึ้งและแมลงภู่ (ภุมรา / มธุป)', catId: 'bee', realm: 'forest', x: 2120, y: 1940, homeX: 2120, homeY: 1940, range: 210, speed: 72, soundText: 'หึ่งๆ~', speech: ['ภุมรินตอมเกสรดอกไม้หอมหวาน', 'มธุปแปลว่าผู้ดื่มน้ำหวานคือผึ้ง'] },
-    { id: 'ent_bee_2', discId: 'ent_bee', type: 'animal', kind: 'bee', rideable: false, isFlyer: true, name: 'แมลงภู่ (ภุมริน / อาลี)', catId: 'bee', realm: 'lotus', x: 960, y: 2120, homeX: 960, homeY: 2120, range: 190, speed: 68, soundText: 'หึ่งๆ~', speech: ['ภุมราบินวนชมเกสรปทุมในสระบัว'] },
-    { id: 'ent_bee_3', discId: 'ent_bee', type: 'animal', kind: 'bee', rideable: false, isFlyer: true, name: 'ผึ้งหลวง (ภุมรา)', catId: 'bee', realm: 'forest', x: 2660, y: 2420, homeX: 2660, homeY: 2420, range: 200, speed: 70, soundText: 'หึ่ง~', speech: ['อาลีเก็บเกสรดอกสุพรรณิการ์'] },
+    { id: 'ent_bee_2', discId: 'ent_bee', type: 'animal', kind: 'bee', rideable: false, isFlyer: true, name: 'แมลงภู่ (ภุมริน / อลิ)', catId: 'bee', realm: 'lotus', x: 960, y: 2120, homeX: 960, homeY: 2120, range: 190, speed: 68, soundText: 'หึ่งๆ~', speech: ['ภุมราบินวนชมเกสรปทุมในสระบัว'] },
+    { id: 'ent_bee_3', discId: 'ent_bee', type: 'animal', kind: 'bee', rideable: false, isFlyer: true, name: 'ผึ้งหลวง (ภุมรา)', catId: 'bee', realm: 'forest', x: 2660, y: 2420, homeX: 2660, homeY: 2420, range: 200, speed: 70, soundText: 'หึ่ง~', speech: ['อลิเก็บเกสรดอกสุพรรณิการ์'] },
 
     { id: 'ent_snake', discId: 'ent_snake', type: 'animal', kind: 'snake', rideable: false, name: 'งูป่า (อุรค / อหิ)', catId: 'snake', realm: 'forest', x: 2560, y: 2580, homeX: 2560, homeY: 2580, range: 150, speed: 42, soundText: 'ฟ่อ~', speech: ['อุรคหมายถึงสัตว์ที่เลื้อยคลานด้วยอก', 'อสรพิษและอหิก็เป็นคำเรียกงูเช่นกัน'] },
 
@@ -6539,8 +6736,8 @@
       'เสียงปี่พระอภัยไพเราะจับใจ แม้แต่นางยักษ์ยังต้องเคลิบเคลิ้มหลงใหล!'
     ]},
     { id: 'ent_ghost', discId: 'ent_ghost', type: 'animal', kind: 'ghost', isFlyer: true, soundKind: 'ghost', name: 'ภูตผีปีศาจ (ภูต / ปีศาจ / โขมด)', catId: 'ghost_demon', realm: 'hell', x: 1380, y: 3740, homeX: 1380, homeY: 3740, range: 210, speed: 58, soundText: 'วู่วว~ ล่องลอย!', speech: ['ภูตและปีศาจล่องลอยใต้แสงคบเพลิงยมโลก', 'คำไวพจน์หมวดนี้มีทั้ง ภูต ปิศาจ พราย เวตาล และโขมด'] },
-    { id: 'ent_preta', discId: 'ent_preta', type: 'animal', kind: 'preta', soundKind: 'ghost', name: 'เปรต (เปรต / อมนุษย์)', catId: 'ghost_demon', realm: 'hell', x: 920, y: 3820, homeX: 920, homeY: 3820, range: 170, speed: 44, soundText: 'วี้ด~ แผ่เมตตาให้ข้าด้วย!', speech: ['เปรตเป็นสัตว์ในอบายภูมิ รูปร่างสูงผอมดั่งต้นตาล', 'การอุทิศส่วนกุศลและทำความดีช่วยเตือนสติผู้คน'] },
-    { id: 'ent_asurakai', discId: 'ent_asurakai', type: 'animal', kind: 'asurakai', soundKind: 'ghost', name: 'อสุรกาย (เวตาล / พราย)', catId: 'ghost_demon', realm: 'hell', x: 740, y: 3560, homeX: 740, homeY: 3560, range: 190, speed: 52, soundText: 'ฮื่ออ~ ลี้ลับ!', speech: ['อสุรกายและเวตาลซ่อนตัวในหมอกยามค่ำ', 'อมนุษย์หมายถึงผู้ที่ไม่ใช่มนุษย์ในคัมภีร์โบราณ'] },
+    { id: 'ent_preta', discId: 'ent_preta', type: 'animal', kind: 'preta', soundKind: 'preta', name: 'เปรต (เปรต / อมนุษย์)', catId: 'ghost_demon', realm: 'hell', x: 920, y: 3820, homeX: 920, homeY: 3820, range: 170, speed: 44, soundText: 'วี้ด~ แผ่เมตตาให้ข้าด้วย!', speech: ['เปรตเป็นสัตว์ในอบายภูมิ รูปร่างสูงผอมดั่งต้นตาล', 'การอุทิศส่วนกุศลและทำความดีช่วยเตือนสติผู้คน'] },
+    { id: 'ent_asurakai', discId: 'ent_asurakai', type: 'animal', kind: 'asurakai', soundKind: 'asurakai', name: 'อสุรกาย (เวตาล / พราย)', catId: 'ghost_demon', realm: 'hell', x: 740, y: 3560, homeX: 740, homeY: 3560, range: 190, speed: 52, soundText: 'ฮื่ออ~ ลี้ลับ!', speech: ['อสุรกายและเวตาลซ่อนตัวในหมอกยามค่ำ', 'อมนุษย์หมายถึงผู้ที่ไม่ใช่มนุษย์ในคัมภีร์โบราณ'] },
     { id: 'ent_hellhound', discId: 'ent_hellhound', type: 'animal', kind: 'hellhound', soundKind: 'hellhound', name: 'สุนัขยมบาล (ยมทูต / นิรยบาล)', catId: 'yama', realm: 'hell', x: 2490, y: 3340, homeX: 2490, homeY: 3340, range: 210, speed: 78, soundText: 'โฮ่ง! บรู๊วว!', speech: ['สุนัขยมบาลเฝ้าทางเข้ายมโลกอย่างซื่อสัตย์', 'บัญชีบุญและบาปถูกตรวจตราโดยนายสุวรรณ-สุวาณ'] },
     { id: 'ent_hell_steed', discId: 'ent_hell_steed', type: 'animal', kind: 'hell_steed', rideable: true, auraType: 'ember', soundKind: 'hell_steed', mountSpeed: 455, name: 'ม้าเพลิงทมิฬ (อาชาอัคคี)', catId: 'horse', realm: 'hell', x: 2360, y: 3640, homeX: 2360, homeY: 3640, range: 240, speed: 94, soundText: 'ฮี้~ พรึ่บ! ไฟลุกโชน!', speech: ['ม้าเพลิงทมิฬวิ่งควบเหนือศิลาบะซอลต์ด้วยความเร็วสูง!', 'ขึ้นขี่หลังอาชาอัคคีพร้อมประกายไฟอำพันได้เลย!'] },
     { id: 'ent_night_bird', discId: 'ent_night_bird', type: 'animal', kind: 'night_bird', rideable: true, isFlyer: true, auraType: 'shadow', soundKind: 'night_bird', mountSpeed: 470, name: 'นกอสูรราตรี (วิหคทมิฬ)', catId: 'bird', realm: 'hell', x: 2780, y: 3480, homeX: 2780, homeY: 3480, range: 270, speed: 96, soundText: 'ควั่ก!! แฟร่บ!', speech: ['นกอสูรราตรีโผบินเหนือหุบเหวอเวจี!', 'ขึ้นขี่วิหคทมิฬทะยานข้าม 6 ดินแดนในพริบตา!'] },
@@ -6619,12 +6816,12 @@
       'คำไวพจน์หมวดศิลปกรรมมีทั้ง วาดภาพ จิตรกรรม ลายกนก ประติมากรรม สถาปัตยกรรม และหัตถกรรม'
     ]},
 
-    { id: 'ent_rooster', discId: 'ent_rooster', type: 'animal', kind: 'rooster', rideable: false, soundKind: 'bird', name: 'ไก่ป่าขันยามเช้า (ไก่ / กุกกุฏ / ไก่ฟ้า)', catId: 'rooster', realm: 'forest', x: 1740, y: 1660, homeX: 1740, homeY: 1660, range: 140, speed: 58, soundText: 'เอ้กอี้เอ้กเอ้ก!', speech: ['กุกกุฏขันปลุกเหล่านักสำรวจยามรุ่งอรุณ', 'ไก่ฟ้าและไก่ป่าเป็นสัตว์ปีกสวยงามในไพรสณฑ์'] },
-    { id: 'ent_crow', discId: 'ent_crow', type: 'animal', kind: 'crow', rideable: false, isFlyer: true, soundKind: 'bird', name: 'อีกาดำ (กา / กากะ / วายสะ)', catId: 'crow', realm: 'hell', x: 1580, y: 3440, homeX: 1580, homeY: 3440, range: 210, speed: 78, soundText: 'กาา~ กาา~!', speech: ['กากะและวายสะเป็นคำภาษาบาลี-สันสกฤตหมายถึงอีกา', 'อีกาดำโบยบินเหนือเชิงผาแดนนรกภูมิ'] },
-    { id: 'ent_eagle_hawk', discId: 'ent_eagle_hawk', type: 'animal', kind: 'eagle_hawk', rideable: false, isFlyer: true, soundKind: 'garuda', name: 'พญาอินทรีและเหยี่ยว (เสนะ / แร้ง)', catId: 'eagle_hawk', realm: 'heaven', x: 1380, y: 520, homeX: 1380, homeY: 520, range: 230, speed: 88, soundText: 'กรี๊ดด~ โฉบฟ้า!', speech: ['เหยี่ยวหรือเสนะโฉบเฉี่ยวเหนือยอดเมฆาด้วยสายตาคมกริบ', 'นกอินทรีและแร้งล้วนอยู่ในหมวดคำไวพจน์เดียวกัน'] },
-    { id: 'ent_karavek', discId: 'ent_karavek', type: 'animal', kind: 'karavek', rideable: false, isFlyer: true, soundKind: 'kinnari', name: 'นกการเวก (กรวิก / ดุเหว่า / สาริกา)', catId: 'bird_song', realm: 'forest', x: 2420, y: 1820, homeX: 2420, homeY: 1820, range: 210, speed: 76, soundText: 'วิ้ว~ เสียงไพเราะก้องป่า!', speech: ['นกการเวกหรือกรวิกมีเสียงร้องไพเราะจับใจสัตว์ทั้งป่า', 'โกกิลา ดุเหว่า และสาริกาคือเหล่านกเสียงหวานในวรรณคดี'] },
-    { id: 'ent_goat', discId: 'ent_goat', type: 'animal', kind: 'goat', rideable: false, soundKind: 'frog', name: 'แพะและแกะทุ่งหญ้า (อชะ / เมษ / อูฐ)', catId: 'goat_camel', realm: 'lotus', x: 1420, y: 2180, homeX: 1420, homeY: 2180, range: 140, speed: 52, soundText: 'แบ๊ะๆ~!', speech: ['แพะในภาษาบาลีเรียกว่า อชะ ส่วนแกะเรียกว่า เมษ หรือ เมษะ', 'อูฐและลาอยู่ในหมวดคำไวพจน์สัตว์พาหนะกลุ่มเดียวกัน'] },
-    { id: 'ent_insect_ant', discId: 'ent_insect_ant', type: 'animal', kind: 'insect_ant', rideable: false, soundKind: 'mouse', name: 'ฝูงมดและแมลง (กีฏะ / พิพิลิกา)', catId: 'insect_ant', realm: 'forest', x: 1940, y: 2000, homeX: 1940, homeY: 2000, range: 110, speed: 40, soundText: 'จี๊ดจิ๊ด~ ขยันขันแข็ง!', speech: ['แมลงเรียกว่า กีฏะ ส่วนมดในภาษาบาลีเรียกว่า พิพิลิกา', 'ความสามัคคีของฝูงมดช่วยให้งานใหญ่สำเร็จเสมอ'] }
+    { id: 'ent_rooster', discId: 'ent_rooster', type: 'animal', kind: 'rooster', rideable: false, soundKind: 'rooster', name: 'ไก่ป่าขันยามเช้า (ไก่ / กุกกุฏ / ไก่ฟ้า)', catId: 'rooster', realm: 'forest', x: 1740, y: 1660, homeX: 1740, homeY: 1660, range: 140, speed: 58, soundText: 'เอ้กอี้เอ้กเอ้ก!', speech: ['กุกกุฏขันปลุกเหล่านักสำรวจยามรุ่งอรุณ', 'ไก่ฟ้าและไก่ป่าเป็นสัตว์ปีกสวยงามในไพรสณฑ์'] },
+    { id: 'ent_crow', discId: 'ent_crow', type: 'animal', kind: 'crow', rideable: false, isFlyer: true, soundKind: 'crow', name: 'อีกาดำ (กา / กากะ / วายสะ)', catId: 'crow', realm: 'hell', x: 1580, y: 3440, homeX: 1580, homeY: 3440, range: 210, speed: 78, soundText: 'กาา~ กาา~!', speech: ['กากะและวายสะเป็นคำภาษาบาลี-สันสกฤตหมายถึงอีกา', 'อีกาดำโบยบินเหนือเชิงผาแดนนรกภูมิ'] },
+    { id: 'ent_eagle_hawk', discId: 'ent_eagle_hawk', type: 'animal', kind: 'eagle_hawk', rideable: false, isFlyer: true, soundKind: 'eagle_hawk', name: 'พญาอินทรีและเหยี่ยว (เสนะ / แร้ง)', catId: 'eagle_hawk', realm: 'heaven', x: 1380, y: 520, homeX: 1380, homeY: 520, range: 230, speed: 88, soundText: 'กรี๊ดด~ โฉบฟ้า!', speech: ['เหยี่ยวหรือเสนะโฉบเฉี่ยวเหนือยอดเมฆาด้วยสายตาคมกริบ', 'นกอินทรีและแร้งล้วนอยู่ในหมวดคำไวพจน์เดียวกัน'] },
+    { id: 'ent_karavek', discId: 'ent_karavek', type: 'animal', kind: 'karavek', rideable: false, isFlyer: true, soundKind: 'karavek', name: 'นกการเวก (กรวิก / ดุเหว่า / สาริกา)', catId: 'bird_song', realm: 'forest', x: 2420, y: 1820, homeX: 2420, homeY: 1820, range: 210, speed: 76, soundText: 'วิ้ว~ เสียงไพเราะก้องป่า!', speech: ['นกการเวกหรือกรวิกมีเสียงร้องไพเราะจับใจสัตว์ทั้งป่า', 'โกกิลา ดุเหว่า และสาริกาคือเหล่านกเสียงหวานในวรรณคดี'] },
+    { id: 'ent_goat', discId: 'ent_goat', type: 'animal', kind: 'goat', rideable: false, soundKind: 'goat', name: 'แพะและแกะทุ่งหญ้า (อชะ / เมษ / อูฐ)', catId: 'goat_camel', realm: 'lotus', x: 1420, y: 2180, homeX: 1420, homeY: 2180, range: 140, speed: 52, soundText: 'แบ๊ะๆ~!', speech: ['แพะในภาษาบาลีเรียกว่า อชะ ส่วนแกะเรียกว่า เมษ หรือ เมษะ', 'อูฐและลาอยู่ในหมวดคำไวพจน์สัตว์พาหนะกลุ่มเดียวกัน'] },
+    { id: 'ent_insect_ant', discId: 'ent_insect_ant', type: 'animal', kind: 'insect_ant', rideable: false, soundKind: 'insect_ant', name: 'ฝูงมดและแมลง (กีฏะ / พิพิลิกา)', catId: 'insect_ant', realm: 'forest', x: 1940, y: 2000, homeX: 1940, homeY: 2000, range: 110, speed: 40, soundText: 'จี๊ดจิ๊ด~ ขยันขันแข็ง!', speech: ['แมลงเรียกว่า กีฏะ ส่วนมดในภาษาบาลีเรียกว่า พิพิลิกา', 'ความสามัคคีของฝูงมดช่วยให้งานใหญ่สำเร็จเสมอ'] }
   ];
 
   // Initialize AI wander targets & timers
@@ -9296,6 +9493,7 @@
     exploredIds.add(id);
     try { localStorage.setItem(EXPLORE_STORAGE_KEY, JSON.stringify([...exploredIds])); } catch (err) {}
     updateExploreHud();
+    window.dispatchEvent(new CustomEvent('synonym-explored-changed', { detail: { count: exploredIds.size } }));
     if (typeof CompassGuide !== 'undefined') CompassGuide.refresh();
     if (typeof DailyQuestManager !== 'undefined') DailyQuestManager.increment('explore', 1);
     if (window.SynonymGardenCloud && typeof window.SynonymGardenCloud.syncExplored === 'function') {
@@ -9535,11 +9733,19 @@
     if (hit.kind === 'entity') {
       const e = hit.obj;
       const discInfo = { id: e.discId || e.id, name: e.name };
-      SoundEngine.playCreatureSound(e.soundKind || (e.isCelestial ? 'deity' : e.type === 'npc' ? 'human' : e.kind));
       e.bubbleText = e.soundText;
       e.bubbleTimer = 2.6;
-      if (e.type === 'npc') openDialogueModal(e, discInfo);
-      else openEntityModal(e.name, e.catId, e, discInfo);
+      if (e.type === 'npc') {
+        if (e.soundKind === 'yama' || e.soundKind === 'giant') {
+          SoundEngine.playCreatureSound(e.soundKind);
+        } else {
+          SoundEngine.playUiSfx('discover');
+        }
+        openDialogueModal(e, discInfo);
+      } else {
+        SoundEngine.playCreatureSound(e.soundKind || (e.isCelestial ? 'deity' : e.kind));
+        openEntityModal(e.name, e.catId, e, discInfo);
+      }
     } else if (hit.kind === 'tree') {
       const t = hit.obj;
       const discInfo = { id: 'disc_trees', name: 'ต้นไม้และพันธุ์พฤกษา (พฤกษา / รุกขชาติ)' };
@@ -9650,9 +9856,29 @@
   window.addEventListener('pointerup', handlePointerRelease);
   window.addEventListener('pointercancel', handlePointerRelease);
 
-  // Keyboard Controls (WASD + Arrow keys + +/-/0 Zoom)
+  // Keyboard Controls (WASD + Arrow keys + +/-/0 Zoom + Escape modal close)
   window.addEventListener('keydown', (ev) => {
-    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+    if (ev.key === 'Escape') {
+      if (dialogueModal && !dialogueModal.classList.contains('hidden')) {
+        closeDialogueModal();
+        return;
+      }
+      if (entityModal && !entityModal.classList.contains('hidden')) {
+        closeEntityModal();
+        return;
+      }
+      if (exploreModal && !exploreModal.classList.contains('hidden')) {
+        exploreModal.classList.add('hidden');
+        return;
+      }
+      if (codexModal && !codexModal.classList.contains('hidden')) {
+        SpeechEngine.stop();
+        codexModal.classList.add('hidden');
+        return;
+      }
+    }
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     const k = ev.key.toLowerCase();
     if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
       SoundEngine.autoStartOnFirstGesture();
@@ -10228,10 +10454,14 @@
 
   document.getElementById('btnOpenExplore').addEventListener('click', openExploreModal);
   document.getElementById('btnCloseExplore').addEventListener('click', () => exploreModal.classList.add('hidden'));
+  exploreModal.addEventListener('click', (ev) => {
+    if (ev.target === exploreModal) exploreModal.classList.add('hidden');
+  });
   document.getElementById('btnResetExplore').addEventListener('click', () => {
     exploredIds.clear();
     try { localStorage.removeItem(EXPLORE_STORAGE_KEY); } catch (err) {}
     updateExploreHud();
+    window.dispatchEvent(new CustomEvent('synonym-explored-changed', { detail: { count: 0 } }));
     if (typeof CompassGuide !== 'undefined') CompassGuide.refresh(true);
     if (window.SynonymGardenCloud && typeof window.SynonymGardenCloud.syncExplored === 'function') {
       window.SynonymGardenCloud.syncExplored(0);
@@ -10268,68 +10498,118 @@
       window.SynonymGardenCloud?.openAnalyticsModal();
     });
   }
+  const btnOpenWelcome = document.getElementById('btnOpenWelcome');
+  if (btnOpenWelcome) {
+    btnOpenWelcome.addEventListener('click', () => {
+      SoundEngine.autoStartOnFirstGesture();
+      window.SynonymGardenCloud?.openWelcomeModal?.();
+    });
+  }
+  const btnOpenFeedback = document.getElementById('btnOpenFeedback');
+  if (btnOpenFeedback) {
+    btnOpenFeedback.addEventListener('click', () => {
+      SoundEngine.autoStartOnFirstGesture();
+      window.SynonymGardenCloud?.openFeedbackModal?.();
+    });
+  }
 
   // =========================================================================
   // 8. UI CONTROLLERS: MOBILE DRAWER, FULLSCREEN, SPEECH, ENTITY, CODEX
   // =========================================================================
-  // 8A. Thai Speech Synthesis (Slower Desktop-Aware Speed + ช้า/ปกติ Toggle) & Reading Visibility
+  // 8A. Thai Speech Synthesis (3-Speed Clear Sequential Mode + Natural Thai Voice)
   let showReadings = true;
   function escapeHtmlAttr(str) {
     return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
   const SpeechEngine = (() => {
-    const SPEED_STORAGE_KEY = 'thai_synonym_tts_speed_v1';
+    const SPEED_STORAGE_KEY = 'thai_synonym_tts_speed_v2';
+    const AUTOVOICE_STORAGE_KEY = 'thai_synonym_npc_autovoice_v1';
     let cachedThaiVoice = null;
     let activeBtn = null;
-    let speedMode = 'slow';
+    let activeDialogueCallback = null;
+    let speedMode = 'slow'; // 'veryslow' | 'slow' | 'normal'
+    let autoVoiceEnabled = true;
+    let speakToken = 0;
+    let pendingTimers = [];
     try {
       const savedSpeed = localStorage.getItem(SPEED_STORAGE_KEY);
-      if (savedSpeed === 'normal' || savedSpeed === 'slow') speedMode = savedSpeed;
+      if (savedSpeed === 'veryslow' || savedSpeed === 'slow' || savedSpeed === 'normal') speedMode = savedSpeed;
+      const savedAuto = localStorage.getItem(AUTOVOICE_STORAGE_KEY);
+      if (savedAuto === '0') autoVoiceEnabled = false;
     } catch (err) {}
 
     const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && window.innerWidth < 1024);
 
     function getRate() {
-      if (speedMode === 'normal') return 0.98;
-      return isMobileDevice ? 0.86 : 0.78;
+      if (speedMode === 'veryslow') return isMobileDevice ? 0.64 : 0.58;
+      if (speedMode === 'normal') return 0.90;
+      return isMobileDevice ? 0.74 : 0.68;
+    }
+
+    function getDialogueSpeedMultiplier() {
+      if (speedMode === 'veryslow') return 0.84;
+      if (speedMode === 'normal') return 1.06;
+      return 0.96;
     }
 
     function syncSpeedButtons() {
-      const isSlow = speedMode === 'slow';
+      const label = speedMode === 'veryslow' ? 'เสียง: ช้ามาก' : speedMode === 'slow' ? 'เสียง: ช้า' : 'เสียง: ปกติ';
+      const title = speedMode === 'veryslow'
+        ? 'กำลังอ่านช้ามากทีละพยางค์ (กดเพื่อสลับเป็นปกติ)'
+        : speedMode === 'slow'
+        ? 'กำลังอ่านช้าเพื่อฟังชัด (กดเพื่อสลับเป็นช้ามาก)'
+        : 'กำลังอ่านความเร็วปกติ (กดเพื่อสลับเป็นช้า)';
       document.querySelectorAll('.btn-tts-speed').forEach((btn) => {
-        btn.textContent = isSlow ? 'เสียง: ช้า' : 'เสียง: ปกติ';
-        btn.title = isSlow ? 'กำลังอ่านช้าเพื่อให้นักเรียนฟังทัน (กดเพื่อสลับเป็นปกติ)' : 'กำลังอ่านความเร็วปกติ (กดเพื่อสลับเป็นช้า)';
-        btn.classList.toggle('bg-emerald-500/20', isSlow);
-        btn.classList.toggle('text-emerald-200', isSlow);
-        btn.classList.toggle('border-emerald-400/40', isSlow);
-        btn.classList.toggle('bg-amber-500', !isSlow);
-        btn.classList.toggle('text-slate-950', !isSlow);
-        btn.classList.toggle('border-amber-400', !isSlow);
+        btn.textContent = label;
+        btn.title = title;
+        btn.classList.toggle('bg-emerald-500/20', speedMode === 'slow');
+        btn.classList.toggle('text-emerald-200', speedMode === 'slow');
+        btn.classList.toggle('border-emerald-400/40', speedMode === 'slow');
+        btn.classList.toggle('bg-sky-500/25', speedMode === 'veryslow');
+        btn.classList.toggle('text-sky-100', speedMode === 'veryslow');
+        btn.classList.toggle('border-sky-400/50', speedMode === 'veryslow');
+        btn.classList.toggle('bg-amber-500', speedMode === 'normal');
+        btn.classList.toggle('text-slate-950', speedMode === 'normal');
+        btn.classList.toggle('border-amber-400', speedMode === 'normal');
       });
     }
 
     function toggleSpeedMode() {
-      speedMode = speedMode === 'slow' ? 'normal' : 'slow';
+      speedMode = speedMode === 'slow' ? 'veryslow' : speedMode === 'veryslow' ? 'normal' : 'slow';
       try { localStorage.setItem(SPEED_STORAGE_KEY, speedMode); } catch (err) {}
       syncSpeedButtons();
-      showToast('ความเร็วเสียงอ่าน', speedMode === 'slow' ? 'ตั้งเป็นโหมดช้าลงเพื่อให้นักเรียนฟังทันแล้ว' : 'ตั้งเป็นโหมดความเร็วปกติแล้ว', 1800);
+      const desc = speedMode === 'veryslow'
+        ? 'ตั้งเป็นโหมดช้ามาก แยกพยางค์ชัดเจนเพื่อการฝึกออกเสียง'
+        : speedMode === 'slow'
+        ? 'ตั้งเป็นโหมดช้าลงเพื่อให้นักเรียนฟังทันแล้ว'
+        : 'ตั้งเป็นโหมดความเร็วปกติแล้ว';
+      showToast('ความเร็วเสียงอ่าน', desc, 1900);
     }
 
-    function resolveThaiVoice() {
-      if (!('speechSynthesis' in window)) return null;
+    function resolveThaiVoice(preferredGender) {
+      if (!window.speechSynthesis || typeof window.speechSynthesis.getVoices !== 'function') return null;
       const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return cachedThaiVoice;
-      const exact = voices.find((v) => /^th[-_]?TH$/i.test(v.lang));
-      const partial = voices.find((v) => /^th/i.test(v.lang) || /thai/i.test(v.name || ''));
-      cachedThaiVoice = exact || partial || null;
+      const thVoices = voices.filter((v) => /^th/i.test(v.lang) || /thai/i.test(v.name || ''));
+      if (!thVoices.length) return null;
+      if (preferredGender === 'female') {
+        const fem = thVoices.find((v) => /premwadee|kanya|narisa|achara|pattara|female/i.test(v.name || ''));
+        if (fem) return fem;
+      } else if (preferredGender === 'male') {
+        const mal = thVoices.find((v) => /niwat|sarawut|somchai|male/i.test(v.name || ''));
+        if (mal) return mal;
+      }
+      const preferred = thVoices.find((v) => /premwadee|niwat|kanya|narisa|google/i.test(v.name || ''));
+      const exact = thVoices.find((v) => /^th[-_]?TH$/i.test(v.lang));
+      cachedThaiVoice = preferred || exact || thVoices[0];
       return cachedThaiVoice;
     }
 
-    if ('speechSynthesis' in window) {
+    if (window.speechSynthesis && typeof window.speechSynthesis.getVoices === 'function') {
       resolveThaiVoice();
       if (typeof window.speechSynthesis.addEventListener === 'function') {
-        window.speechSynthesis.addEventListener('voiceschanged', resolveThaiVoice);
+        window.speechSynthesis.addEventListener('voiceschanged', () => resolveThaiVoice());
       }
     }
 
@@ -10347,13 +10627,52 @@
       }
     }
 
+    function clearTimers() {
+      pendingTimers.forEach((t) => clearTimeout(t));
+      pendingTimers = [];
+    }
+
     function stop() {
+      speakToken++;
+      clearTimers();
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (err) {}
       }
       if (activeBtn) {
         setBtnPlayingState(activeBtn, false);
         activeBtn = null;
+      }
+      if (activeDialogueCallback) {
+        try { activeDialogueCallback(false); } catch (err) {}
+        activeDialogueCallback = null;
+      }
+    }
+
+    function formatReadingForSpeech(reading) {
+      return String(reading || '')
+        .replace(/-/g, ', ')
+        .replace(/\s*\/\s*/g, ' หรือ ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function speakWithWatchdog(utter, onDone, charCount, rate) {
+      let settled = false;
+      const estimatedMs = Math.max(3200, Math.min(20000, Math.ceil((charCount * 155) / Math.max(0.5, rate)) + 2600));
+      const finishOnce = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(watchdog);
+        onDone();
+      };
+      const watchdog = setTimeout(finishOnce, estimatedMs);
+      pendingTimers.push(watchdog);
+      utter.onend = finishOnce;
+      utter.onerror = finishOnce;
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        finishOnce();
       }
     }
 
@@ -10369,37 +10688,120 @@
         return;
       }
 
-      const textToSpeak = reading ? `${word} ... อ่านว่า ... ${reading}` : word;
-      const utter = new SpeechSynthesisUtterance(textToSpeak);
-      utter.lang = 'th-TH';
-      utter.rate = getRate();
-      utter.pitch = 1.0;
+      const token = ++speakToken;
       const thVoice = resolveThaiVoice();
-      if (thVoice) utter.voice = thVoice;
+      const baseRate = getRate();
+      const cleanReading = formatReadingForSpeech(reading);
+
+      const queue = [{ text: String(word).trim(), rate: baseRate, pauseAfter: 230 }];
+      if (cleanReading) {
+        queue.push({ text: 'อ่านว่า', rate: Math.min(0.86, baseRate + 0.04), pauseAfter: 180 });
+        queue.push({ text: cleanReading, rate: Math.max(0.48, baseRate - 0.08), pauseAfter: 0 });
+      }
 
       activeBtn = btn || null;
       setBtnPlayingState(activeBtn, true);
+      SoundEngine.duckMusic(3600);
 
-      const clearState = () => {
+      const finish = () => {
+        if (token !== speakToken) return;
         if (activeBtn === btn) {
           setBtnPlayingState(btn, false);
           activeBtn = null;
         }
       };
-      utter.onend = clearState;
-      utter.onerror = clearState;
 
-      try {
-        window.speechSynthesis.speak(utter);
-        if (typeof DailyQuestManager !== 'undefined') DailyQuestManager.increment('speak', 1);
-      } catch (err) {
-        clearState();
-        SoundEngine.playUiSfx('discover');
+      const speakStep = (idx) => {
+        if (token !== speakToken) return;
+        if (idx >= queue.length) {
+          finish();
+          return;
+        }
+        const item = queue[idx];
+        const utter = new SpeechSynthesisUtterance(item.text);
+        utter.lang = 'th-TH';
+        utter.rate = item.rate;
+        utter.pitch = 1.0;
+        if (thVoice) utter.voice = thVoice;
+
+        speakWithWatchdog(utter, () => {
+          if (token !== speakToken) return;
+          if (idx + 1 >= queue.length) {
+            finish();
+          } else {
+            const tm = setTimeout(() => speakStep(idx + 1), item.pauseAfter);
+            pendingTimers.push(tm);
+          }
+        }, item.text.length, item.rate);
+      };
+
+      speakStep(0);
+      if (typeof DailyQuestManager !== 'undefined') DailyQuestManager.increment('speak', 1);
+    }
+
+    function speakDialogue(text, voiceProfile, onStateChange) {
+      if (!text) return false;
+      stop();
+
+      if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance === 'undefined') {
+        if (typeof onStateChange === 'function') onStateChange(false);
+        return false;
       }
+
+      const token = ++speakToken;
+      const prof = voiceProfile || {};
+      const thVoice = resolveThaiVoice(prof.gender || 'neutral');
+      const finalRate = Math.max(0.62, Math.min(1.22, Number(prof.rate || 0.88) * getDialogueSpeedMultiplier()));
+      const finalPitch = Math.max(0.55, Math.min(1.60, Number(prof.pitch || 1.0)));
+
+      activeDialogueCallback = typeof onStateChange === 'function' ? onStateChange : null;
+      if (activeDialogueCallback) {
+        try { activeDialogueCallback(true); } catch (err) {}
+      }
+
+      const estimatedDuckMs = Math.max(3200, Math.min(16000, Math.ceil((text.length * 145) / finalRate) + 800));
+      SoundEngine.duckMusic(estimatedDuckMs);
+
+      const utter = new SpeechSynthesisUtterance(String(text).trim());
+      utter.lang = 'th-TH';
+      utter.rate = finalRate;
+      utter.pitch = finalPitch;
+      if (thVoice) utter.voice = thVoice;
+
+      speakWithWatchdog(utter, () => {
+        if (token !== speakToken) return;
+        if (activeDialogueCallback) {
+          const cb = activeDialogueCallback;
+          activeDialogueCallback = null;
+          try { cb(false); } catch (err) {}
+        }
+      }, text.length, finalRate);
+
+      return true;
+    }
+
+    function isAutoVoiceEnabled() {
+      return autoVoiceEnabled;
+    }
+
+    function setAutoVoiceEnabled(enabled) {
+      autoVoiceEnabled = Boolean(enabled);
+      try { localStorage.setItem(AUTOVOICE_STORAGE_KEY, autoVoiceEnabled ? '1' : '0'); } catch (err) {}
+      if (!autoVoiceEnabled) stop();
+      return autoVoiceEnabled;
     }
 
     syncSpeedButtons();
-    return { toggleSpeak, stop, toggleSpeedMode, syncSpeedButtons, getSpeedMode: () => speedMode };
+    return {
+      toggleSpeak,
+      speakDialogue,
+      stop,
+      toggleSpeedMode,
+      syncSpeedButtons,
+      isAutoVoiceEnabled,
+      setAutoVoiceEnabled,
+      getSpeedMode: () => speedMode
+    };
   })();
 
   document.querySelectorAll('.btn-tts-speed').forEach((btn) => {
@@ -10500,6 +10902,9 @@
     ['btnMobDayNight', () => document.getElementById('btnDayNight')?.click()],
     ['btnMobMusic', () => { SoundEngine.autoStartOnFirstGesture(); SoundEngine.toggleMusic(); }],
     ['btnMobAnalytics', () => { SoundEngine.autoStartOnFirstGesture(); window.SynonymGardenCloud?.openAnalyticsModal('analytics'); }],
+    ['btnMobWelcome', () => { SoundEngine.autoStartOnFirstGesture(); window.SynonymGardenCloud?.openWelcomeModal?.(); }],
+    ['btnMobFeedback', () => { SoundEngine.autoStartOnFirstGesture(); window.SynonymGardenCloud?.openFeedbackModal?.(); }],
+    ['btnMobNpcQuiz', () => { SoundEngine.autoStartOnFirstGesture(); if (typeof StudyGameManager !== 'undefined') StudyGameManager.openModal({ source: 'all', mode: 'npc_quiz' }); }],
     ['btnMobFullscreen', () => toggleFullscreen()]
   ];
   mobileActions.forEach(([id, fn]) => {
@@ -10602,7 +11007,19 @@
 
   // Entity Knowledge Card Modal (Read-and-Confirm Discovery Gate)
   const entityModal = document.getElementById('entityModal');
+  const btnReplayEntitySound = document.getElementById('btnReplayEntitySound');
+  const btnReplayEntitySoundLabel = document.getElementById('btnReplayEntitySoundLabel');
   let activeEntityArgs = null;
+
+  function getCreatureSoundButtonLabel(entityObj) {
+    if (!entityObj) return 'ฟังเสียงร้องสัตว์';
+    const k = entityObj.soundKind || entityObj.kind;
+    if (k === 'ship') return 'ฟังเสียงเรือคลื่นสมุทร';
+    if (k === 'ghost' || k === 'preta' || k === 'asurakai') return 'ฟังเสียงวิญญาณ';
+    if (k === 'wind' || k === 'rain') return 'ฟังเสียงธรรมชาติ';
+    return 'ฟังเสียงสัตว์ร้อง';
+  }
+
   function openEntityModal(title, catId, entityObj, discInfo = null) {
     SpeechEngine.stop();
     SpeechEngine.syncSpeedButtons();
@@ -10610,6 +11027,20 @@
     const cat = getCategoryById(catId);
     document.getElementById('entitySubtitle').textContent = `${cat.mainTitle} · ${cat.subTitle}`;
     document.getElementById('entityTitle').textContent = title;
+
+    if (btnReplayEntitySound) {
+      const canReplayCreature = Boolean(entityObj && entityObj.type !== 'npc' && (entityObj.soundKind || entityObj.kind));
+      if (canReplayCreature) {
+        btnReplayEntitySound.classList.remove('hidden');
+        btnReplayEntitySound.classList.add('inline-flex');
+        if (btnReplayEntitySoundLabel) {
+          btnReplayEntitySoundLabel.textContent = getCreatureSoundButtonLabel(entityObj);
+        }
+      } else {
+        btnReplayEntitySound.classList.add('hidden');
+        btnReplayEntitySound.classList.remove('inline-flex');
+      }
+    }
 
     const body = document.getElementById('entityBody');
     body.innerHTML = cat.wordsObj.length
@@ -10639,16 +11070,16 @@
       const confirmBtn = document.createElement('button');
       confirmBtn.type = 'button';
       if (alreadyDone) {
-        confirmBtn.className = 'px-4 py-2 text-sm font-semibold rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300 cursor-default';
+        confirmBtn.className = 'px-4 py-2 min-h-[40px] text-sm font-semibold rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300 cursor-default';
         confirmBtn.textContent = '✓ สำรวจและเข้าใจแล้ว';
         confirmBtn.disabled = true;
       } else {
-        confirmBtn.className = 'px-4 py-2 text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors';
+        confirmBtn.className = 'px-4 py-2 min-h-[40px] text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors';
         confirmBtn.textContent = '✓ เข้าใจแล้ว (บันทึกสำรวจจุดนี้)';
         confirmBtn.onclick = () => {
           markExplored(discInfo.id, discInfo.name);
           SoundEngine.playUiSfx('discover');
-          confirmBtn.className = 'px-4 py-2 text-sm font-semibold rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300 cursor-default';
+          confirmBtn.className = 'px-4 py-2 min-h-[40px] text-sm font-semibold rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300 cursor-default';
           confirmBtn.textContent = '✓ สำรวจและเข้าใจแล้ว';
           confirmBtn.disabled = true;
         };
@@ -10659,31 +11090,241 @@
     if (entityObj && entityObj.rideable) {
       const mountBtn = document.createElement('button');
       mountBtn.type = 'button';
-      mountBtn.className = 'px-4 py-2 text-sm font-semibold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors';
+      mountBtn.className = 'px-4 py-2 min-h-[40px] text-sm font-semibold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors';
       mountBtn.textContent = player.mountedId === entityObj.id ? 'กำลังขี่อยู่' : `ขึ้นขี่ ${entityObj.name.split(' ')[0]}`;
       mountBtn.onclick = () => mountCreature(entityObj);
       footer.appendChild(mountBtn);
     }
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
-    closeBtn.className = 'px-4 py-2 text-sm font-medium rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 transition-colors';
+    closeBtn.className = 'px-4 py-2 min-h-[40px] text-sm font-medium rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 transition-colors';
     closeBtn.textContent = 'ปิดหน้าต่าง';
     closeBtn.onclick = closeEntityModal;
     footer.appendChild(closeBtn);
 
     entityModal.classList.remove('hidden');
   }
+
+  if (btnReplayEntitySound) {
+    btnReplayEntitySound.addEventListener('click', () => {
+      SoundEngine.autoStartOnFirstGesture();
+      SpeechEngine.stop();
+      const entityObj = activeEntityArgs ? activeEntityArgs[2] : null;
+      if (!entityObj) return;
+      const sKind = entityObj.soundKind || (entityObj.isCelestial ? 'deity' : entityObj.kind);
+      SoundEngine.playCreatureSound(sKind);
+      entityObj.bubbleText = entityObj.soundText;
+      entityObj.bubbleTimer = 2.6;
+    });
+  }
+
   function closeEntityModal() {
     SpeechEngine.stop();
     activeEntityArgs = null;
     entityModal.classList.add('hidden');
   }
   document.getElementById('btnCloseEntity').addEventListener('click', closeEntityModal);
+  entityModal.addEventListener('click', (ev) => {
+    if (ev.target === entityModal) closeEntityModal();
+  });
+
+  // NPC / Deity Voice Personas & Gender-Adaptive Dialogue System (All 34 NPCs)
+  const NPC_VOICE_PROFILES = {
+    npc_king:         { gender: 'male',    ageGroup: 'mature',          tierGroup: 'royal',    ageLabel: 'วัยกลางคนทรงบารมี',   tierLabel: 'พระมหากษัตริย์',     toneDesc: 'น้ำเสียงสุขุม กังวาน ทรงธรรม',          pitch: 0.84, rate: 0.84 },
+    npc_queen:        { gender: 'female',  ageGroup: 'mature',          tierGroup: 'royal',    ageLabel: 'วัยผู้ใหญ่สง่างาม',     tierLabel: 'อัครมเหสี',          toneDesc: 'น้ำเสียงอ่อนโยน ไพเราะ สูงศักดิ์',       pitch: 1.08, rate: 0.86 },
+    npc_noble:        { gender: 'male',    ageGroup: 'mature',          tierGroup: 'official', ageLabel: 'วัยกลางคนอาวุโส',     tierLabel: 'ขุนนางผู้ใหญ่',       toneDesc: 'น้ำเสียงสุภาพ หนักแน่น เป็นทางการ',     pitch: 0.88, rate: 0.85 },
+    npc_lady:         { gender: 'female',  ageGroup: 'young_adult',     tierGroup: 'peer',     ageLabel: 'วัยสาวแรกรุ่น',         tierLabel: 'กุลสตรีชาววัง',       toneDesc: 'น้ำเสียงนุ่มนวล ชัดถ้อยชัดคำ',          pitch: 1.14, rate: 0.90 },
+    npc_youth:        { gender: 'male',    ageGroup: 'young_adult',     tierGroup: 'peer',     ageLabel: 'วัยหนุ่ม',              tierLabel: 'นักเดินทาง',          toneDesc: 'น้ำเสียงกระฉับกระเฉง เป็นกันเอง',       pitch: 0.96, rate: 0.96 },
+    npc_sage:         { gender: 'male',    ageGroup: 'elder',           tierGroup: 'elder',    ageLabel: 'ผู้สูงวัย',             tierLabel: 'ปราชญ์ราชสำนัก',      toneDesc: 'น้ำเสียงเนิบนาบ ลุ่มลึก อบอุ่น',        pitch: 0.82, rate: 0.78 },
+    npc_warrior:      { gender: 'male',    ageGroup: 'mature',          tierGroup: 'martial',  ageLabel: 'วัยฉกรรจ์',             tierLabel: 'แม่ทัพใหญ่',          toneDesc: 'น้ำเสียงห้าวหาญ องอาจ หนักแน่น',       pitch: 0.78, rate: 0.90 },
+    npc_soldier:      { gender: 'male',    ageGroup: 'young_adult',     tierGroup: 'martial',  ageLabel: 'วัยหนุ่มฉกรรจ์',        tierLabel: 'ทหารรักษาพระนคร',    toneDesc: 'น้ำเสียงขึงขัง กระชับ ฉับไว',           pitch: 0.86, rate: 0.94 },
+    npc_hermit:       { gender: 'male',    ageGroup: 'elder',           tierGroup: 'elder',    ageLabel: 'ผู้เฒ่าทรงศีล',         tierLabel: 'นักพรตฤๅษี',          toneDesc: 'น้ำเสียงสงบเย็น เนิบช้า เมตตา',         pitch: 0.80, rate: 0.76 },
+    npc_guru:         { gender: 'male',    ageGroup: 'elder',           tierGroup: 'elder',    ageLabel: 'ครูอาวุโส',             tierLabel: 'ทิศาปาโมกข์',         toneDesc: 'น้ำเสียงอบอุ่น เปี่ยมเมตตาศิษย์',       pitch: 0.85, rate: 0.80 },
+    npc_boy:          { gender: 'male',    ageGroup: 'child',           tierGroup: 'child',    ageLabel: 'วัยเยาว์',              tierLabel: 'ยุวกุมาร',            toneDesc: 'น้ำเสียงสดใส ร่าเริง เสียงสูง',         pitch: 1.28, rate: 1.03 },
+    npc_indra:        { gender: 'male',    ageGroup: 'celestial',       tierGroup: 'celestial',ageLabel: 'ทวยเทพนิรันดร์',        tierLabel: 'จอมเทพดาวดึงส์',     toneDesc: 'น้ำเสียงก้องกังวาน ศักดิ์สิทธิ์ ทรงธรรม', pitch: 0.86, rate: 0.84 },
+    npc_gandharva:    { gender: 'male',    ageGroup: 'young_adult',     tierGroup: 'peer',     ageLabel: 'เทพวัยหนุ่ม',           tierLabel: 'เทพดุริยางค์',        toneDesc: 'น้ำเสียงพลิ้วไหว ไพเราะ รื่นรมย์',       pitch: 1.00, rate: 0.90 },
+    npc_apsara:       { gender: 'female',  ageGroup: 'young_adult',     tierGroup: 'peer',     ageLabel: 'เทพธิดา',               tierLabel: 'นางฟ้าอัปสร',        toneDesc: 'น้ำเสียงหวานใส กังวาน นุ่มนวล',         pitch: 1.18, rate: 0.88 },
+    npc_yama:         { gender: 'male',    ageGroup: 'celestial_elder', tierGroup: 'underworld',ageLabel: 'มหาเทพยมโลก',          tierLabel: 'จอมพิพากษา',         toneDesc: 'น้ำเสียงทุ้มต่ำ น่าเกรงขาม เที่ยงธรรม', pitch: 0.68, rate: 0.78 },
+    npc_suwan:        { gender: 'male',    ageGroup: 'mature',          tierGroup: 'official', ageLabel: 'วัยผู้ใหญ่',            tierLabel: 'ทูตตรวจบัญชี',        toneDesc: 'น้ำเสียงจริงจัง รอบคอบ ชัดเจน',         pitch: 0.85, rate: 0.88 },
+    npc_giant:        { gender: 'male',    ageGroup: 'mature',          tierGroup: 'underworld',ageLabel: 'อสุราวัยฉกรรจ์',       tierLabel: 'ยักษ์ทวารบาล',        toneDesc: 'น้ำเสียงทุ้มก้อง ห้าวหนัก ดุดัน',       pitch: 0.66, rate: 0.82 },
+    npc_phisuea:      { gender: 'female',  ageGroup: 'mature',          tierGroup: 'underworld',ageLabel: 'นางยักษ์ผู้ใหญ่',      tierLabel: 'เจ้าแม่ถ้ำสมุทร',     toneDesc: 'น้ำเสียงเข้มดุ กังวาน ทรงพลัง',         pitch: 0.98, rate: 0.82 },
+    npc_brahma:       { gender: 'male',    ageGroup: 'celestial_elder', tierGroup: 'celestial',ageLabel: 'มหาเทพอาวุโส',          tierLabel: 'พระผู้สร้าง',         toneDesc: 'น้ำเสียงทุ้มสงบ ศักดิ์สิทธิ์ เนิบช้า',   pitch: 0.76, rate: 0.77 },
+    npc_shiva:        { gender: 'male',    ageGroup: 'celestial',       tierGroup: 'celestial',ageLabel: 'มหาเทพไกรลาส',          tierLabel: 'พระศิวะมหาเทพ',       toneDesc: 'น้ำเสียงก้องกังวาน หนักแน่น ทรงฤทธิ์', pitch: 0.78, rate: 0.82 },
+    npc_vishnu:       { gender: 'male',    ageGroup: 'celestial',       tierGroup: 'celestial',ageLabel: 'มหาเทพพิทักษ์โลก',     tierLabel: 'พระนารายณ์',          toneDesc: 'น้ำเสียงสุขุม อบอุ่น กังวานใส',         pitch: 0.85, rate: 0.85 },
+    npc_angel:        { gender: 'neutral', ageGroup: 'celestial',       tierGroup: 'celestial',ageLabel: 'ชาวสวรรค์',             tierLabel: 'เทพยดาชั้นอมร',       toneDesc: 'น้ำเสียงผ่องใส เมตตา อ่อนโยน',         pitch: 1.06, rate: 0.89 },
+    npc_parents:      { gender: 'female',  ageGroup: 'mature',          tierGroup: 'family_elder',ageLabel: 'วัยผู้ใหญ่',          tierLabel: 'บุพการี',             toneDesc: 'น้ำเสียงอบอุ่น ห่วงใย อ่อนโยน',        pitch: 1.04, rate: 0.86 },
+    npc_siblings:     { gender: 'male',    ageGroup: 'young_adult',     tierGroup: 'peer',     ageLabel: 'วัยเยาว์-หนุ่มสาว',     tierLabel: 'พี่น้องร่วมเรือน',     toneDesc: 'น้ำเสียงสนิทสนม สดใส เป็นกันเอง',       pitch: 1.04, rate: 0.95 },
+    npc_grandparents: { gender: 'female',  ageGroup: 'elder',           tierGroup: 'family_elder',ageLabel: 'ผู้สูงวัย',           tierLabel: 'ปู่ย่าตายาย',         toneDesc: 'น้ำเสียงใจดี เนิบช้า อบอุ่นรักหลาน',   pitch: 0.96, rate: 0.76 },
+    npc_doctor:       { gender: 'male',    ageGroup: 'mature',          tierGroup: 'official', ageLabel: 'วัยผู้ใหญ่',            tierLabel: 'หมอหลวงชีวก',         toneDesc: 'น้ำเสียงสุขุม เมตตา น่าเชื่อถือ',       pitch: 0.90, rate: 0.87 },
+    npc_friend:       { gender: 'neutral', ageGroup: 'young_adult',     tierGroup: 'peer',     ageLabel: 'วัยรุ่น-หนุ่มสาว',      tierLabel: 'กัลยาณมิตร',          toneDesc: 'น้ำเสียงร่าเริง เป็นกันเอง จริงใจ',     pitch: 1.02, rate: 0.96 },
+    npc_merchant:     { gender: 'male',    ageGroup: 'mature',          tierGroup: 'official', ageLabel: 'วัยผู้ใหญ่',            tierLabel: 'คหบดีวาณิช',          toneDesc: 'น้ำเสียงคล่องแคล่ว อัธยาศัยดี',       pitch: 0.92, rate: 0.95 },
+    npc_servant:      { gender: 'female',  ageGroup: 'young_adult',     tierGroup: 'humble',   ageLabel: 'วัยหนุ่มสาว',           tierLabel: 'บ่าวบริวาร',          toneDesc: 'น้ำเสียงนอบน้อม สุภาพ กระตือรือร้น',    pitch: 1.08, rate: 0.92 },
+    npc_thief:        { gender: 'male',    ageGroup: 'mature',          tierGroup: 'peer',     ageLabel: 'วัยผู้ใหญ่',            tierLabel: 'ผู้กลับใจ',           toneDesc: 'น้ำเสียงห้าวปนสำนึก จริงใจ',           pitch: 0.84, rate: 0.91 },
+    npc_enemy:        { gender: 'male',    ageGroup: 'mature',          tierGroup: 'martial',  ageLabel: 'วัยฉกรรจ์',             tierLabel: 'ขุนศึกชายขอบ',        toneDesc: 'น้ำเสียงทุ้มห้าว ท้าทาย เฉียบขาด',     pitch: 0.74, rate: 0.88 },
+    npc_poet:         { gender: 'male',    ageGroup: 'mature',          tierGroup: 'official', ageLabel: 'วัยผู้ใหญ่',            tierLabel: 'กวีราชสำนัก',         toneDesc: 'น้ำเสียงรื่นหู มีจังหวะจะโคน',         pitch: 0.91, rate: 0.83 },
+    npc_dancer:       { gender: 'female',  ageGroup: 'young_adult',     tierGroup: 'peer',     ageLabel: 'วัยสาว',                tierLabel: 'ศิลปินนาฏศิลป์',      toneDesc: 'น้ำเสียงอ่อนช้อย นุ่มนวล ไพเราะ',       pitch: 1.15, rate: 0.87 },
+    npc_artist:       { gender: 'male',    ageGroup: 'mature',          tierGroup: 'official', ageLabel: 'วัยผู้ใหญ่',            tierLabel: 'ช่างศิลป์ลายกนก',     toneDesc: 'น้ำเสียงละเมียดละไม ใจเย็น',           pitch: 0.92, rate: 0.86 }
+  };
+
+  function getNpcVoiceProfile(npc) {
+    if (!npc) return NPC_VOICE_PROFILES.npc_sage;
+    return NPC_VOICE_PROFILES[npc.id] || NPC_VOICE_PROFILES[`npc_${npc.kind}`] || NPC_VOICE_PROFILES.npc_sage;
+  }
+
+  function getPlayerGenderContext() {
+    let identity = 'male';
+    let displayName = '';
+    try {
+      const cloudLearner = window.SynonymGardenCloud && typeof window.SynonymGardenCloud.getLearner === 'function'
+        ? window.SynonymGardenCloud.getLearner()
+        : null;
+      if (cloudLearner) {
+        if (cloudLearner.avatarIdentity) identity = cloudLearner.avatarIdentity;
+        if (cloudLearner.displayName) displayName = String(cloudLearner.displayName).trim();
+      } else {
+        const raw = localStorage.getItem('thai_synonym_learner_v2');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.avatarIdentity) identity = parsed.avatarIdentity;
+          if (parsed.displayName) displayName = String(parsed.displayName).trim();
+        }
+      }
+    } catch (err) {}
+    if (identity !== 'female' && identity !== 'lgbtq') identity = 'male';
+    const identityLabel = identity === 'female' ? 'หญิง' : identity === 'lgbtq' ? 'LGBTQ+' : 'ชาย';
+    return { identity, displayName, identityLabel };
+  }
+
+  function getPersonalizedNpcAddress(npc, prof, playerCtx) {
+    const id = npc.id;
+    const pId = playerCtx.identity;
+    const cleanName = playerCtx.displayName && playerCtx.displayName !== 'ผู้เรียน'
+      ? ` ${playerCtx.displayName}`
+      : '';
+
+    if (id === 'npc_boy') {
+      if (pId === 'female') return `พี่สาว${cleanName} ขอรับ`;
+      if (pId === 'lgbtq') return `พี่คนเก่ง${cleanName} ขอรับ`;
+      return `พี่ชาย${cleanName} ครับ`;
+    }
+    if (id === 'npc_grandparents') {
+      if (pId === 'female') return `หลานสาว${cleanName} เอ๋ย`;
+      if (pId === 'lgbtq') return `หลานรัก${cleanName} เอ๋ย`;
+      return `หลานชาย${cleanName} เอ๋ย`;
+    }
+    if (id === 'npc_parents') {
+      if (pId === 'female') return `ลูกสาว${cleanName} จ๊ะ`;
+      if (pId === 'lgbtq') return `ลูกรัก${cleanName} จ๊ะ`;
+      return `ลูกชาย${cleanName} จ๊ะ`;
+    }
+    if (id === 'npc_servant') {
+      if (pId === 'female') return `คุณหญิง${cleanName} เจ้าคะ`;
+      if (pId === 'lgbtq') return `ท่านผู้สูงศักดิ์${cleanName} เจ้าคะ`;
+      return `คุณชาย${cleanName} ขอรับ`;
+    }
+    if (prof.tierGroup === 'royal' || prof.tierGroup === 'celestial') {
+      if (pId === 'female') return `แม่หญิง${cleanName} ผู้ทรงปัญญา`;
+      if (pId === 'lgbtq') return `ท่านผู้สง่างาม${cleanName}`;
+      return `พ่อหนุ่ม${cleanName} ผู้กล้า`;
+    }
+    if (prof.tierGroup === 'elder') {
+      if (pId === 'female') return `ศิษย์หญิง${cleanName}`;
+      if (pId === 'lgbtq') return `บัณฑิตผู้สง่างาม${cleanName}`;
+      return `ศิษย์หนุ่ม${cleanName}`;
+    }
+    if (prof.tierGroup === 'martial') {
+      if (pId === 'female') return `แม่ทัพหญิง${cleanName}`;
+      if (pId === 'lgbtq') return `จอมยุทธ์ผู้สง่างาม${cleanName}`;
+      return `สหายศึก${cleanName}`;
+    }
+    if (prof.tierGroup === 'underworld') {
+      if (id === 'npc_yama') {
+        if (pId === 'female') return `สตรีผู้กล้า${cleanName}`;
+        if (pId === 'lgbtq') return `ผู้กล้าแห่งปัญญา${cleanName}`;
+        return `บุรุษหนุ่ม${cleanName}`;
+      }
+      if (pId === 'female') return `แม่หนู${cleanName}`;
+      if (pId === 'lgbtq') return `เจ้าคนเก่ง${cleanName}`;
+      return `เจ้าหนุ่ม${cleanName}`;
+    }
+    if (prof.tierGroup === 'official') {
+      if (pId === 'female') return `แม่หญิง${cleanName}`;
+      if (pId === 'lgbtq') return `ท่านบัณฑิต${cleanName}`;
+      return `พ่อหนุ่ม${cleanName}`;
+    }
+    // Peer / Ladies / Friends / Siblings
+    if (prof.gender === 'female') {
+      if (pId === 'female') return `น้องหญิง${cleanName} เจ้าขา`;
+      if (pId === 'lgbtq') return `เพื่อนผู้สง่างาม${cleanName} เจ้าคะ`;
+      return `พี่ชาย${cleanName} เจ้าคะ`;
+    }
+    if (pId === 'female') return `แม่หญิงคนเก่ง${cleanName}`;
+    if (pId === 'lgbtq') return `กัลยาณมิตรผู้สง่างาม${cleanName}`;
+    return `สหาย${cleanName}`;
+  }
+
+  function getPersonalizedNpcQuote(npc, quoteIdx) {
+    if (!npc || !npc.quotes || !npc.quotes.length) return '';
+    const rawQuote = npc.quotes[quoteIdx % npc.quotes.length];
+    const prof = getNpcVoiceProfile(npc);
+    const playerCtx = getPlayerGenderContext();
+    const address = getPersonalizedNpcAddress(npc, prof, playerCtx);
+
+    if (quoteIdx % npc.quotes.length === 0) {
+      return `${address} — ${rawQuote}`;
+    }
+    if (prof.gender === 'female' && prof.tierGroup !== 'underworld' && !/(เจ้าค่ะ|เจ้าคะ|จ๊ะ|เอ๋ย)$/.test(rawQuote)) {
+      return `${address} ${rawQuote} นะเจ้าคะ`;
+    }
+    if (npc.id === 'npc_boy' && !/(ครับ|ขอรับ)$/.test(rawQuote)) {
+      return `${address} ${rawQuote}`;
+    }
+    if (prof.tierGroup === 'elder' || prof.tierGroup === 'family_elder') {
+      return `${address} จงตั้งใจฟังเถิด: ${rawQuote}`;
+    }
+    return `${address} ${rawQuote}`;
+  }
 
   // NPC / Deity Dialogue Modal
   const dialogueModal = document.getElementById('dialogueModal');
+  const btnSpeakNpcQuote = document.getElementById('btnSpeakNpcQuote');
+  const btnSpeakNpcQuoteLabel = document.getElementById('btnSpeakNpcQuoteLabel');
+  const btnToggleNpcAutoVoice = document.getElementById('btnToggleNpcAutoVoice');
   let activeNpc = null;
   let activeNpcDiscInfo = null;
+
+  function syncDialogueSpeakBtn(playing) {
+    if (!btnSpeakNpcQuote) return;
+    btnSpeakNpcQuote.classList.toggle('bg-amber-500', playing);
+    btnSpeakNpcQuote.classList.toggle('border-amber-600', playing);
+    btnSpeakNpcQuote.classList.toggle('text-slate-950', playing);
+    btnSpeakNpcQuote.classList.toggle('bg-emerald-50', !playing);
+    btnSpeakNpcQuote.classList.toggle('border-emerald-400/60', !playing);
+    btnSpeakNpcQuote.classList.toggle('text-emerald-900', !playing);
+    if (btnSpeakNpcQuoteLabel) {
+      btnSpeakNpcQuoteLabel.textContent = playing ? 'กำลังพากย์เสียง...' : 'ฟังเสียงพากย์';
+    }
+  }
+
+  function syncAutoVoiceToggleUi() {
+    const on = SpeechEngine.isAutoVoiceEnabled();
+    if (btnToggleNpcAutoVoice) {
+      btnToggleNpcAutoVoice.textContent = on ? 'พากย์อัตโนมัติ: เปิด' : 'พากย์อัตโนมัติ: ปิด';
+      btnToggleNpcAutoVoice.classList.toggle('bg-emerald-50', on);
+      btnToggleNpcAutoVoice.classList.toggle('border-emerald-300', on);
+      btnToggleNpcAutoVoice.classList.toggle('text-emerald-800', on);
+      btnToggleNpcAutoVoice.classList.toggle('bg-white', !on);
+      btnToggleNpcAutoVoice.classList.toggle('border-slate-300', !on);
+      btnToggleNpcAutoVoice.classList.toggle('text-slate-600', !on);
+    }
+    const stateEl = document.getElementById('npcAutoVoiceState');
+    if (stateEl) {
+      stateEl.textContent = on ? 'พากย์เสียงตามวัยและฐานะอัตโนมัติ' : 'ปิดพากย์อัตโนมัติ (กดฟังเองได้)';
+      stateEl.classList.toggle('text-emerald-700', on);
+      stateEl.classList.toggle('text-slate-500', !on);
+    }
+  }
+
   function syncDialogueUnderstandBtn() {
     const btn = document.getElementById('btnDialogueUnderstand');
     if (!btn || !activeNpcDiscInfo) return;
@@ -10691,29 +11332,96 @@
     btn.disabled = done;
     btn.textContent = done ? '✓ สำรวจและเข้าใจแล้ว' : '✓ เข้าใจแล้ว (บันทึกสำรวจจุดนี้)';
     btn.className = done
-      ? 'px-3.5 py-2 min-h-[40px] text-xs sm:text-sm font-semibold rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300 cursor-default'
-      : 'px-3.5 py-2 min-h-[40px] text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-colors';
+      ? 'px-3.5 py-2 min-h-[44px] sm:min-h-[40px] text-xs sm:text-sm font-semibold rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300 cursor-default whitespace-nowrap'
+      : 'px-3.5 py-2 min-h-[44px] sm:min-h-[40px] text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-colors whitespace-nowrap';
   }
+
+  function speakCurrentNpcQuote() {
+    if (!activeNpc) return;
+    const prof = getNpcVoiceProfile(activeNpc);
+    const idx = activeNpc.quoteIdx % activeNpc.quotes.length;
+    const line = getPersonalizedNpcQuote(activeNpc, idx);
+    SpeechEngine.speakDialogue(line, prof, syncDialogueSpeakBtn);
+  }
+
+  function renderNpcQuote(shouldAutoSpeak = false) {
+    if (!activeNpc) return;
+    const prof = getNpcVoiceProfile(activeNpc);
+    const playerCtx = getPlayerGenderContext();
+    const idx = activeNpc.quoteIdx % activeNpc.quotes.length;
+    const line = getPersonalizedNpcQuote(activeNpc, idx);
+
+    const metaEl = document.getElementById('npcVoiceMetaLabel');
+    if (metaEl) {
+      metaEl.textContent = `ฐานะ: ${prof.tierLabel} · ช่วงวัย: ${prof.ageLabel} · ${prof.toneDesc}`;
+    }
+    const audEl = document.getElementById('npcAudienceLine');
+    if (audEl) {
+      const pName = playerCtx.displayName ? ` (${playerCtx.displayName})` : '';
+      audEl.textContent = `สนทนาตามเพศผู้เล่น: ${playerCtx.identityLabel}${pName}`;
+    }
+
+    document.getElementById('npcQuoteText').textContent = `"${line}"`;
+    document.getElementById('npcQuoteIndex').textContent = `บทสนทนาที่ ${idx + 1} / ${activeNpc.quotes.length}`;
+
+    if (shouldAutoSpeak && SpeechEngine.isAutoVoiceEnabled()) {
+      setTimeout(() => {
+        if (dialogueModal && !dialogueModal.classList.contains('hidden') && activeNpc) {
+          speakCurrentNpcQuote();
+        }
+      }, 150);
+    } else {
+      SpeechEngine.stop();
+      syncDialogueSpeakBtn(false);
+    }
+  }
+
   function openDialogueModal(npc, discInfo = null) {
+    SpeechEngine.stop();
     activeNpc = npc;
     activeNpcDiscInfo = discInfo || { id: npc.discId || npc.id, name: npc.name };
     document.getElementById('npcRoleLabel').textContent = npc.role;
     document.getElementById('npcNameLabel').textContent = npc.name;
-    renderNpcQuote();
+    syncAutoVoiceToggleUi();
+    renderNpcQuote(true);
     syncDialogueUnderstandBtn();
     dialogueModal.classList.remove('hidden');
   }
-  function renderNpcQuote() {
-    if (!activeNpc) return;
-    const q = activeNpc.quotes[activeNpc.quoteIdx % activeNpc.quotes.length];
-    document.getElementById('npcQuoteText').textContent = `"${q}"`;
-    document.getElementById('npcQuoteIndex').textContent = `บทสนทนาที่ ${(activeNpc.quoteIdx % activeNpc.quotes.length) + 1} / ${activeNpc.quotes.length}`;
+
+  function closeDialogueModal() {
+    SpeechEngine.stop();
+    syncDialogueSpeakBtn(false);
+    dialogueModal.classList.add('hidden');
   }
+
+  if (btnSpeakNpcQuote) {
+    btnSpeakNpcQuote.addEventListener('click', () => {
+      SoundEngine.autoStartOnFirstGesture();
+      if (!activeNpc) return;
+      if (btnSpeakNpcQuoteLabel && btnSpeakNpcQuoteLabel.textContent === 'กำลังพากย์เสียง...' && ('speechSynthesis' in window) && window.speechSynthesis.speaking) {
+        SpeechEngine.stop();
+        syncDialogueSpeakBtn(false);
+      } else {
+        speakCurrentNpcQuote();
+      }
+    });
+  }
+
+  if (btnToggleNpcAutoVoice) {
+    btnToggleNpcAutoVoice.addEventListener('click', () => {
+      SoundEngine.autoStartOnFirstGesture();
+      const next = !SpeechEngine.isAutoVoiceEnabled();
+      SpeechEngine.setAutoVoiceEnabled(next);
+      syncAutoVoiceToggleUi();
+      if (next && activeNpc) speakCurrentNpcQuote();
+    });
+  }
+
   document.getElementById('btnNextDialogue').addEventListener('click', () => {
+    SoundEngine.autoStartOnFirstGesture();
     if (!activeNpc) return;
     activeNpc.quoteIdx = (activeNpc.quoteIdx + 1) % activeNpc.quotes.length;
-    SoundEngine.playCreatureSound(activeNpc.isCelestial ? 'deity' : 'human');
-    renderNpcQuote();
+    renderNpcQuote(true);
   });
   document.getElementById('btnDialogueUnderstand').addEventListener('click', () => {
     if (!activeNpcDiscInfo) return;
@@ -10725,10 +11433,13 @@
     if (!activeNpc) return;
     const npc = activeNpc;
     const dInfo = activeNpcDiscInfo;
-    dialogueModal.classList.add('hidden');
+    closeDialogueModal();
     openEntityModal(npc.name, npc.catId, null, dInfo);
   });
-  document.getElementById('btnCloseDialogue').addEventListener('click', () => dialogueModal.classList.add('hidden'));
+  document.getElementById('btnCloseDialogue').addEventListener('click', closeDialogueModal);
+  dialogueModal.addEventListener('click', (ev) => {
+    if (ev.target === dialogueModal) closeDialogueModal();
+  });
 
   // =========================================================================
   // 9. CODEX MODAL (161 Categories, 2-Level Hierarchy, Search)
@@ -10938,6 +11649,31 @@
         <div class="text-xs text-slate-500">${cat.mainTitle} · ${cat.subTitle}</div>
         <h3 class="font-display text-2xl font-bold text-slate-900 mt-1">${cat.name}</h3>
       </div>
+
+      <section class="bg-emerald-50/75 border border-emerald-200/90 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">ความรู้พื้นฐานภาษาไทย · มาตรฐานราชบัณฑิตยสถาน</div>
+          <h4 class="font-display text-base sm:text-lg font-bold text-slate-900 mt-0.5">ความหมายและความสำคัญของคำไวพจน์</h4>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm leading-relaxed">
+          <div class="bg-white/95 border border-emerald-200/80 rounded-xl p-3.5 space-y-1.5">
+            <div class="font-display font-bold text-emerald-950">คำไวพจน์ คืออะไร?</div>
+            <p class="text-slate-700">
+              <strong class="text-slate-900">คำไวพจน์ (คำพ้องความหมาย)</strong> คือ คำหลายคำที่เขียนและออกเสียงต่างกัน แต่มีความหมายเหมือนกันหรือใกล้เคียงกันมาก
+              เช่น <span class="font-semibold text-emerald-800">สุริยัน · ทินกร · รวี · อาภากร</span> หมายถึง ดวงอาทิตย์
+            </p>
+          </div>
+          <div class="bg-white/95 border border-emerald-200/80 rounded-xl p-3.5 space-y-1.5">
+            <div class="font-display font-bold text-emerald-950">ความสำคัญของคำไวพจน์</div>
+            <ul class="text-slate-700 space-y-1 list-disc list-inside">
+              <li><strong class="text-slate-900">เลือกใช้คำเหมาะแก่ระดับภาษา:</strong> ใช้สื่อสารได้ถูกกาลเทศะ ทั้งคำสามัญ คำสุภาพ คำราชาศัพท์ และร้อยกรอง</li>
+              <li><strong class="text-slate-900">เพิ่มความไพเราะและเลี่ยงคำซ้ำ:</strong> ช่วยปรับเสียงสัมผัสและจังหวะฉันทลักษณ์ในการแต่งกาพย์ กลอน โคลง ฉันท์</li>
+              <li><strong class="text-slate-900">เข้าใจวรรณคดีไทยได้ลึกซึ้ง:</strong> ถอดความบทประพันธ์และสืบค้นรากคำจากพจนานุกรมฉบับราชบัณฑิตยสถาน พ.ศ. ๒๕๕๔ ได้แม่นยำ</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <details class="bg-amber-50/85 border border-amber-200/90 rounded-2xl p-3.5 sm:p-4 text-xs sm:text-sm text-slate-700">
         <summary class="cursor-pointer font-display font-bold text-amber-950 select-none flex items-center justify-between gap-2">
           <span>หลักภาษาไทย: ความแตกต่างของ คำพ้อง 3 ชนิด (พ้องรูป · พ้องเสียง · พ้องความ/คำไวพจน์)</span>
@@ -11014,18 +11750,35 @@
     quizModal.classList.add('hidden');
   }
 
+  function getPostTestGateState() {
+    const isAdminUser = Boolean(window.SynonymGardenCloud?.isAdmin?.());
+    const status = window.SynonymGardenCloud?.getProgressStatus?.() || {};
+    const hasPre = Boolean(status.hasCompletedPre);
+    const hasPost = Boolean(status.hasCompletedPost);
+    const minRequired = 15;
+    const exploredCount = Math.max(exploredIds.size, Number(status.exploredCount || 0));
+    const unlocked = isAdminUser || (hasPre && exploredCount >= minRequired);
+    return { isAdminUser, hasPre, hasPost, exploredCount, minRequired, unlocked };
+  }
+
   function openQuiz(phase = 'pre', mandatory = false) {
     SoundEngine.autoStartOnFirstGesture();
     SpeechEngine.stop();
     mandatoryPreTestActive = Boolean(mandatory);
-    quizPhase = phase === 'post' ? 'post' : 'pre';
+    const gate = getPostTestGateState();
+    if (phase === 'post' && !gate.unlocked && !mandatoryPreTestActive) {
+      quizPhase = 'pre';
+      showToast('ยังไม่ปลดล็อก Post-Test', `ต้องทำ Pre-Test และสำรวจอย่างน้อย ${gate.minRequired} แห่ง (สำรวจแล้ว ${gate.exploredCount}/${gate.minRequired})`, 3200);
+    } else {
+      quizPhase = phase === 'post' ? 'post' : 'pre';
+    }
     quizStarted = false;
     syncQuizModalLockUi();
     showQuizSetup();
     quizModal.classList.remove('hidden');
   }
 
-  window.SynonymGardenWorld = { openQuiz };
+  window.SynonymGardenWorld = { openQuiz, getPostTestGateState };
 
   function showQuizSetup() {
     quizStarted = false;
@@ -11035,7 +11788,8 @@
     quizResultSaved = false;
     catScores = {};
     subCatScores = {};
-    if (mandatoryPreTestActive) quizPhase = 'pre';
+    const gate = getPostTestGateState();
+    if (mandatoryPreTestActive || (!gate.unlocked && quizPhase === 'post')) quizPhase = 'pre';
     syncQuizModalLockUi();
 
     const headerTitle = document.getElementById('quizHeaderTitle');
@@ -11055,7 +11809,7 @@
 
     const learner = window.SynonymGardenCloud?.getLearner?.();
     const isAdminUser = Boolean(window.SynonymGardenCloud?.isAdmin?.());
-    const learnerDisplay = learner && learner.displayName ? learner.displayName : 'ผู้เรียนทั่วไป';
+    const learnerDisplay = learner && learner.displayName ? learner.displayName : 'ผู้เรียน';
     const learnerSchool = learner && learner.schoolName ? learner.schoolName : 'ยังไม่ได้ระบุโรงเรียน';
     const cloudBadge = learner && learner.isSignedIn
       ? `<span class="text-emerald-700 font-semibold">เชื่อมต่อ Firebase แล้ว (${learner.email || 'Google'})</span>`
@@ -11100,14 +11854,32 @@
           <div class="text-sm font-display font-bold text-slate-900">1. เลือกช่วงเวลาทำแบบทดสอบ</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button data-phase="pre" type="button" class="quiz-phase-btn text-left p-4 rounded-2xl border-2 transition-all ${quizPhase === 'pre' ? 'border-amber-500 bg-amber-50 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'}">
-              <div class="font-display font-bold text-base text-slate-900">ก่อนสำรวจ (Pre-Test)</div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display font-bold text-base text-slate-900">ก่อนสำรวจ (Pre-Test)</span>
+                ${gate.hasPre ? '<span class="text-[11px] font-bold text-emerald-700">✓ ทำแล้ว</span>' : ''}
+              </div>
               <p class="text-xs text-slate-600 mt-1 leading-relaxed">วัดพื้นฐานความรู้คำไวพจน์ก่อนออกเดินทางสำรวจทั้ง 6 ดินแดน</p>
             </button>
-            <button data-phase="post" type="button" class="quiz-phase-btn text-left p-4 rounded-2xl border-2 transition-all ${quizPhase === 'post' ? 'border-emerald-600 bg-emerald-50 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'}">
-              <div class="font-display font-bold text-base text-slate-900">หลังสำรวจ (Post-Test)</div>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">วัดความก้าวหน้าหลังเรียนรู้ตำราและสำรวจอุทยานเพื่อเทียบผลสถิติ (Paired t-test)</p>
+            <button data-phase="post" type="button" ${!gate.unlocked ? 'disabled' : ''} class="quiz-phase-btn text-left p-4 rounded-2xl border-2 transition-all ${!gate.unlocked ? 'border-slate-200 bg-slate-100/90 text-slate-500 cursor-not-allowed opacity-85' : quizPhase === 'post' ? 'border-emerald-600 bg-emerald-50 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display font-bold text-base ${!gate.unlocked ? 'text-slate-600' : 'text-slate-900'}">หลังสำรวจ (Post-Test)</span>
+                ${!gate.unlocked
+                  ? `<span class="text-[11px] font-bold text-amber-700 tabular-nums">ล็อก (${gate.exploredCount}/${gate.minRequired} แห่ง)</span>`
+                  : '<span class="text-[11px] font-bold text-emerald-700">ปลดล็อกแล้ว</span>'}
+              </div>
+              <p class="text-xs mt-1 leading-relaxed ${!gate.unlocked ? 'text-slate-600' : 'text-slate-600'}">
+                ${gate.unlocked
+                  ? 'วัดความก้าวหน้าหลังเรียนรู้ตำราและสำรวจอุทยานเพื่อเทียบผลสถิติ (Paired t-test)'
+                  : `เงื่อนไขปลดล็อก: ทำ Pre-Test (${gate.hasPre ? 'ครบแล้ว' : 'ยังไม่ทำ'}) และสำรวจอุทยานอย่างน้อย ${gate.minRequired} แห่ง (${gate.exploredCount}/${gate.minRequired} แห่ง)`}
+              </p>
             </button>
           </div>
+          ${!gate.unlocked ? `
+            <div class="rounded-xl border border-amber-200 bg-amber-50/90 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-950">
+              <span>${!gate.hasPre ? 'ทำ Pre-Test ด้านบนให้เรียบร้อย แล้วออกสำรวจอุทยานอีกอย่างน้อย ' + Math.max(0, gate.minRequired - gate.exploredCount) + ' แห่ง เพื่อปลดล็อก Post-Test' : `ทำ Pre-Test แล้ว! สำรวจสัตว์ ตัวละคร และสถานที่ในอุทยานอีก ${Math.max(0, gate.minRequired - gate.exploredCount)} แห่ง เพื่อปลดล็อก Post-Test`}</span>
+              ${gate.hasPre ? `<button id="btnBackToExploreFromQuiz" type="button" class="px-3 py-1 font-semibold rounded-lg bg-slate-900 text-amber-300 hover:bg-slate-800 shrink-0">กลับไปสำรวจอุทยาน</button>` : ''}
+            </div>
+          ` : ''}
         </div>
       `}
 
@@ -11137,7 +11909,10 @@
 
     body.querySelectorAll('.quiz-phase-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        quizPhase = btn.dataset.phase === 'post' ? 'post' : 'pre';
+        if (btn.disabled) return;
+        const target = btn.dataset.phase === 'post' ? 'post' : 'pre';
+        if (target === 'post' && !gate.unlocked) return;
+        quizPhase = target;
         showQuizSetup();
       });
     });
@@ -11148,6 +11923,10 @@
       });
     });
     document.getElementById('btnAdminBypassPreTest')?.addEventListener('click', bypassMandatoryPreTestAsAdmin);
+    document.getElementById('btnBackToExploreFromQuiz')?.addEventListener('click', () => {
+      SpeechEngine.stop();
+      quizModal.classList.add('hidden');
+    });
     document.getElementById('btnQuizChangeLearner')?.addEventListener('click', () => {
       quizModal.classList.add('hidden');
       window.SynonymGardenCloud?.openEntryModal();
@@ -12190,10 +12969,12 @@
     const modal = document.getElementById('studyGameModal');
     const body = document.getElementById('studyGameBody');
     const sourceSel = document.getElementById('studySourceSelect');
+    const sourceWrap = document.getElementById('studySourceWrap');
     const btnFlash = document.getElementById('btnModeFlashcard');
     const btnMatch = document.getElementById('btnModeMatching');
+    const btnNpcQuiz = document.getElementById('btnModeNpcQuiz');
 
-    let mode = 'flashcard'; // 'flashcard' | 'matching'
+    let mode = 'flashcard'; // 'flashcard' | 'matching' | 'npc_quiz'
     let source = 'active_cat'; // 'active_cat' | 'active_main' | 'favorites' | 'weak' | 'all'
     let customWeakCatIds = [];
     let deck = [];
@@ -12215,6 +12996,21 @@
     let matchMistakes = 0;
     let matchElapsedSec = 0;
     let matchTimer = null;
+
+    // 10-Question Character Portrait Mini-Game state
+    let npcQuestions = [];
+    let npcIdx = 0;
+    let npcScore = 0;
+    let npcAnswered = false;
+    let npcSelectedIdx = -1;
+    let npcRafId = null;
+
+    function stopNpcAnimation() {
+      if (npcRafId !== null) {
+        cancelAnimationFrame(npcRafId);
+        npcRafId = null;
+      }
+    }
 
     function stopTimer() {
       if (matchTimer) {
@@ -12306,16 +13102,24 @@
 
     function syncToolbarUi() {
       if (sourceSel) sourceSel.value = source;
+      if (sourceWrap) sourceWrap.classList.toggle('hidden', mode === 'npc_quiz');
       if (btnFlash && btnMatch) {
         const isF = mode === 'flashcard';
-        btnFlash.className = `px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors ${isF ? 'bg-violet-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
-        btnMatch.className = `px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors ${!isF ? 'bg-violet-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+        const isM = mode === 'matching';
+        const isN = mode === 'npc_quiz';
+        btnFlash.className = `px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors ${isF ? 'bg-violet-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+        btnMatch.className = `px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors ${isM ? 'bg-violet-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+        if (btnNpcQuiz) {
+          btnNpcQuiz.className = `px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors ${isN ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+        }
       }
       const sub = document.getElementById('studyGameSubtitle');
       if (sub) {
         sub.textContent = mode === 'flashcard'
           ? `บัตรคำทบทวน (${deck.length} คำ) · กดที่บัตรเพื่อพลิกดูคำอ่านและความหมาย`
-          : 'มินิเกมจับคู่คำไวพจน์ 6 คู่ · จับคู่คำศัพท์กับความหมาย/หมวดให้ถูกต้อง';
+          : mode === 'matching'
+          ? 'มินิเกมจับคู่คำไวพจน์ 6 คู่ · จับคู่คำศัพท์กับความหมาย/หมวดให้ถูกต้อง'
+          : 'มินิเกมทายคำจากตัวละครและสัตว์ในอุทยาน รอบละ 10 ข้อ';
       }
     }
 
@@ -12693,10 +13497,315 @@
       });
     }
 
+    function buildNpcQuizRound(roundSize = 10) {
+      const seenDisc = new Set();
+      const pool = [];
+      ENTITIES.forEach((e) => {
+        const did = e.discId || e.id;
+        if (!did || seenDisc.has(did)) return;
+        const cat = getCategoryById(e.catId);
+        if (!cat || !cat.wordsObj || !cat.wordsObj.length) return;
+        seenDisc.add(did);
+        pool.push({ ent: e, cat });
+      });
+
+      const chosen = shuffleArr(pool).slice(0, roundSize);
+      return chosen.map(({ ent, cat }) => {
+        const targetWords = cat.wordsObj;
+        const targetW = targetWords[Math.floor(Math.random() * targetWords.length)];
+        const targetCk = typeof getConflictKey === 'function' ? getConflictKey(cat.id) : cat.id;
+        const usedCk = new Set([targetCk]);
+        const usedWords = new Set([targetW.word]);
+        const distractors = [];
+
+        for (const otherCat of shuffleArr(ALL_CATEGORIES)) {
+          if (distractors.length >= 3) break;
+          if (!otherCat || !otherCat.wordsObj || !otherCat.wordsObj.length) continue;
+          const ck = typeof getConflictKey === 'function' ? getConflictKey(otherCat.id) : otherCat.id;
+          if (usedCk.has(ck)) continue;
+          const ow = otherCat.wordsObj[Math.floor(Math.random() * otherCat.wordsObj.length)];
+          if (!ow || usedWords.has(ow.word)) continue;
+          usedCk.add(ck);
+          usedWords.add(ow.word);
+          distractors.push({
+            word: ow.word,
+            reading: ow.reading,
+            catName: otherCat.name,
+            isCorrect: false
+          });
+        }
+
+        const options = shuffleArr([
+          { word: targetW.word, reading: targetW.reading, catName: cat.name, isCorrect: true },
+          ...distractors
+        ]);
+        const correctIndex = options.findIndex(o => o.isCorrect);
+        const realmTitle = (REALMS[ent.realm] && REALMS[ent.realm].name) || 'อุทยานคำไวพจน์';
+        const hintLine = (Array.isArray(ent.speech) && ent.speech[0]) || (Array.isArray(ent.quotes) && ent.quotes[0]) || `สังเกตลักษณะของ ${ent.name}`;
+
+        return {
+          ent,
+          cat,
+          targetWord: targetW,
+          realmTitle,
+          hintLine,
+          options,
+          correctIndex
+        };
+      });
+    }
+
+    function startNpcQuizRound() {
+      stopNpcAnimation();
+      SpeechEngine.stop();
+      npcQuestions = buildNpcQuizRound(10);
+      npcIdx = 0;
+      npcScore = 0;
+      npcAnswered = false;
+      npcSelectedIdx = -1;
+      renderNpcQuizMode();
+    }
+
+    function drawNpcPortraitCanvas(canvasEl, ent, timeSec) {
+      if (!canvasEl || typeof drawEntitySprite !== 'function') return;
+      const c2 = canvasEl.getContext('2d');
+      if (!c2) return;
+      const w = canvasEl.width;
+      const h = canvasEl.height;
+      c2.clearRect(0, 0, w, h);
+
+      const isNightBackdrop = ent.realm === 'hell' || ent.realm === 'heaven';
+      const bg = c2.createLinearGradient(0, 0, 0, h);
+      if (ent.realm === 'hell') {
+        bg.addColorStop(0, '#1e1b2e');
+        bg.addColorStop(1, '#451a1a');
+      } else if (ent.realm === 'heaven') {
+        bg.addColorStop(0, '#0f172a');
+        bg.addColorStop(1, '#312e81');
+      } else if (ent.realm === 'ocean' || ent.realm === 'lotus') {
+        bg.addColorStop(0, '#e0f2fe');
+        bg.addColorStop(1, '#bae6fd');
+      } else {
+        bg.addColorStop(0, '#fef3c7');
+        bg.addColorStop(1, '#d1fae5');
+      }
+      c2.fillStyle = bg;
+      c2.fillRect(0, 0, w, h);
+
+      c2.fillStyle = isNightBackdrop ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.06)';
+      c2.beginPath();
+      c2.ellipse(w / 2, h - 24, 68, 16, 0, 0, Math.PI * 2);
+      c2.fill();
+
+      c2.save();
+      const anchorY = ent.variant === 'erawan' ? h - 38 : ent.isFlyer ? h - 52 : h - 34;
+      const scaleFactor = ent.variant === 'erawan' ? 0.92 : ent.kind === 'elephant' || ent.kind === 'ship' ? 1.05 : 1.24;
+      c2.translate(w / 2, anchorY);
+      c2.scale(scaleFactor, scaleFactor);
+      const portraitEnt = {
+        ...ent,
+        x: 0,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        facing: 1,
+        blinkTimer: timeSec % 4.0,
+        phase: 0
+      };
+      drawEntitySprite(c2, portraitEnt, timeSec, isNightBackdrop, false, false);
+      c2.restore();
+    }
+
+    function startNpcPortraitLoop(ent) {
+      stopNpcAnimation();
+      const startMs = performance.now();
+      const tickPortrait = (nowMs) => {
+        const canvasEl = document.getElementById('npcQuizCanvas');
+        if (!canvasEl || mode !== 'npc_quiz' || modal.classList.contains('hidden') || npcIdx >= npcQuestions.length) {
+          stopNpcAnimation();
+          return;
+        }
+        drawNpcPortraitCanvas(canvasEl, ent, (nowMs - startMs) / 1000);
+        npcRafId = requestAnimationFrame(tickPortrait);
+      };
+      npcRafId = requestAnimationFrame(tickPortrait);
+    }
+
+    function renderNpcQuizMode() {
+      stopNpcAnimation();
+      if (!npcQuestions.length) {
+        npcQuestions = buildNpcQuizRound(10);
+      }
+      const total = npcQuestions.length;
+
+      if (npcIdx >= total) {
+        const acc = total > 0 ? Math.round((npcScore / total) * 100) : 0;
+        if (typeof DailyQuestManager !== 'undefined') DailyQuestManager.increment('practice', 1);
+        SoundEngine.playUiSfx('discover');
+        body.innerHTML = `
+          <div class="bg-white border border-emerald-300 rounded-2xl p-6 text-center space-y-3">
+            <div class="text-xs font-bold text-emerald-700">สรุปผลมินิเกมทายคำจากตัวละคร (${total} ข้อ)</div>
+            <h3 class="font-display text-3xl font-bold text-slate-900 tabular-nums">${npcScore} / ${total} คะแนน (${acc}%)</h3>
+            <p class="text-sm text-slate-600 max-w-lg mx-auto">
+              ${acc >= 80 ? 'ยอดเยี่ยมมาก! จำคำไวพจน์ของตัวละครและสัตว์หิมพานต์ในอุทยานได้แม่นยำ' : 'ฝึกเล่นรอบใหม่อีกครั้งเพื่อจดจำคำไวพจน์คู่ตัวละครได้คล่องขึ้น!'}
+            </p>
+            <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+              <button id="btnNpcPlayAgain" type="button" class="px-5 py-2.5 text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-sm">เล่นรอบใหม่ (สุ่ม 10 ข้อ)</button>
+              <button id="btnNpcToFlashcard" type="button" class="px-5 py-2.5 text-sm font-semibold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors">กลับไปฝึกบัตรคำ</button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <h4 class="font-display text-sm font-bold text-slate-800">ทบทวนคำศัพท์ทั้ง ${total} ตัวละครในรอบนี้</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${npcQuestions.map((q, i) => `
+                <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[11px] text-slate-500 truncate">${i + 1}. ${q.ent.name}</div>
+                    <div class="font-display font-bold text-slate-900">${q.targetWord.word} <span class="text-xs font-sans font-semibold text-emerald-700">(${q.cat.name})</span></div>
+                    <div class="text-xs text-slate-500">คำอ่าน: ${q.targetWord.reading}</div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${renderFavoriteButton(q.cat.id, q.targetWord.word)}
+                    ${renderSpeakButton(q.targetWord.word, q.targetWord.reading, 'ฟัง')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('btnNpcPlayAgain')?.addEventListener('click', startNpcQuizRound);
+        document.getElementById('btnNpcToFlashcard')?.addEventListener('click', () => {
+          mode = 'flashcard';
+          render();
+        });
+        return;
+      }
+
+      const q = npcQuestions[npcIdx];
+      const pct = Math.round(((npcIdx + (npcAnswered ? 1 : 0)) / total) * 100);
+      const thaiLetters = ['ก', 'ข', 'ค', 'ง'];
+
+      body.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-2xl px-4 py-2.5 text-xs sm:text-sm">
+          <div class="flex items-center gap-3 tabular-nums">
+            <span class="font-bold text-slate-900">ข้อที่ ${npcIdx + 1} / ${total}</span>
+            <span class="text-slate-300">|</span>
+            <span class="font-semibold text-emerald-700">คะแนนสะสม: ${npcScore}</span>
+          </div>
+          <button id="btnNpcRestartMid" type="button" class="px-3 py-1 text-xs font-semibold rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 transition-colors">สุ่ม 10 ข้อใหม่</button>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div class="h-full bg-emerald-600 transition-all duration-200" style="width:${pct}%"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-[236px,1fr] gap-4 items-stretch">
+          <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-col items-center justify-between gap-2 text-center shadow-sm">
+            <div class="text-[11px] font-bold text-emerald-700">${q.realmTitle}</div>
+            <canvas id="npcQuizCanvas" width="220" height="190" class="w-full max-w-[220px] rounded-xl border border-slate-200/80"></canvas>
+            <div class="space-y-0.5">
+              <div class="font-display font-bold text-sm text-slate-900">${q.ent.name}</div>
+              ${q.ent.role ? `<div class="text-[11px] text-slate-500">${q.ent.role}</div>` : ''}
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-sm">
+            <div class="space-y-3">
+              <div class="rounded-xl border border-amber-200 bg-amber-50/85 px-3.5 py-2.5 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                <span class="font-bold">คำใบ้จากตัวละคร:</span> "${q.hintLine}"
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900">
+                ข้อใดคือคำไวพจน์ประจำตัวละครนี้ <span class="text-emerald-700">(หมวด: ${q.cat.name})</span>?
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${q.options.map((opt, idx) => {
+                  let cls = 'border-slate-200 bg-white hover:border-violet-400 hover:bg-violet-50/40 text-slate-900';
+                  if (npcAnswered) {
+                    if (idx === q.correctIndex) {
+                      cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-400';
+                    } else if (idx === npcSelectedIdx) {
+                      cls = 'border-rose-400 bg-rose-50 text-rose-950';
+                    } else {
+                      cls = 'border-slate-200 bg-slate-50 text-slate-500 opacity-75';
+                    }
+                  }
+                  return `
+                    <button type="button" data-npc-opt="${idx}" ${npcAnswered ? 'disabled' : ''} class="npc-opt-btn text-left p-3.5 rounded-xl border-2 transition-all flex items-center justify-between gap-2 ${cls}">
+                      <div class="min-w-0">
+                        <div class="font-display text-lg font-bold">${thaiLetters[idx]}. ${opt.word}</div>
+                        ${npcAnswered ? `<div class="text-xs text-slate-600 mt-0.5">${opt.catName} (${opt.reading})</div>` : ''}
+                      </div>
+                      ${npcAnswered && idx === q.correctIndex ? '<span class="text-emerald-700 font-bold text-xs shrink-0">✓ ถูก</span>' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${npcAnswered ? `
+              <div class="rounded-2xl border ${npcSelectedIdx === q.correctIndex ? 'border-emerald-300 bg-emerald-50/80' : 'border-rose-300 bg-rose-50/80'} p-3.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-display font-bold text-sm ${npcSelectedIdx === q.correctIndex ? 'text-emerald-900' : 'text-rose-900'}">
+                    ${npcSelectedIdx === q.correctIndex ? 'ถูกต้อง! ยอดเยี่ยมมาก' : `คำตอบที่ถูกต้องคือ "${q.targetWord.word}"`}
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    ${renderFavoriteButton(q.cat.id, q.targetWord.word)}
+                    ${renderSpeakButton(q.targetWord.word, q.targetWord.reading)}
+                  </div>
+                </div>
+                <div class="text-xs sm:text-sm text-slate-800 space-y-1">
+                  <div><span class="font-semibold">คำอ่าน:</span> ${q.targetWord.reading} · <span class="font-semibold">ความหมาย:</span> ${q.targetWord.meaning}</div>
+                  <div class="text-xs text-slate-600">ตัวอย่าง: "${q.targetWord.example}"</div>
+                  <div class="text-[11px] text-slate-500">อ้างอิง: ${q.targetWord.ref || REF_RID}</div>
+                </div>
+                <div class="pt-1 flex justify-end">
+                  <button id="btnNpcNext" type="button" class="px-5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 transition-colors">
+                    ${npcIdx + 1 >= total ? 'ดูสรุปผล 10 ข้อ →' : 'ข้อถัดไป →'}
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      startNpcPortraitLoop(q.ent);
+
+      document.getElementById('btnNpcRestartMid')?.addEventListener('click', startNpcQuizRound);
+      body.querySelectorAll('.npc-opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (npcAnswered) return;
+          const idx = Number(btn.dataset.npcOpt);
+          npcAnswered = true;
+          npcSelectedIdx = idx;
+          if (idx === q.correctIndex) {
+            npcScore++;
+            SoundEngine.playUiSfx('correct');
+          } else {
+            SoundEngine.playUiSfx('wrong');
+          }
+          renderNpcQuizMode();
+        });
+      });
+      document.getElementById('btnNpcNext')?.addEventListener('click', () => {
+        SpeechEngine.stop();
+        npcIdx++;
+        npcAnswered = false;
+        npcSelectedIdx = -1;
+        renderNpcQuizMode();
+      });
+    }
+
     function render() {
       syncToolbarUi();
-      if (mode === 'flashcard') renderFlashcardMode();
-      else renderMatchingMode();
+      if (mode === 'flashcard') {
+        stopNpcAnimation();
+        renderFlashcardMode();
+      } else if (mode === 'matching') {
+        stopNpcAnimation();
+        renderMatchingMode();
+      } else {
+        renderNpcQuizMode();
+      }
     }
 
     function openModal(opts = {}) {
@@ -12707,14 +13816,24 @@
       if (opts.source) source = opts.source;
       else if (activeMainId === '__favorites__') source = 'favorites';
       else source = 'active_cat';
-      mode = opts.mode === 'matching' ? 'matching' : 'flashcard';
-      buildDeck();
+      mode = opts.mode === 'matching' ? 'matching' : opts.mode === 'npc_quiz' ? 'npc_quiz' : 'flashcard';
+      if (mode === 'npc_quiz') {
+        stopTimer();
+        npcQuestions = buildNpcQuizRound(10);
+        npcIdx = 0;
+        npcScore = 0;
+        npcAnswered = false;
+        npcSelectedIdx = -1;
+      } else {
+        buildDeck();
+      }
       render();
       modal?.classList.remove('hidden');
     }
 
     function closeModal() {
       stopTimer();
+      stopNpcAnimation();
       SpeechEngine.stop();
       modal?.classList.add('hidden');
     }
@@ -12728,14 +13847,23 @@
     document.getElementById('btnCloseStudyGame')?.addEventListener('click', closeModal);
     btnFlash?.addEventListener('click', () => {
       stopTimer();
+      stopNpcAnimation();
       SpeechEngine.stop();
       mode = 'flashcard';
       render();
     });
     btnMatch?.addEventListener('click', () => {
+      stopNpcAnimation();
       SpeechEngine.stop();
       mode = 'matching';
       render();
+    });
+    btnNpcQuiz?.addEventListener('click', () => {
+      stopTimer();
+      SpeechEngine.stop();
+      mode = 'npc_quiz';
+      startNpcQuizRound();
+      syncToolbarUi();
     });
     sourceSel?.addEventListener('change', (ev) => {
       SpeechEngine.stop();
@@ -12747,17 +13875,24 @@
     function refreshIfOpen() {
       if (!modal || modal.classList.contains('hidden')) return;
       stopTimer();
-      buildDeck();
+      stopNpcAnimation();
+      if (mode !== 'npc_quiz') buildDeck();
       render();
     }
 
     return { openModal, closeModal, refreshIfOpen };
   })();
 
-  window.addEventListener('synonym-learner-updated', () => {
+  window.addEventListener('synonym-learner-updated', (ev) => {
     DailyQuestManager.load();
     MistakeReviewManager.load();
     FavoritesManager.load();
+    if (dialogueModal && !dialogueModal.classList.contains('hidden') && activeNpc) {
+      renderNpcQuote(false);
+    }
+    if (quizModal && !quizModal.classList.contains('hidden') && !quizStarted) {
+      showQuizSetup();
+    }
   });
 
   window.addEventListener('synonym-words-updated', (ev) => {

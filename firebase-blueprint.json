@@ -248,6 +248,61 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "VisitorFeedback": {
+      "title": "VisitorFeedback",
+      "description": "Visitor praise, vocabulary corrections, and development suggestions submitted by authenticated learners and teachers without email PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the feedback author.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown on the feedback board.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "schoolName": {
+          "type": "string",
+          "description": "Optional school or institution affiliation.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "description": "Feedback category tag.",
+          "enum": ["praise", "suggestion", "vocabulary"]
+        },
+        "rating": {
+          "type": "number",
+          "description": "Star rating from 1 to 5."
+        },
+        "message": {
+          "type": "string",
+          "description": "Feedback message body.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the feedback was created."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "schoolName",
+        "category",
+        "rating",
+        "message",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
@@ -262,6 +317,10 @@
     "/wordOverrides/{overrideId}": {
       "schema": { "$ref": "#/entities/WordOverride" },
       "description": "Live cloud vocabulary overrides curated by the teacher administrator."
+    },
+    "/visitorFeedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/VisitorFeedback" },
+      "description": "Public visitor feedback board storing praise, vocabulary tips, and suggestions from verified users."
     }
   }
 }
