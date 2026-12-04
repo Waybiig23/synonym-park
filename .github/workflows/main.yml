@@ -1,8 +1,8 @@
-name: Deploy Thai Synonym Garden to GitHub Pages
+name: Deploy The Synonym Park to GitHub Pages
 
 on:
   push:
-    branches: ['main']
+    branches: ['main', 'master']
   workflow_dispatch:
 
 permissions:
