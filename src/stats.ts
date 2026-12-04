@@ -93,6 +93,7 @@ export interface CatalogWordItem {
   reading: string;
   meaning: string;
   example: string;
+  ref?: string;
   isCustom?: boolean;
   isEdited?: boolean;
 }

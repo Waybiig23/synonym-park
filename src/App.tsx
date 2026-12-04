@@ -274,6 +274,17 @@ export default function App() {
   const [wordOverrides, setWordOverrides] = useState<WordOverride[]>([]);
   const wordOverridesRef = useRef<WordOverride[]>([]);
   const [catalogVersion, setCatalogVersion] = useState(0);
+  const catalogStats = useMemo(() => {
+    void catalogVersion;
+    const fn = window.__SYNONYM_GET_CATALOG__;
+    if (typeof fn !== 'function') return { cats: 161, words: 1903 };
+    const cats = fn();
+    if (!cats || !cats.length) return { cats: 161, words: 1903 };
+    return {
+      cats: cats.length,
+      words: cats.reduce((sum, c) => sum + (c.wordsObj?.length || 0), 0),
+    };
+  }, [catalogVersion]);
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
   const [analyticsError, setAnalyticsError] = useState('');
   const [lastRosterFetchedAt, setLastRosterFetchedAt] = useState<number | null>(null);
@@ -1228,7 +1239,7 @@ export default function App() {
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-amber-200/95 font-medium tabular-nums">
                   <span>6 ดินแดน interactive</span>
                   <span aria-hidden="true">·</span>
-                  <span>161 หมวด (2,266 คำแท้)</span>
+                  <span>{catalogStats.cats} หมวด ({catalogStats.words.toLocaleString()} คำแท้)</span>
                   <span aria-hidden="true">·</span>
                   <span>Pre/Post-Test + t-test</span>
                 </div>

@@ -180,6 +180,7 @@ export default function AdminPortalModal({
       reading: string;
       meaning: string;
       example: string;
+      ref?: string;
       status: 'base' | 'added' | 'edited' | 'deleted';
       overrideId?: string;
     }[] = [];
@@ -218,6 +219,7 @@ export default function AdminPortalModal({
           reading: w.reading || '',
           meaning: w.meaning || '',
           example: w.example || '',
+          ref: w.ref || '',
           status,
           overrideId: customOv?.id || editOv?.id,
         });
@@ -815,6 +817,11 @@ export default function AdminPortalModal({
                               {row.example && (
                                 <div className="text-[11px] text-slate-500 italic mt-0.5">
                                   “{row.example}”
+                                </div>
+                              )}
+                              {row.ref && (
+                                <div className="text-[11px] text-slate-400 mt-0.5">
+                                  อ้างอิง: {row.ref}
                                 </div>
                               )}
                             </td>
