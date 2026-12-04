@@ -38,6 +38,7 @@ import {
   type WordOverride,
 } from './stats';
 import AdminPortalModal from './AdminPortalModal';
+import { ParkEmblemLogo } from './ParkEmblemLogo';
 
 export interface CloudSavePayload {
   phase: 'pre' | 'post';
@@ -339,6 +340,7 @@ export default function App() {
   const certCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const sigImgRef = useRef<HTMLImageElement | null>(null);
   const [sigImgReady, setSigImgReady] = useState(false);
+  const [sigImgFailed, setSigImgFailed] = useState(false);
 
   const lastSyncedCountRef = useRef<number>(-1);
   const pendingExploredCountRef = useRef<number | null>(null);
@@ -1244,7 +1246,7 @@ export default function App() {
     const questStatus = window.__SYNONYM_DAILY_QUEST_STATUS__ ? window.__SYNONYM_DAILY_QUEST_STATUS__() : { completed: 0, total: 3 };
     const titleStr = getHonorTitle(postPct, prePct, explored);
     const learnerTitle = displayName || 'ผู้สำรวจอักษร';
-    const schoolStr = schoolName ? `${schoolName}${groupName ? ` · ${groupName}` : ''}` : 'อุทยานคำไวพจน์';
+    const schoolStr = schoolName ? `${schoolName}${groupName ? ` · ${groupName}` : ''}` : 'อุทยานคำไวพจน์ · The Synonym Park';
     const thaiDate = new Intl.DateTimeFormat('th-TH-u-ca-buddhist', {
       day: 'numeric',
       month: 'long',
@@ -1310,31 +1312,118 @@ export default function App() {
       c.restore();
     });
 
-    // Top Emblem Crest
+    // Top Gold & Emerald Contemporary Thai Emblem Seal
     c.save();
-    c.translate(W / 2, 140);
-    const crestG = c.createRadialGradient(0, 0, 4, 0, 0, 44);
-    crestG.addColorStop(0, '#FEF08A');
-    crestG.addColorStop(1, '#D97706');
-    c.fillStyle = crestG;
+    c.translate(W / 2, 134);
+    const sc = 48 / 48;
+    c.scale(sc, sc);
+    // 8 Outer Lotus Tips
+    c.fillStyle = '#D97706';
+    for (let i = 0; i < 8; i++) {
+      c.save();
+      c.rotate((i * Math.PI) / 4);
+      c.beginPath();
+      c.moveTo(0, -47);
+      c.lineTo(5, -38);
+      c.lineTo(0, -35);
+      c.lineTo(-5, -38);
+      c.closePath();
+      c.fill();
+      c.restore();
+    }
+    // Emerald Seal Medallion
+    const sealG = c.createRadialGradient(0, -6, 4, 0, 0, 38);
+    sealG.addColorStop(0, '#10B981');
+    sealG.addColorStop(0.55, '#047857');
+    sealG.addColorStop(1, '#022C22');
+    c.fillStyle = sealG;
     c.beginPath();
-    c.arc(0, 0, 42, 0, Math.PI * 2);
+    c.arc(0, 0, 38, 0, Math.PI * 2);
     c.fill();
-    c.strokeStyle = '#0F172A';
-    c.lineWidth = 3;
+    c.strokeStyle = '#D97706';
+    c.lineWidth = 3.5;
     c.stroke();
-    c.fillStyle = '#0F172A';
-    c.font = '700 28px Prompt, sans-serif';
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    c.fillText('★', 0, 2);
+    // Inner filigree ring
+    c.save();
+    c.setLineDash([3, 3]);
+    c.strokeStyle = 'rgba(253, 230, 138, 0.55)';
+    c.lineWidth = 1.2;
+    c.beginPath();
+    c.arc(0, 0, 33, 0, Math.PI * 2);
+    c.stroke();
+    c.restore();
+    // Golden Kranok Crown
+    const kranokG = c.createLinearGradient(-14, -34, 14, -8);
+    kranokG.addColorStop(0, '#FEF08A');
+    kranokG.addColorStop(0.5, '#F59E0B');
+    kranokG.addColorStop(1, '#B45309');
+    c.fillStyle = kranokG;
+    c.beginPath();
+    c.moveTo(0, -33);
+    c.bezierCurveTo(4, -27, 7, -23, 5.5, -16.5);
+    c.bezierCurveTo(9.5, -19, 14, -17, 13.5, -11.5);
+    c.bezierCurveTo(9.5, -10, 6, -10.5, 0, -12.5);
+    c.bezierCurveTo(-6, -10.5, -9.5, -10, -13.5, -11.5);
+    c.bezierCurveTo(-14, -17, -9.5, -19, -5.5, -16.5);
+    c.bezierCurveTo(-7, -23, -4, -27, 0, -33);
+    c.closePath();
+    c.fill();
+    // Emerald Faceted Gem
+    c.fillStyle = '#10B981';
+    c.strokeStyle = '#FEF08A';
+    c.lineWidth = 1.2;
+    c.beginPath();
+    c.moveTo(0, -24);
+    c.lineTo(4.5, -17.5);
+    c.lineTo(0, -11.5);
+    c.lineTo(-4.5, -17.5);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    // Open Palm-Leaf Manuscript
+    c.fillStyle = '#FFFBEB';
+    c.strokeStyle = '#F59E0B';
+    c.lineWidth = 2.2;
+    c.beginPath();
+    c.moveTo(-23, -2);
+    c.bezierCurveTo(-15, -4.5, -6.5, -3.5, 0, 1.5);
+    c.bezierCurveTo(6.5, -3.5, 15, -4.5, 23, -2);
+    c.lineTo(20.5, 15);
+    c.bezierCurveTo(13, 12.5, 6, 13.5, 0, 18);
+    c.bezierCurveTo(-6, 13.5, -13, 12.5, -20.5, 15);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    c.strokeStyle = '#B45309';
+    c.lineWidth = 1.6;
+    c.beginPath();
+    c.moveTo(0, 1.5);
+    c.lineTo(0, 17.5);
+    c.stroke();
+    c.strokeStyle = '#047857';
+    c.lineWidth = 1.3;
+    c.beginPath();
+    c.moveTo(-17, 4);
+    c.quadraticCurveTo(-10.5, 2.8, -4.5, 5.2);
+    c.moveTo(17, 4);
+    c.quadraticCurveTo(10.5, 2.8, 4.5, 5.2);
+    c.stroke();
+    // Lotus Pedestal
+    c.fillStyle = kranokG;
+    c.beginPath();
+    c.moveTo(-15, 21);
+    c.bezierCurveTo(-9, 25, 9, 25, 15, 21);
+    c.bezierCurveTo(10.5, 26.5, 4.5, 28.5, 0, 28.5);
+    c.bezierCurveTo(-4.5, 28.5, -10.5, 26.5, -15, 21);
+    c.closePath();
+    c.fill();
     c.restore();
 
     // Header text
     c.textAlign = 'center';
-    c.fillStyle = '#92400E';
-    c.font = '600 24px Prompt, sans-serif';
-    c.fillText('อุทยานคำไวพจน์ · Thai Synonym Garden', W / 2, 214);
+    c.fillStyle = '#065F46';
+    c.font = '700 24px Prompt, sans-serif';
+    c.fillText('อุทยานคำไวพจน์ · The Synonym Park', W / 2, 214);
 
     c.fillStyle = '#0F172A';
     c.font = '700 54px Prompt, sans-serif';
@@ -1425,7 +1514,7 @@ export default function App() {
     if (sigImgRef.current && sigImgRef.current.complete && sigImgRef.current.naturalWidth > 0) {
       c.save();
       c.globalCompositeOperation = 'multiply';
-      c.drawImage(sigImgRef.current, W / 2 - 115, 796, 230, 112);
+      c.drawImage(sigImgRef.current, W / 2 - 120, 794, 240, 114);
       c.restore();
     }
 
@@ -1433,16 +1522,16 @@ export default function App() {
     c.strokeStyle = '#64748B';
     c.lineWidth = 1.5;
     c.beginPath();
-    c.moveTo(W / 2 - 150, 888);
-    c.lineTo(W / 2 + 150, 888);
+    c.moveTo(W / 2 - 175, 890);
+    c.lineTo(W / 2 + 175, 890);
     c.stroke();
 
     c.fillStyle = '#0F172A';
-    c.font = '700 26px Prompt, sans-serif';
-    c.fillText('( ครูเวย์บิ๊ก )', W / 2, 918);
-    c.fillStyle = '#64748B';
-    c.font = '500 19px Sarabun, sans-serif';
-    c.fillText('ผู้พัฒนาสื่อการเรียนรู้ อุทยานคำไวพจน์ (Thai Synonym Garden)', W / 2, 946);
+    c.font = '700 24px Prompt, sans-serif';
+    c.fillText('( ว่าที่ ร.ต. สิวพล ท้าวอินต๊ะ · ครูเวย์บิ๊ก )', W / 2, 920);
+    c.fillStyle = '#065F46';
+    c.font = '600 19px Sarabun, sans-serif';
+    c.fillText('ผู้พัฒนาสื่อการเรียนรู้ อุทยานคำไวพจน์ (The Synonym Park)', W / 2, 948);
   }, [showCertificateModal, sigImgReady, displayName, schoolName, groupName, prePct, postPct, personalDiff, activeRecord]);
 
   function handleDownloadCertificate() {
@@ -1480,23 +1569,24 @@ export default function App() {
               )}
 
               {/* Contrast Scrim for WCAG AA Legibility */}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/45 to-slate-950/65" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-950/75" />
 
-              <div className="relative z-10 p-5 sm:p-7 flex items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <div className="text-xs font-medium text-amber-300 tracking-wide">
+              <div className="relative z-10 p-5 sm:p-7 flex items-start gap-3.5 sm:gap-4">
+                <ParkEmblemLogo size={64} className="mt-0.5" />
+                <div className="space-y-1 min-w-0">
+                  <div className="text-xs font-semibold text-emerald-300 tracking-wide">
                     สื่อการเรียนรู้ภาษาไทย 2.5D · โดย ครูเวย์บิ๊ก
                   </div>
-                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-white leading-tight [text-wrap:balance]">
-                    ยินดีต้อนรับเข้าสู่ อุทยานคำไวพจน์
+                  <h1 className="font-display text-2xl sm:text-4xl font-bold text-white leading-tight [text-wrap:balance] drop-shadow-sm">
+                    อุทยานคำไวพจน์
                   </h1>
-                  <p className="font-display text-sm sm:text-base font-semibold text-amber-200">
-                    Thai Synonym Garden By ครูเวย์บิ๊ก
+                  <p className="font-display text-base sm:text-xl font-bold text-amber-300 tracking-wide">
+                    The Synonym Park
                   </p>
                 </div>
               </div>
 
-              <div className="relative z-10 p-5 sm:p-7 pt-16 space-y-2.5">
+              <div className="relative z-10 p-5 sm:p-7 pt-14 space-y-2.5">
                 <p className="text-xs sm:text-sm text-slate-100 leading-relaxed max-w-md">
                   ออกผจญภัยสำรวจ 6 ดินแดนวรรณคดีไทย ขี่สัตว์หิมพานต์ สนทนากับเทพยดา ค้นคว้าตำราคำไวพจน์แท้ 161 หมวด พร้อมระบบเสียงอ่านภาษาไทยและวัดผลก่อน–หลังสำรวจแบบเรียลไทม์
                 </p>
@@ -1784,12 +1874,12 @@ export default function App() {
         </div>
       )}
 
-      {/* Admin Quick Access Floating Button (Visible ONLY to siwapon.4748@gmail.com) */}
+      {/* Admin Quick Access Floating Button (Positioned cleanly below Zoom/Fullscreen bar with zero overlap) */}
       {!showEntryModal && !isGateLocked && isAdmin && (
         <button
           type="button"
           onClick={() => setShowAdminModal(true)}
-          className="fixed top-[68px] right-3 z-30 px-3.5 py-2 rounded-xl bg-slate-950/92 hover:bg-slate-900 text-amber-300 border border-amber-400/60 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md text-xs font-bold flex items-center gap-1.5 transition-all"
+          className="fixed top-[calc(max(0.5rem,env(safe-area-inset-top))+108px)] sm:top-[calc(max(0.5rem,env(safe-area-inset-top))+120px)] right-2.5 sm:right-4 z-20 px-3.5 py-2 min-h-[38px] rounded-xl bg-slate-950/92 hover:bg-slate-900 text-amber-300 border border-amber-400/60 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md text-xs font-bold flex items-center gap-1.5 transition-all"
         >
           <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
             <path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z" />
@@ -2296,15 +2386,18 @@ export default function App() {
         <div className="fixed inset-0 z-[75] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-5">
           <div className="bg-[#F8F7F4] border border-amber-300/60 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden text-slate-900">
             <div className="px-4 sm:px-6 py-4 bg-slate-950 text-white border-b border-amber-500/30 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="font-display text-lg sm:text-xl font-bold text-white">
-                  เกียรติบัตรผู้เยี่ยมชม · อุทยานคำไวพจน์ By ครูเวย์บิ๊ก
-                </h2>
-                <p className="text-xs sm:text-sm text-amber-200 mt-0.5">
-                  {canDownloadCert
-                    ? 'ผ่านเกณฑ์ Post-Test มากกว่า 90% แล้ว! สามารถดาวน์โหลดเกียรติบัตร PNG คมชัดสูงได้ทันที'
-                    : 'ต้องทำแบบทดสอบหลังสำรวจ (Post-Test) ให้ได้คะแนนมากกว่า 90% จึงจะปลดล็อกดาวน์โหลด'}
-                </p>
+              <div className="flex items-center gap-3 min-w-0">
+                <ParkEmblemLogo size={44} />
+                <div className="min-w-0">
+                  <h2 className="font-display text-lg sm:text-xl font-bold text-white truncate">
+                    เกียรติบัตรผู้เยี่ยมชม · อุทยานคำไวพจน์ (The Synonym Park) By ครูเวย์บิ๊ก
+                  </h2>
+                  <p className="text-xs sm:text-sm text-amber-200 mt-0.5">
+                    {canDownloadCert
+                      ? 'ผ่านเกณฑ์ Post-Test มากกว่า 90% แล้ว! สามารถดาวน์โหลดเกียรติบัตร PNG คมชัดสูงได้ทันที'
+                      : 'ต้องทำแบบทดสอบหลังสำรวจ (Post-Test) ให้ได้คะแนนมากกว่า 90% จึงจะปลดล็อกดาวน์โหลด'}
+                  </p>
+                </div>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -2388,15 +2481,20 @@ export default function App() {
       {showWelcomeModal && (
         <div className="fixed inset-0 z-[90] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-5">
           <div className="bg-[#F8F7F4] border border-amber-300/60 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden text-slate-900">
-            <div className="px-5 sm:px-7 py-4 sm:py-5 bg-slate-950 text-white border-b border-amber-400/35 flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <div className="text-[11px] font-semibold text-amber-300 uppercase tracking-wider">ยินดีต้อนรับสู่</div>
-                <h2 className="font-display text-lg sm:text-2xl font-bold text-white mt-0.5">
-                  อุทยานคำไวพจน์ (Thai Synonym Garden)
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
-                  แหล่งเรียนรู้คำไวพจน์ ๖ ดินแดน · อ้างอิงพจนานุกรม ฉบับราชบัณฑิตยสถาน พ.ศ. ๒๕๕๔ ({catalogStats.words.toLocaleString()} คำ)
-                </p>
+            <div className="px-5 sm:px-7 py-4 sm:py-5 bg-slate-950 text-white border-b border-amber-400/35 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <ParkEmblemLogo size={56} />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-semibold text-emerald-300 tracking-wide">
+                    ยินดีต้อนรับสู่สื่อการเรียนรู้ภาษาไทย 2.5D
+                  </div>
+                  <h2 className="font-display text-lg sm:text-2xl font-bold text-white mt-0.5 leading-tight [text-wrap:balance]">
+                    อุทยานคำไวพจน์ <span className="text-amber-300">· The Synonym Park</span>
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+                    แหล่งเรียนรู้คำไวพจน์ ๖ ดินแดน · อ้างอิงพจนานุกรม ฉบับราชบัณฑิตยสถาน พ.ศ. ๒๕๕๔ ({catalogStats.words.toLocaleString()} คำ)
+                  </p>
+                </div>
               </div>
               <button
                 type="button"
@@ -2452,15 +2550,29 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <section className="bg-amber-50/85 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-2">
-                  <div className="text-xs font-bold text-amber-800 uppercase tracking-wider">ผู้สร้างและพัฒนาสื่อการเรียนรู้</div>
+                <section className="bg-amber-50/85 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                  <div className="text-xs font-bold text-amber-800 tracking-wide">ผู้สร้างและพัฒนาสื่อการเรียนรู้</div>
                   <h3 className="font-display text-lg font-bold text-slate-950">
                     ว่าที่ ร.ต. สิวพล ท้าวอินต๊ะ (ครูเวย์บิ๊ก)
                   </h3>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900 text-amber-300 text-xs sm:text-sm font-semibold">
-                    <span>IG : 9way_biig</span>
+                  <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900 text-amber-300 text-xs sm:text-sm font-semibold">
+                      <span>IG : 9way_biig</span>
+                    </div>
+                    {!sigImgFailed && (
+                      <div className="bg-[#FFFDF7] border border-amber-200/90 rounded-xl px-3.5 py-1 flex items-center gap-2.5 shadow-xs">
+                        <img
+                          src={`${import.meta.env.BASE_URL}assets/aistudio/_________________73ab7c3d.png`}
+                          alt="ลายมือชื่อ ว่าที่ ร.ต. สิวพล ท้าวอินต๊ะ (ครูเวย์บิ๊ก)"
+                          referrerPolicy="no-referrer"
+                          onError={() => setSigImgFailed(true)}
+                          className="h-11 w-auto object-contain mix-blend-multiply"
+                        />
+                        <span className="text-[11px] font-medium text-slate-600 whitespace-nowrap">ลายมือชื่อผู้พัฒนา</span>
+                      </div>
+                    )}
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed pt-1">
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed pt-0.5">
                     พัฒนาขึ้นเพื่อส่งเสริมการเรียนรู้คำไวพจน์และวรรณคดีไทยแบบเชิงรุก (Active Learning) ให้นักเรียนสนุกกับการสำรวจ ฟังเสียงอ่านที่ถูกต้อง และเข้าถึงคลังศัพท์มาตรฐานราชบัณฑิตยสถานได้ทุกอุปกรณ์
                   </p>
                 </section>
